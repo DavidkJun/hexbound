@@ -8,3 +8,7 @@
   z-index: 1;
   pointer-events: none;
 }
+
+.build-info-example {
+  color: var(--color-text-danger);
+}
