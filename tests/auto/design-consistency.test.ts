@@ -101,7 +101,7 @@ describe('TC-DES-02 TopBar (screens.md "Always on screen")', () => {
   });
   // screens.md: BlessingsRow "shows at most 4 slots", each a 28 px icon. layout.json gives it 96 px:
   // 3 icons. With 4 slots it is at least 4 × 28 = 112 px wide, so LevelName's centre moves too.
-  it.fails('BUG-016 TC-DES-02g BlessingsRow is wide enough for the 4 slots of 28 px that screens.md asks for', () => {
+  it('TC-DES-02g BlessingsRow is wide enough for the 4 slots of 28 px that screens.md asks for (regression BUG-016)', () => {
     expect(m.BlessingsRow?.w).toBeGreaterThanOrEqual(4 * 28);
   });
 

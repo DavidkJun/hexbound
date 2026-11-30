@@ -4,16 +4,28 @@
  */
 import { globSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import type { Content } from '../../src/core/content';
 import { reduce } from '../../src/core/reducer';
 import { nextFloat, pick, seedRng } from '../../src/core/rng';
 import { createGame } from '../../src/core/state';
-import { loadCatalogue } from '../../src/data/load';
+import { readDataFiles } from '../../src/data/disk-files';
+import { loadCatalogue, loadNumbers } from '../../src/data/load';
 import { exampleFiles } from './helpers';
 
-const map = loadCatalogue(exampleFiles).levels[0];
+// Since #40 the deal happens in `startRun`, on the first level of the content (here the example
+// map), and `reduce` takes the content first.
+const content: Content = { catalogue: loadCatalogue(exampleFiles), numbers: loadNumbers(readDataFiles()) };
+const map = content.catalogue.levels[0];
 if (!map) throw new Error('the example map is missing');
 
-const deal = (seed: number) => reduce(createGame(seed), { type: 'startLevel', map });
+const deal = (seed: number) => reduce(content, createGame(seed), { type: 'startRun' });
+const levelOf = (seed: number) => {
+  const level = deal(seed).run?.level;
+  if (!level) throw new Error(`seed ${seed}: startRun dealt no level`);
+  return level;
+};
+const typeAt = (locations: readonly { at: readonly number[]; type: string }[], at: readonly number[]) =>
+  locations.find((l) => l.at[0] === at[0] && l.at[1] === at[1])?.type;
 
 describe('TC-SEED-01 replay', () => {
   it('TC-SEED-01a the same seed gives the same whole game state, 100 seeds', () => {
@@ -25,7 +37,7 @@ describe('TC-SEED-01 replay', () => {
   it('TC-SEED-01c dealing does not change the state it started from', () => {
     const start = createGame(7);
     const before = structuredClone(start);
-    reduce(start, { type: 'startLevel', map });
+    reduce(content, start, { type: 'startRun' });
     expect(start).toEqual(before);
   });
   it('TC-SEED-01d the generator moves on: the next random number after a deal differs from before', () => {
@@ -37,16 +49,13 @@ describe('TC-SEED-01 replay', () => {
 describe('TC-SEED-02 deal of the slots (map-format.md: one location from `allow` per slot)', () => {
   it('TC-SEED-02a every slot gets a type from its own allow list, 500 seeds', () => {
     for (let seed = 0; seed < 500; seed++) {
-      const level = deal(seed).level;
-      for (const slot of map.slots) {
-        const dealt = level?.locations.find((l) => l.at[0] === slot.at[0] && l.at[1] === slot.at[1]);
-        expect(slot.allow).toContain(dealt?.type);
-      }
+      const { locations } = levelOf(seed);
+      for (const slot of map.slots) expect(slot.allow).toContain(typeAt(locations, slot.at));
     }
   });
   it('TC-SEED-02b fixed locations stay where the map puts them', () => {
-    const level = deal(1).level;
-    for (const fixed of map.fixed) expect(level?.locations).toContainEqual(fixed);
+    const { locations } = levelOf(1);
+    for (const fixed of map.fixed) expect(typeAt(locations, fixed.at)).toBe(fixed.type);
   });
   it('TC-SEED-02c every allowed type of a two-way slot shows up across seeds (a level is never a memorised replay)', () => {
     const twoWay = map.slots.filter((s) => s.allow.length > 1);
@@ -54,15 +63,16 @@ describe('TC-SEED-02 deal of the slots (map-format.md: one location from `allow`
     for (const slot of twoWay) {
       const seen = new Set<string>();
       for (let seed = 0; seed < 200; seed++) {
-        const dealt = deal(seed).level?.locations.find((l) => l.at[0] === slot.at[0] && l.at[1] === slot.at[1]);
-        if (dealt) seen.add(dealt.type);
+        const dealt = typeAt(levelOf(seed).locations, slot.at);
+        if (dealt) seen.add(dealt);
       }
       expect(seen).toEqual(new Set(slot.allow));
     }
   });
   it('TC-SEED-02d 100 seeds produce all 4 possible deals of the example map', () => {
     const deals = new Set<string>();
-    for (let seed = 0; seed < 100; seed++) deals.add(JSON.stringify(deal(seed).level?.locations));
+    // Only the location types count: the details (which enemy, chest gold) vary on top of them.
+    for (let seed = 0; seed < 100; seed++) deals.add(JSON.stringify(levelOf(seed).locations.map((l) => [l.at, l.type])));
     // The example map has 2 two-way slots, so at most 4 different deals exist.
     expect(deals.size).toBe(4);
   });

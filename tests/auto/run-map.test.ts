@@ -1,5 +1,5 @@
 /**
- * Map and run rules MAP-nn (tests/rules/stage-1-map.md) against the run and map core of PR #40,
+ * Map and run rules MAP-nn (tests/rules/stage-1-map.md) against the run and map core (src/core/run.ts, from PR #40),
  * through `reduce`, the same entry point the screens use. Map: the programmer's test map
  * (src/core/test-content.ts): start [0,6], swamp [1,6], monster [2,6], chest [0,4],
  * locked chest [4,6], elite [6,6], village [0,2], slot [4,3] (monster or chest), boss [8,0].
@@ -324,6 +324,8 @@ describe('FIGHT-72 / 8x fights inside the run', () => {
     expect(r.phase.fight.enemy.id).not.toBe('tutor');
     expect([r.phase.fight.tutorial, r.tutorialDone]).toEqual([false, false]);
   });
+  // The tutorial enemy may be dealt again as a normal enemy (it is one: bog-rat in the real data,
+  // DD 4.3 → Which enemy), so the check is that the fight isn't the tutorial, not who it is.
   it('FIGHT-83 after the tutorial, the next monster fight is a normal one', () => {
     let s = walkWith(tutor, newRun(1, tutor), [[1, 6], [2, 6]]);
     s = reduce(tutor, winFight(s, tutor), { type: 'skipReward' });
@@ -336,7 +338,8 @@ describe('FIGHT-72 / 8x fights inside the run', () => {
       t = walkWith(tutor, t, [[3, 5], [3, 4], [4, 4], [4, 3]]);
       const r = run(t);
       if (r.phase.kind !== 'fight') throw new Error('expected a second fight');
-      expect([r.phase.fight.enemy.id === 'tutor', r.phase.fight.tutorial]).toEqual([false, false]);
+      expect(r.phase.fight.tutorial).toBe(false);
+      expect(r.phase.fight.hand).not.toEqual(['strike', 'defend', 'strike', 'defend', 'ice-shard']);
       return;
     }
     throw new Error('no seed deals a monster into the slot');
