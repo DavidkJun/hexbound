@@ -68,40 +68,50 @@ function GoButton() {
 
 `content` holds the checked data files (`content.catalogue.cards.get(id)` for a card's name and text). The game rules are in `src/core/`, and none of them are computed in a screen.
 
-### The state
+### Screens and their state
 
-`state.run` is `null` before a run starts. During a run it holds the player's `health`, `maxHealth`, `gold`, `keys`, `lives` and `deck` (card ids), the current `level`, and the `phase`: what the player is doing now. Each screen shows one phase.
+`App.tsx` picks the screen from the state: the Main menu while `state.run` is `null`, then the screen of `run.phase.kind`. Each screen has a component in `src/screens/<screen>/` that gets the state it needs as props. Until the UI / Level designer builds it, it is a placeholder: the screen's name, the state it reads, and a button per action.
 
-| `run.phase.kind` | Screen                       | What it holds                                                                                                                                                             |
-| ---------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `map`            | Map                          | Nothing more; the map is in `run.level`                                                                                                                                   |
-| `bossConfirm`    | Map, with the confirm dialog | "Fight the boss now?"                                                                                                                                                     |
-| `fight`          | Fight                        | `fight`: the enemy, the player's block, strength, Chill and energy, the hand, draw, discard and exhaust piles, the turn, and `tutorial`; `source`: monster, elite or boss |
-| `reward`         | Reward                       | `reward`: the `gold`, `keys`, `health` and `food` already added, the `cards` to pick from, and where the game goes next                                                   |
-| `levelWon`       | Level won                    | Nothing more                                                                                                                                                              |
-| `dead`           | Run over                     | `cause`: a fight with an enemy id, or starved                                                                                                                             |
+**Always there during a run:** `run.health`, `maxHealth`, `gold`, `keys`, `lives`, `deck` (card ids), `blessings` (blessing ids), and `run.level`:
 
-`run.level` has the `map`, the `food` left, `playerAt`, the planned `route` (the steps still to walk), and the `locations`. A location has its `type` (always shown), its `detail` (which enemy, or what a chest holds; show it only if `seen`), and `resolved` (show it as visited).
+- `map`, `food`, `playerAt`, and `route` (the steps still to walk)
+- `locations`: each has its `type` (always shown), its `detail` (show it only if `seen`) and `resolved` (show it as visited)
+  - a `detail` is the enemy, the chest's gold and bonus, the village's cards for sale and what is `used`, or the event
+- `bounty`: the tile a village marked, or `null`
+- `modifiers`: `chilled` and `rested`, waiting for the next fight
+- `stats`: this level's fights won, gold earned and cards taken
 
-### Actions
+| Screen                   | Shown when                                                       | Reads                                                                                                                                                                     | Sends                                                                                                                    |
+| ------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Main menu, Credits       | `state.run === null`                                             | Credits is UI-only                                                                                                                                                        | `startRun`                                                                                                               |
+| Level intro              | `map` and `!level.started`                                       | `level.map`: name, land, hazard, boss (`enemyOf` for its name and signature)                                                                                              | `beginLevel`                                                                                                             |
+| **Map**                  | `map` and `level.started`                                        | `run.level`; `routeCost` for the route preview                                                                                                                            | `planRoute { route }`, `go`                                                                                              |
+| Confirm dialog: the boss | `bossConfirm`, over the map                                      | —                                                                                                                                                                         | `confirmBoss`, `cancelBoss`                                                                                              |
+| **Fight**                | `fight`                                                          | `phase.fight`: enemy, player, hand, piles, `turn`, `modifiers` for the modifier row, `tutorial`; `phase.source`; `intentOf`, `canPlay`                                    | `playCard { handIndex }`, `endTurn`                                                                                      |
+| Tutorial hints           | `fight` with `fight.tutorial`                                    | `content.catalogue.tutorial.hints`; which hint is showing is UI-only                                                                                                      | —                                                                                                                        |
+| **Card reward**          | `reward` whose `source` is `monster`, `elite`, `boss` or `event` | `phase.reward`: `gold`, `keys`, `health`, `bounty`, the `cards` to pick from                                                                                              | `pickCard { index }`, `skipReward`                                                                                       |
+| Chest, Locked chest      | `reward` whose `source` is `chest` or `lockedChest`              | The same `reward`: what it held, already added; a chest's cards bonus and a locked chest's rares are its `cards`, the blessing is in `blessings`                          | `pickCard { index }`, `skipReward` ("Take")                                                                              |
+| Village                  | `village`                                                        | `villageServices(content, run, phase.at)`: each service's price and why it's unavailable (`gold`, `used`, `fullHealth`, `smallestDeck`, `bountyActive`, `noBountyTarget`) | `buyFood`, `rest`, `buyCard { index }`, `takeBounty`, `leaveLocation`; Remove a card opens the Deck view in removal mode |
+| Shrine                   | `shrine`                                                         | `phase.offer` (blessing ids); an empty offer means every blessing is owned and `phase.heal` was healed                                                                    | `pickBlessing { index }`; with an empty offer, `leaveLocation`                                                           |
+| Mystery event            | `event`                                                          | `eventOf(content, phase.event)`; `eventChoices`: each choice and why it's unavailable (`cost`, or `wouldKill` for "Would kill you")                                       | `pickChoice { index }`                                                                                                   |
+| Event result             | `eventResult`                                                    | `phase.result`: the `choice` and `outcome` picked, the `roll` (1–100), the `changes`, and the `cards` a `cardReward` offers next                                          | `continue`                                                                                                               |
+| Level complete           | `levelWon`                                                       | `phase.stats`                                                                                                                                                             | `nextLevel`                                                                                                              |
+| Death                    | `dead` (at least 1 life left)                                    | `phase.cause`: a fight with an enemy id, starved, lava, or an event; `run.lives`                                                                                          | `retryLevel`                                                                                                             |
+| Run over                 | `runOver`                                                        | `phase.won`, `phase.score` (each part and `total`), `phase.cause`, `run.stats`                                                                                            | `startRun`, `quitToMenu`                                                                                                 |
+| Pause menu               | over any run screen, UI-only                                     | `run.lives`: Restart level is unavailable with 0                                                                                                                          | `restartLevel` after the confirm dialog, `quitToMenu`                                                                    |
+| Deck view                | over any run screen, UI-only                                     | `run.deck`                                                                                                                                                                | In removal mode: `removeCard { deckIndex }`                                                                              |
 
-| Action                                                  | Phase         | Does                                                                                                                                      |
-| ------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `{ type: 'startRun' }`                                  | any           | A new run on the first level                                                                                                              |
-| `{ type: 'planRoute', route }`                          | `map`         | Replaces the planned route: the tiles to step on, each next to the one before, the first next to the player. `[]` clears it               |
-| `{ type: 'go' }`                                        | `map`         | Walks the route. It stops on an unresolved location, which starts a fight or opens a chest; the rest of the route is kept for the next Go |
-| `{ type: 'confirmBoss' }`, `{ type: 'cancelBoss' }`     | `bossConfirm` | Fights the boss, or stays and clears the route                                                                                            |
-| `{ type: 'playCard', handIndex }`                       | `fight`       | Plays that card of the hand, if there is energy for it                                                                                    |
-| `{ type: 'endTurn' }`                                   | `fight`       | The enemy acts, and the next turn starts                                                                                                  |
-| `{ type: 'pickCard', index }`, `{ type: 'skipReward' }` | `reward`      | Takes that card into the deck, or moves on without one                                                                                    |
+TopBar's DeckButton and MenuButton open the overlays with `useOverlays().open('deck')` or `open('pause')`; Remove a card in the village opens `open('removal')`. A `?seed=` link opens straight into a run; without one, the game starts on the Main menu.
 
-An action that doesn't fit the phase changes nothing.
+An action that doesn't fit the phase changes nothing. The actions marked in `core/reducer.ts` as `TODO(P2, #53)` are typed and routed, but do nothing until #53 lands; until then a Mystery event can be left with `leaveLocation`, so a run never sticks.
 
 ### Ready-made answers for screens
 
 - `routeCost(content, level)` from `core/map.ts`: the food and health the planned route costs, step by step, for the preview before Go.
 - `intentOf(content, fight)` and `canPlay(content, fight, handIndex)` from `core/fight.ts`: what the enemy's intent shows (the real damage after strength and Chill), and whether a card can be played now.
-- `locationAt(level, hex)` from `core/map.ts`: the location on a tile.
+- `locationAt(level, hex)` and `pathTo(from, to)` from `core/map.ts`: the location on a tile, and a shortest chain of steps.
+- `villageServices` from `core/village.ts`, and `eventOf` and `eventChoices` from `core/events.ts`.
+- `cardOf` and `enemyOf` from `core/content.ts`: a card or an enemy by id.
 
 Add `?debug` to the URL to print the state as JSON in the browser console after every action, for bug reports. When a screen needs something the state doesn't give yet, ask the programmer.
 

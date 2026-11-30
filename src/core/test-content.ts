@@ -1,5 +1,12 @@
 import numbersJson from '../../data/numbers.json';
-import { cardsFileSchema, enemiesFileSchema, levelSchema, numbersSchema } from '../data/schema';
+import {
+  blessingsFileSchema,
+  cardsFileSchema,
+  enemiesFileSchema,
+  eventsFileSchema,
+  levelSchema,
+  numbersSchema,
+} from '../data/schema';
 import type { Content } from './content';
 
 /** A small, fixed set of content for the core's unit tests, independent of the example files. */
@@ -19,6 +26,53 @@ const cards = cardsFileSchema.parse([
   card('deep-freeze', 'rare', 1, [effect('applyFreeze'), effect('exhaust')]),
   card('inferno', 'rare', 2, [effect('dealDamage', 20)]),
   card('aegis', 'rare', 1, [effect('gainBlock', 15)]),
+]);
+
+const blessings = blessingsFileSchema.parse([
+  blessing('iron-skin', 'fightStart', [effect('gainBlock', 3)]),
+  blessing('full-pack', 'onPickup', [effect('gainFood', 3)]),
+  blessing('heart', 'onPickup', [effect('gainMaxHealth', 5)]),
+  blessing('sharp', 'turnStart', [effect('gainStrength', 1)]),
+]);
+
+const events = eventsFileSchema.parse([
+  {
+    id: 'well',
+    name: 'Well',
+    text: 'A well.',
+    choices: [
+      {
+        label: 'Reach in',
+        cost: { health: 5 },
+        outcomes: [
+          { chance: 50, text: 'Gold.', effects: [effect('gainGold', 30)] },
+          {
+            chance: 50,
+            text: 'A key and cards.',
+            effects: [effect('gainKey', 1), { type: 'cardReward', rarity: 'rare' }],
+          },
+        ],
+      },
+      {
+        label: 'Pay',
+        cost: { gold: 30 },
+        outcomes: [{ chance: 100, text: 'A blessing.', effects: [{ type: 'gainBlessing' }] }],
+      },
+      { label: 'Leave', outcomes: [{ chance: 100, text: 'Nothing.', effects: [] }] },
+    ],
+  },
+  {
+    id: 'trap',
+    name: 'Trap',
+    text: 'A trap.',
+    choices: [
+      {
+        label: 'Step in',
+        outcomes: [{ chance: 100, text: 'Ouch.', effects: [effect('loseHealth', 100)] }],
+      },
+      { label: 'Leave', outcomes: [{ chance: 100, text: 'Nothing.', effects: [] }] },
+    ],
+  },
 ]);
 
 const enemies = enemiesFileSchema.parse([
@@ -45,7 +99,7 @@ const enemies = enemiesFileSchema.parse([
 
 /**
  * A small level 1 map: start bottom-left, boss top-right, one swamp tile next to the start, and a
- * location of every kind the stage 1 core resolves.
+ * location of every kind.
  */
 export const testMap = levelSchema.parse({
   id: 'test-wood',
@@ -70,6 +124,8 @@ export const testMap = levelSchema.parse({
     { at: [4, 6], type: 'locked-chest' },
     { at: [6, 6], type: 'elite' },
     { at: [0, 2], type: 'village' },
+    { at: [2, 2], type: 'shrine' },
+    { at: [4, 1], type: 'mystery' },
   ],
   slots: [{ at: [4, 3], allow: ['monster', 'chest'] }],
   intendedRoutes: {
@@ -92,8 +148,8 @@ export const testContent: Content = {
   catalogue: {
     cards: new Map(cards.map((entry) => [entry.id, entry])),
     enemies: new Map(enemies.map((entry) => [entry.id, entry])),
-    blessings: new Map(),
-    events: new Map(),
+    blessings: new Map(blessings.map((entry) => [entry.id, entry])),
+    events: new Map(events.map((entry) => [entry.id, entry])),
     levels: [testMap],
     tutorial: undefined,
   },
@@ -107,6 +163,10 @@ export const starterDeck: readonly string[] = cards.flatMap(({ id, copies }) =>
 
 function card(id: string, rarity: string, cost: number, effects: object[], copies?: number) {
   return { id, name: id, family: 'weapon', rarity, copies, cost, effects, text: id };
+}
+
+function blessing(id: string, trigger: string, effects: object[]) {
+  return { id, name: id, text: id, trigger, effects };
 }
 
 function move(id: string, intent: string, amount: number) {
