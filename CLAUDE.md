@@ -6,20 +6,20 @@ Single-player, turn-based fantasy roguelite for the browser: cross a hand-made 9
 
 Update this section whenever a stage ends or a decision changes.
 
-- **Stage 0 (kick-off).** See `plan/HexBound_Team_Plan.md` → Stage 0.
-- **Programmer stage 0 is done**: TypeScript, Vite and Preact, with the hex map in SVG (`README.md` has the reasons, the structure and how screens work with the game); content data format in `data/README.md`.
-  - The build draws the grid of the first level in `data/levels/levels.json`: map 1, Whisperwood (`data/levels/whisperwood.json`).
-  - GitHub Pages deploys every merge to `main`. `main` is protected: a pull request with 1 approval and a passing `build` check, for everyone.
-  - The game state and actions are only what stage 0 needs. Stage 1 adds to them from the tester's rules.
-- **UI / level design stage 0 is done**, in `design/`:
-  - fixed UI rules, tokens, layout, map and fight wireframes, the map file format, icons and fonts
-  - the visual direction is **approved by the PM**
-  - map 1, Whisperwood: `data/levels/whisperwood.json`, built to `plan/route-intent.md`
-- **PM stage 0 is done**, in `plan/`:
+- **Stage 1 (first level) is finishing; stage 2 (full game) started on 29.11.** Target dates: `plan/HexBound_Team_Plan.md` → Timeline. Each role's tasks: `plan/Stage<N>_<Role>.txt`.
+- **Stage 0 is done:**
+  - TypeScript, Vite and Preact, with the hex map in SVG (`README.md` has the reasons, the structure and how screens work with the game); content data format in `data/README.md`
+  - GitHub Pages deploys every merge to `main`. `main` is protected: a pull request with 1 approval and a passing `build` check, for everyone
+  - `design/`: fixed UI rules, tokens, layout, map and fight wireframes, the map file format, icons and fonts. The visual direction is **approved by the PM**
   - the game rules: `plan/HexBound_DD.md` → 4. Rules, with every number in 4.9. `plan/reviews/stage-0-answers.md` maps each question of the tester's design review to its rule
   - in-game text is **English**, so Cinzel stays the heading font
-  - the route intent for map 1: `plan/route-intent.md`
-  - the task board: the [Stage 1 milestone](https://github.com/DavidkJun/hexbound/milestone/1), one issue per task with one owner
+- **Stage 1 in `main`:**
+  - the run, map movement, food and locations; the combat core and fight rewards
+  - the system screens
+  - map 1, Whisperwood (`data/levels/whisperwood.json`), built to `plan/route-intent.md`
+  - level 1 cards, enemies and the tutorial fight (`data/cards/`, `data/enemies/whisperwood.json`, `data/tutorial/`)
+  - what is still open: the [Stage 1 milestone](https://github.com/DavidkJun/hexbound/milestone/1), one issue per task with one owner
+- **Stage 2:** the route intent for maps 2 and 3 is in `plan/route-intent.md`. Maps 2 and 3, the level 2 and 3 enemies and the reward effects come in their own pull requests.
 
 ## Decisions that override the stage briefs
 
@@ -38,7 +38,7 @@ The stage 0 briefs were written before these were decided. Where a brief says ot
 | `plan/HexBound_DD.md` | Design document: what the game is, and its rules. `HexBound_DD.pdf` is exported from it | PM / Game designer |
 | `plan/reviews/`, `plan/route-intent.md` | PM answers to reviews; what each map's routes must offer | PM / Game designer |
 | `plan/HexBound_Team_Plan.md` | Stages, roles, handoffs | PM / Game designer |
-| `plan/Stage0_*.txt` | Stage 0 brief for each role | PM / Game designer |
+| `plan/Stage<N>_*.txt` | Brief for each role and stage; target dates in `plan/HexBound_Team_Plan.md` → Timeline | PM / Game designer |
 | `design/` | How the game looks: UI rules, tokens, layout, screen specs, map format. Start at `design/README.md` | UI / Level designer |
 | `data/levels/` | Map files (JSON) | UI / Level designer |
 | `data/cards/`, `enemies/`, `blessings/`, `events/` | Game content (JSON). Format in `data/README.md`, which the programmer owns | PM / Game designer |
