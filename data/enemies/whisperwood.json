@@ -101,7 +101,7 @@
     "name": "Goblin chief",
     "kind": "boss",
     "land": "whisperwood",
-    "health": 90,
+    "health": 70,
     "moves": [
       {
         "id": "cleave",
