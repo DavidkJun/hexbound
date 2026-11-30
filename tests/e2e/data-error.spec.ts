@@ -68,15 +68,8 @@ test.afterAll(() => {
   if (copy) rmSync(copy, { recursive: true, force: true });
 });
 
-/**
- * The screen as design/screens.md → System screens specifies it since #15. PR #38 builds it; until it
- * is merged the build still shows the stage 0 screen, so on main this test is an expected failure.
- * E2E_AFTER_38=1 checks a build that has #38 (and, once #38 is merged, the flag goes away).
- */
-const pending38 = process.env.E2E_AFTER_38 !== '1';
-
+/** The screen as design/screens.md → System screens specifies it since #15, built by PR #38. */
 test('TC-E2E-06a a broken real level shows DataErrorScreen as screens.md specifies', async ({ page }) => {
-  test.fail(pending38, 'waits for #38 (system screens)');
   await page.goto(`http://localhost:${PORT}/?seed=7`);
   const screen = page.locator('#DataErrorScreen');
   await expect(screen).toBeVisible();

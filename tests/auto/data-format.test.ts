@@ -65,8 +65,9 @@ describe('TC-DATA-01 cards', () => {
 });
 
 describe('TC-DATA-02 effects (one shared vocabulary)', () => {
+  // applyFreeze has no amount since #37 (DD 4.7: Freeze doesn't stack), see TC-DATA-02f.
   const amountTypes = [
-    'dealDamage', 'gainBlock', 'gainEnergy', 'draw', 'applyFreeze', 'applyChill',
+    'dealDamage', 'gainBlock', 'gainEnergy', 'draw', 'gainStrength', 'applyChill',
     'heal', 'loseHealth', 'gainFood', 'loseFood', 'gainGold', 'loseGold',
   ];
   it.each(amountTypes)('TC-DATA-02a accepts %s with amount 1 (boundary)', (type) => {
@@ -86,6 +87,19 @@ describe('TC-DATA-02 effects (one shared vocabulary)', () => {
   });
   it.each(['dealdamage', 'damage', 'gainShield', 'applyBurn'])('TC-DATA-02e rejects the unknown effect "%s"', (type) => {
     expect(firstEntry(CARDS, cards, card({ effects: [{ type, amount: 1 }] }))).not.toEqual([]);
+  });
+  it('TC-DATA-02f accepts applyFreeze without an amount and rejects it with one (DD 4.7)', () => {
+    expect(firstEntry(CARDS, cards, card({ effects: [{ type: 'applyFreeze' }, { type: 'exhaust' }] }))).toEqual([]);
+    expect(firstEntry(CARDS, cards, card({ effects: [{ type: 'applyFreeze', amount: 1 }, { type: 'exhaust' }] }))).not.toEqual([]);
+  });
+  it.each([
+    { type: 'gainKey', amount: 1 },
+    { type: 'gainMaxHealth', amount: 5 },
+    { type: 'cardReward', rarity: 'rare' },
+    { type: 'gainBlessing' },
+  ])('TC-DATA-02g rejects the reward $type on a card, naming where it works (#47)', (effect) => {
+    const problems = firstEntry(CARDS, cards, card({ effects: [{ type: 'dealDamage', amount: 1 }, effect] }));
+    expect(problems.map((p) => p.message)).toEqual([`"${effect.type}" works only in blessings and event outcomes`]);
   });
 });
 

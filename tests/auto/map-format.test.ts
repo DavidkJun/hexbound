@@ -26,11 +26,16 @@ describe('TC-MAP-00 baseline', () => {
 });
 
 describe('TC-MAP-01 rule 1: id equals the file name', () => {
+  // A renamed copy is a real level file, so the loader also asks for levels.json (BUG-014 fix).
+  // Only the problems of the file under test count here; TC-MAP-12d tests levels.json.
+  const inFile = (changes: Record<string, unknown>, path: string) =>
+    problemsWith(changes, path).filter((p) => p.file === path);
+
   it('TC-MAP-01a accepts the id of a renamed file when they match', () => {
-    expect(problemsWith({ id: 'whisperwood' }, 'data/levels/whisperwood.json')).toEqual([]);
+    expect(inFile({ id: 'whisperwood' }, 'data/levels/whisperwood.json')).toEqual([]);
   });
   it('TC-MAP-01b rejects an id that differs from the file name', () => {
-    const problems = problemsWith({ id: 'frostpeak' }, 'data/levels/whisperwood.json');
+    const problems = inFile({ id: 'frostpeak' }, 'data/levels/whisperwood.json');
     expect(problems).toHaveLength(1);
     expect(problems[0]).toMatchObject({ file: 'data/levels/whisperwood.json', field: 'id' });
   });
@@ -233,7 +238,7 @@ describe('TC-MAP-07 rule 7: location types and allow lists', () => {
   it('TC-MAP-07f-control accepts an allow list of distinct types', () => {
     expect(problemsWith({ slots: [{ at: [2, 5], allow: ['monster', 'chest'] }] })).toEqual([]);
   });
-  it.fails('BUG-015 TC-MAP-07f rejects an allow list that repeats a type', () => {
+  it('TC-MAP-07f rejects an allow list that repeats a type (regression BUG-015)', () => {
     expect(fieldsOf({ slots: [{ at: [2, 5], allow: ['monster', 'monster', 'chest'] }] })).toEqual([
       'slots[0].allow',
     ]);
@@ -315,10 +320,10 @@ describe('TC-MAP-10 rule 10: boss.enemy is an existing enemy', () => {
     expect(fieldsOf({ boss: { at: [8, 0], enemy: 'ember-dragon' } })).toEqual(['boss.enemy']);
   });
   // map-format.md rule 10 (since main abced2c, answer N-05): the boss must have "kind": "boss".
-  it.fails.each([
+  it.each([
     ['a normal enemy', 'bog-rat'],
     ['an elite', 'frost-wisp'],
-  ])('BUG-013 TC-MAP-10d rejects %s (%s) as the boss', (_, enemy) => {
+  ])('TC-MAP-10d rejects %s (%s) as the boss (regression BUG-013)', (_, enemy) => {
     expect(fieldsOf({ boss: { at: [8, 0], enemy } })).toEqual(['boss.enemy']);
   });
   it('TC-MAP-10c skips the check while there are no enemy files (stage 0)', () => {
@@ -378,7 +383,7 @@ describe('TC-MAP-12 levels.json', () => {
   });
 
   // map-format.md (since main abced2c, answer N-06): "A missing levels.json is a data error."
-  it.fails('BUG-014 TC-MAP-12d a real level file without levels.json is a data error', () => {
+  it('TC-MAP-12d a real level file without levels.json is a data error (regression BUG-014)', () => {
     const files = [...exampleFiles.filter((f) => !f.path.startsWith('data/levels/')), realLevel('whisperwood-test')];
     expect(problemsOf(files).some((p) => p.message.includes('levels.json is missing'))).toBe(true);
   });
