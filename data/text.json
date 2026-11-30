@@ -6,5 +6,6 @@
   "build.seed": "seed",
   "build.exampleMap": "Example map",
   "dataError.title": "Data error",
-  "windowTooSmall.message": "Hexbound needs a desktop browser window of at least 960 × 540."
+  "windowTooSmall.message": "Hexbound needs a desktop browser window of at least 960 × 540.",
+  "menu.iconCredits": "Icons by Lorc, Delapouite, Skoll and Faithtoken from game-icons.net, CC BY 3.0"
 }
