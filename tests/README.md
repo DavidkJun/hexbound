@@ -12,7 +12,7 @@ Owner: Tester. Everything here is the tester's work. It reads the other roles' f
 | Bug reporting, build and seed, test levels | Programmer, everyone | [test-plan.md](test-plan.md) |
 | Test cases + traceability | Everyone | [test-cases/](test-cases/README.md) |
 | Bug reports (16: 11 fixed in `main`, 3 fixed on PR branches, 2 open), also GitHub issues | Owners | [bugs/](bugs/README.md) |
-| Automated tests (314 acceptance + 25 e2e, also run on the deployed build and on PR branches) | — | [auto/](auto/), [e2e/](e2e/) |
+| Automated tests (acceptance + e2e, also run on the deployed build and on PR branches; the stage 1 tests are in `auto/` too) | — | [auto/](auto/), [e2e/](e2e/) |
 | Evidence: logs, JUnit, HTML report, screenshots, run report; first run and retest | Everyone | [results/stage-0/](results/stage-0/README.md), [results/stage-0/retest/](results/stage-0/retest/README.md), [retest-2/](results/stage-0/retest-2/README.md) |
 
 ## Stage 1 deliverables
@@ -20,8 +20,15 @@ Owner: Tester. Everything here is the tester's work. It reads the other roles' f
 | What | For | File |
 |---|---|---|
 | Testable rules for the map, movement and food (#25), and for combat and keywords (#26), with 12 open questions for the PM | Programmer, PM | [rules/](rules/README.md) |
-| Acceptance tests of the stage 1 core (#27, #28), run on the programmer's PR branch until it is merged | — | [stage-1/](stage-1/) |
+| Acceptance tests of the stage 1 core (#27, #28): `combat.test.ts` (FIGHT-nn) and `run-map.test.ts` (MAP-nn), in the main suite since the core is in `main` | — | [auto/](auto/) |
 | First test pass on PR #40: 69 pass, 9 for stage 2, mutation check 10/10 | Everyone | [results/stage-1/first-pass/](results/stage-1/first-pass/README.md) |
+
+## Finish plan deliverables
+
+| What | For | File |
+|---|---|---|
+| T1 (#58): all tests on `main` (415 acceptance + 25 e2e), BUG-014 and 016 closed, fight lengths of all 15 enemies | PM, everyone | [results/finish-t1/](results/finish-t1/README.md) |
+| Fight length simulator: real data and combat core, two scripted players, numbers can be tried in memory (`FL_BOSS_HEALTH`, `FL_MOVE_DAMAGE`) | PM (balance) | [tools/fight-length.ts](tools/fight-length.ts) |
 
 ## Run the automated tests
 
@@ -44,7 +51,6 @@ node tests/tools/junit-to-md.mjs latest    # results/latest/test-run-report.md
 | `E2E_OUT` | `e2e` | Folder for the reports and screenshots (default `tests/results/latest`, not committed) |
 | `E2E_BASE_URL` | `e2e` | Test an already deployed build instead of a local one, e.g. `https://davidkjun.github.io/hexbound/` |
 | `E2E_COMMIT` | `e2e` | The commit the deployed build should show in its corner (default: local `HEAD`) |
-| `E2E_AFTER_38` | `e2e` | `1` checks the system screens of PR #38 (`DataErrorScreen` spec, `WindowTooSmall`) instead of expecting them to fail; goes away once #38 is merged |
 
 The full retest commands are in [results/stage-0/retest/README.md](results/stage-0/retest/README.md).
 

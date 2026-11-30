@@ -1,0 +1,32 @@
+# e2e on a local build of test/stage-1 39d779d (main 70b1733 merged in) — 2026-11-30T23:03:21+02:00
+
+
+Running 25 tests using 1 worker
+
+  ✓   1 [chromium] › e2e/data-error.spec.ts:89:1 › TC-E2E-06a a broken real level shows DataErrorScreen as screens.md specifies (317ms)
+  ✓   2 [chromium] › e2e/data-error.spec.ts:115:1 › TC-E2E-06b the same problem is reported by `npm run check:data` in the terminal (628ms)
+  ✓   3 [chromium] › e2e/smoke.spec.ts:55:3 › TC-E2E-01 the build opens › TC-E2E-01a page loads with no errors and no requests to other sites (no font CDN) (272ms)
+  ✓   4 [chromium] › e2e/smoke.spec.ts:69:3 › TC-E2E-01 the build opens › TC-E2E-01b Inter and Cinzel are served from assets/fonts (238ms)
+  ✓   5 [chromium] › e2e/smoke.spec.ts:91:3 › TC-E2E-02 canvas and grid placement (ui-rules.md §1, §5) › TC-E2E-02a GameCanvas is exactly 1280 × 720 at a 1280 × 720 window (219ms)
+  ✓   6 [chromium] › e2e/smoke.spec.ts:102:3 › TC-E2E-02 canvas and grid placement (ui-rules.md §1, §5) › TC-E2E-02b HexGrid sits at x 150, y 89, 644 × 597.56 (layout.json) (205ms)
+  ✓   7 [chromium] › e2e/smoke.spec.ts:112:3 › TC-E2E-02 canvas and grid placement (ui-rules.md §1, §5) › TC-E2E-02c draws 63 tiles, flat-top, odd columns pushed down (315ms)
+  ✓   8 [chromium] › e2e/smoke.spec.ts:129:3 › TC-E2E-03 terrain drawn from the map file and tokens › TC-E2E-03a every tile centre has the land colour of its terrain (pixel check on a screenshot) (262ms)
+  ✓   9 [chromium] › e2e/smoke.spec.ts:150:3 › TC-E2E-03 terrain drawn from the map file and tokens › TC-E2E-03b slow tiles carry a word marker too (colour is never the only signal, ui-rules.md §8) (237ms)
+  ✓  10 [chromium] › e2e/smoke.spec.ts:159:3 › TC-E2E-03 terrain drawn from the map file and tokens › TC-E2E-03c space outside the grid is bg.base (253ms)
+  ✓  11 [chromium] › e2e/smoke.spec.ts:168:3 › TC-E2E-04 build and seed are shown (Stage0_Tester.txt §4) › TC-E2E-04a BuildInfo shows the commit of this build and the seed from the URL (308ms)
+  ✓  12 [chromium] › e2e/smoke.spec.ts:184:3 › TC-E2E-04 build and seed are shown (Stage0_Tester.txt §4) › TC-E2E-04b without ?seed a new seed 0–999999 is chosen and shown (196ms)
+  ✓  13 [chromium] › e2e/smoke.spec.ts:194:3 › TC-E2E-04 build and seed are shown (Stage0_Tester.txt §4) › TC-E2E-04c a seed that is not a number falls back to a new seed instead of breaking (186ms)
+  ✓  14 [chromium] › e2e/smoke.spec.ts:203:3 › TC-E2E-04 build and seed are shown (Stage0_Tester.txt §4) › TC-E2E-04d the same seed renders the same screen twice (243ms)
+  ✓  15 [chromium] › e2e/smoke.spec.ts:241:5 › TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 960 × 540 (smallest supported window) scales by 0.750, keeps 16:9 and centres the canvas (281ms)
+  ✓  16 [chromium] › e2e/smoke.spec.ts:241:5 › TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 1920 × 1080 (full HD) scales by 1.500, keeps 16:9 and centres the canvas (421ms)
+  ✓  17 [chromium] › e2e/smoke.spec.ts:241:5 › TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 1280 × 1000 (tall window: bars top and bottom) scales by 1.000, keeps 16:9 and centres the canvas (390ms)
+  ✓  18 [chromium] › e2e/smoke.spec.ts:241:5 › TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 1600 × 720 (wide window: bars left and right) scales by 1.000, keeps 16:9 and centres the canvas (369ms)
+  ✓  19 [chromium] › e2e/smoke.spec.ts:241:5 › TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 1366 × 768 (common laptop, not exactly 16:9) scales by 1.067, keeps 16:9 and centres the canvas (323ms)
+  ✓  20 [chromium] › e2e/smoke.spec.ts:262:3 › TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05f resizing the window after load rescales the canvas (209ms)
+  ✓  21 [chromium] › e2e/smoke.spec.ts:281:5 › TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07a 959 × 540 shows the message instead of the canvas (204ms)
+  ✓  22 [chromium] › e2e/smoke.spec.ts:281:5 › TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07a 960 × 539 shows the message instead of the canvas (178ms)
+  ✓  23 [chromium] › e2e/smoke.spec.ts:281:5 › TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07a 800 × 600 shows the message instead of the canvas (170ms)
+  ✓  24 [chromium] › e2e/smoke.spec.ts:296:3 › TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07b exactly 960 × 540 (boundary) still shows the game (198ms)
+  ✓  25 [chromium] › e2e/smoke.spec.ts:307:3 › TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07c growing the window back brings the same game back (220ms)
+
+  25 passed (11.1s)
