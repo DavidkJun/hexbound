@@ -1,0 +1,43 @@
+# fight length: options for the PM (#49), numbers changed in memory only — 2026-11-30T23:03:41+02:00
+
+## FL_BOSS_HEALTH=frost-giant:80,avalanche-golem:60
+| avalanche-golem | elite | 60 | starter + 4 commons + 1 rare | — | 8 · 11 | 5 · 7 | 0% / 0% | 16 / 29 |
+| frost-giant | boss | 80 | starter + 4 commons + 1 rare | 6–10 | 14 · 17 | 8 · 10 | 0% / 1.5% | 21 / 37 |
+| obsidian-sentinel | elite | 85 | starter + 6 commons + 2 rares | — | 10 · 13 | 6 · 8 | 53.5% / 57% | 60 / 60 |
+| ember-dragon | boss | 130 | starter + 6 commons + 2 rares | 6–10 | 13 · 19 | 8 · 9 | 72.5% / 97% | 60 / 60 |
+
+## FL_BOSS_HEALTH=frost-giant:75,avalanche-golem:55
+| avalanche-golem | elite | 55 | starter + 4 commons + 1 rare | — | 8 · 11 | 5 · 7 | 0% / 0% | 14 / 27 |
+| frost-giant | boss | 75 | starter + 4 commons + 1 rare | 6–10 | 11 · 17 | 7 · 10 | 0% / 1.5% | 20 / 35 |
+| obsidian-sentinel | elite | 85 | starter + 6 commons + 2 rares | — | 10 · 13 | 6 · 8 | 53.5% / 57% | 60 / 60 |
+| ember-dragon | boss | 130 | starter + 6 commons + 2 rares | 6–10 | 13 · 19 | 8 · 9 | 72.5% / 97% | 60 / 60 |
+
+## FL_BOSS_HEALTH=ember-dragon:110,obsidian-sentinel:70
+| avalanche-golem | elite | 70 | starter + 4 commons + 1 rare | — | 10 · 14 | 7 · 8 | 0% / 0% | 19 / 34 |
+| frost-giant | boss | 100 | starter + 4 commons + 1 rare | 6–10 | 17 · 23 | 10 · 12 | 0% / 13.5% | 26 / 48 |
+| obsidian-sentinel | elite | 70 | starter + 6 commons + 2 rares | — | 9 · 12 | 6 · 7 | 17% / 14.5% | 45 / 48 |
+| ember-dragon | boss | 110 | starter + 6 commons + 2 rares | 6–10 | 12 · 17 | 8 · 9 | 51.5% / 79.5% | 60 / 60 |
+
+## FL_BOSS_HEALTH=ember-dragon:90,obsidian-sentinel:55
+| avalanche-golem | elite | 70 | starter + 4 commons + 1 rare | — | 10 · 14 | 7 · 8 | 0% / 0% | 19 / 34 |
+| frost-giant | boss | 100 | starter + 4 commons + 1 rare | 6–10 | 17 · 23 | 10 · 12 | 0% / 13.5% | 26 / 48 |
+| obsidian-sentinel | elite | 55 | starter + 6 commons + 2 rares | — | 8 · 11 | 5 · 6 | 3% / 2.5% | 32 / 36 |
+| ember-dragon | boss | 90 | starter + 6 commons + 2 rares | 6–10 | 11 · 15 | 7 · 8 | 17% / 32.5% | 48 / 56 |
+
+## FL_BOSS_HEALTH=ember-dragon:110,obsidian-sentinel:70 FL_MOVE_DAMAGE=ember-dragon.inferno:18
+| avalanche-golem | elite | 70 | starter + 4 commons + 1 rare | — | 10 · 14 | 7 · 8 | 0% / 0% | 19 / 34 |
+| frost-giant | boss | 100 | starter + 4 commons + 1 rare | 6–10 | 17 · 23 | 10 · 12 | 0% / 13.5% | 26 / 48 |
+| obsidian-sentinel | elite | 70 | starter + 6 commons + 2 rares | — | 9 · 12 | 6 · 7 | 17% / 14.5% | 45 / 48 |
+| ember-dragon | boss | 110 | starter + 6 commons + 2 rares | 6–10 | 14 · 18 | 8 · 10 | 3.5% / 41% | 38 / 57 |
+
+## FL_BOSS_HEALTH=ember-dragon:100,obsidian-sentinel:65 FL_MOVE_DAMAGE=ember-dragon.inferno:18,ember-dragon.claw:10
+| avalanche-golem | elite | 70 | starter + 4 commons + 1 rare | — | 10 · 14 | 7 · 8 | 0% / 0% | 19 / 34 |
+| frost-giant | boss | 100 | starter + 4 commons + 1 rare | 6–10 | 17 · 23 | 10 · 12 | 0% / 13.5% | 26 / 48 |
+| obsidian-sentinel | elite | 65 | starter + 6 commons + 2 rares | — | 8 · 11 | 5 · 7 | 9.5% / 8% | 40 / 46 |
+| ember-dragon | boss | 100 | starter + 6 commons + 2 rares | 6–10 | 13 · 15 | 8 · 10 | 0% / 6.5% | 25 / 43 |
+
+## FL_BOSS_HEALTH=ember-dragon:100,obsidian-sentinel:65 FL_MOVE_DAMAGE=ember-dragon.inferno:20,ember-dragon.claw:11,obsidian-sentinel.crush:13
+| avalanche-golem | elite | 70 | starter + 4 commons + 1 rare | — | 10 · 14 | 7 · 8 | 0% / 0% | 19 / 34 |
+| frost-giant | boss | 100 | starter + 4 commons + 1 rare | 6–10 | 17 · 23 | 10 · 12 | 0% / 13.5% | 26 / 48 |
+| obsidian-sentinel | elite | 65 | starter + 6 commons + 2 rares | — | 8 · 11 | 5 · 7 | 3.5% / 2.5% | 29 / 38 |
+| ember-dragon | boss | 100 | starter + 6 commons + 2 rares | 6–10 | 13 · 15 | 8 · 10 | 0.5% / 14% | 32 / 47 |
