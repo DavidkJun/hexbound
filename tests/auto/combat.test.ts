@@ -1,5 +1,5 @@
 /**
- * Combat rules FIGHT-nn (tests/rules/stage-1-combat.md) against the combat core of PR #39.
+ * Combat rules FIGHT-nn (tests/rules/stage-1-combat.md) against the combat core (src/core/fight.ts, from PR #39).
  * Content: the programmer's fixed test content (src/core/test-content.ts): Strike 6, Defend 5,
  * Ice Shard 4 + Chill 1, Ration (0, +2 food, Exhaust), rat 20 H (bite 8, bite 8, burrow 5 block).
  * Expected numbers are worked out here from the rules, not read from the code.

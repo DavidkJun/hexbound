@@ -26,11 +26,16 @@ describe('TC-MAP-00 baseline', () => {
 });
 
 describe('TC-MAP-01 rule 1: id equals the file name', () => {
+  // A renamed copy is a real level file, so the loader also asks for levels.json (BUG-014 fix).
+  // Only the problems of the file under test count here; TC-MAP-12d tests levels.json.
+  const inFile = (changes: Record<string, unknown>, path: string) =>
+    problemsWith(changes, path).filter((p) => p.file === path);
+
   it('TC-MAP-01a accepts the id of a renamed file when they match', () => {
-    expect(problemsWith({ id: 'whisperwood' }, 'data/levels/whisperwood.json')).toEqual([]);
+    expect(inFile({ id: 'whisperwood' }, 'data/levels/whisperwood.json')).toEqual([]);
   });
   it('TC-MAP-01b rejects an id that differs from the file name', () => {
-    const problems = problemsWith({ id: 'frostpeak' }, 'data/levels/whisperwood.json');
+    const problems = inFile({ id: 'frostpeak' }, 'data/levels/whisperwood.json');
     expect(problems).toHaveLength(1);
     expect(problems[0]).toMatchObject({ file: 'data/levels/whisperwood.json', field: 'id' });
   });
@@ -378,7 +383,7 @@ describe('TC-MAP-12 levels.json', () => {
   });
 
   // map-format.md (since main abced2c, answer N-06): "A missing levels.json is a data error."
-  it.fails('BUG-014 TC-MAP-12d a real level file without levels.json is a data error', () => {
+  it('TC-MAP-12d a real level file without levels.json is a data error (regression BUG-014)', () => {
     const files = [...exampleFiles.filter((f) => !f.path.startsWith('data/levels/')), realLevel('whisperwood-test')];
     expect(problemsOf(files).some((p) => p.message.includes('levels.json is missing'))).toBe(true);
   });
