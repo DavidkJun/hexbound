@@ -1,0 +1,47 @@
+HEXBOUND - FINISH PLAN - PM / GAME DESIGNER
+
+Goal: all content is in, nobody is blocked, the balance hits the targets, and the release, the report and the presentation are ready on 7.12.
+
+Board: the Finish milestone. The order and the dates for the whole team are in plan/Finish_Plan.md.
+
+
+M1. All remaining content (#62) - due Tue 1.12
+
+One pull request in data/:
+- cards up to 22: a few more commons and rares, so each family has a direction
+- 10 blessings, with their triggers (onPickup, levelStart, fightStart, turnStart)
+- 6-8 events, with costs and chances, shared by all three levels
+Check the numbers against plan/HexBound_DD.md 4.9 and data/numbers.json. Send the programmer the link.
+
+Done when: npm run check passes and it is merged.
+
+
+M2. Board, status notes and decisions (#63) - every 2 days
+
+- Keep the Finish milestone current: every open issue has an owner and a date; close what is done.
+- A status note in plan/status/ on 30.11, 2.12, 4.12 and 6.12: done, in progress, blocked, decisions taken, next.
+- Check the chat every day: unblock anyone waiting more than half a day.
+- If D1 isn't merged by Wed 2.12 evening, ask the programmer to join it.
+- Sat 5.12 evening: announce the feature freeze.
+
+Done when: the last status note is in on 6.12.
+
+
+M3. Balance decisions (#64) - due Sat 5.12
+
+From the tester's simulator numbers (T1) and the playtest summary (T3):
+1. Enemy health and damage first, then prices and food, maps last.
+2. Targets: a full run of 35-45 min; 2-4 turns for a normal fight, 6-10 for a boss; no route always wins.
+3. Each change in data/, and each decision in the status note.
+
+Done when: the targets are met, or the gap is written down.
+
+
+M4. Release, report and presentation (#65) - due Mon 7.12
+
+- The design document matches the game; HexBound_DD.pdf exported again.
+- The tag v1.0 on the release build, with the programmer (6.12).
+- Sign off the tester's acceptance results: each fail is fixed or cut (6.12).
+- The project report and the presentation, with the designer's screenshots (7.12).
+
+Done when: the game is deployed and the presentation is ready.

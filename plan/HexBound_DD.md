@@ -326,7 +326,7 @@ The whole project is estimated at about 316 hours across the team.
 ## 9. Working rules and risks
 
 - A short weekly sync led by the PM; all tasks are tracked on one shared board.
-- Every change is reviewed by another team member before it is merged.
+- Every change goes through a pull request with a passing build check. Review was required until 30 Nov; from then it is optional, so nobody waits on a review in the last week.
 - Game content is changed through data files, so balance can be tuned without code changes.
 - Every stage ends with a playable build that the whole team tries.
 

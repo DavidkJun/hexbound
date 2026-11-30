@@ -1,0 +1,60 @@
+HEXBOUND - FINISH PLAN - PROGRAMMER
+
+Goal: every location and system of the game works, so a full run from level 1 to the Ember dragon can be played, and the release build is online on 6.12.
+
+Board: the Finish milestone. The order and the dates for the whole team are in plan/Finish_Plan.md.
+
+How to merge: open a pull request, wait for the build check, merge it yourself. Review is optional. If you change something in src/screens/, mention the designer in the pull request. Small follow-up and integration pull requests are welcome.
+
+
+P1. Screen shell (#52) - due Tue 1.12
+
+Small and first, because the designer's D2 waits on it.
+- The app decides from the game state which screen is shown: every screen in design/screens.md gets its place.
+- Each screen gets the state and the actions it needs, even if the logic behind an action comes in P2. Placeholder screens are fine.
+- Write the list of each screen's state and actions in the pull request or in README.md, and send the designer the link.
+
+Done when: the designer can build every screen without asking for state, and npm run check passes.
+
+
+P2. All remaining systems (#53) - due Thu 3.12
+
+Rules: plan/HexBound_DD.md, section 4. Every TODO(stage-2) in src/core/. In this order, so the most-used ones land first:
+1. Chest, locked chest and keys.
+2. Village: buy food, rest (and Rested), buy a card, remove a card, bounty.
+3. Shrine and blessings, with their triggers. The reward effects from #47: gainKey, gainMaxHealth, cardReward, gainBlessing.
+4. Mystery events: costs, chances, "would kill you".
+5. Hazards: ice (Chilled in the next fight) and lava (damage on the map, can kill).
+6. Levels 2 and 3: the next level, what carries over and what resets.
+7. Lives: death, retry, Restart level, Run over.
+8. Score.
+
+Everything random goes through the run's random generator, so a seed replays the same run.
+
+One pull request. If it gets too big, two: 1-4 first, then 5-8. Merge each as soon as it is green; don't stack them.
+
+Done when: a full run can be played with the placeholder screens, and npm run check passes.
+
+
+Between P2 and P3
+
+Help the designer wire D2 to the state, and fix the bugs the tester finds in T2.
+
+
+P3. Playtest fixes and the release build (#54) - due Sun 6.12
+
+- Fix the bugs from the tester and the playtests (issues on the Finish milestone), in small pull requests.
+- Feature freeze on Sat 5.12 in the evening: after it, only bug fixes.
+- Sun 6.12: the release build on GitHub Pages; the tag v1.0 on it together with the PM.
+- Check the game in Chrome and Firefox at 1280 x 720 and at the smallest window size.
+
+Done when: no open bug blocks a full run, and the deployed build is the release.
+
+
+Hand-offs
+
+- To the designer: P1's list of state and actions, on Tue 1.12.
+- To the tester: a note in the chat when P1, P2 and each fix are on the deployed build, with what changed.
+- To the PM: anything in the content that the code can't express.
+
+Blocked for more than half a day? Write in the team chat with a link.
