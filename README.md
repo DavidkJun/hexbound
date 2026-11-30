@@ -116,4 +116,4 @@ To build a screen, follow [`design/ui-rules.md`](design/ui-rules.md). In code:
 
 1. Branch from `main`, named `<type>/<scope>`, for example `feat/stage-1-map-screen`. Commits and PR titles follow [Git naming in CLAUDE.md](CLAUDE.md#git-naming).
 2. Run `npm run check`.
-3. Open a pull request. Another team member reviews every change; the UI / Level designer reviews every screen change.
+3. Open a pull request and merge it yourself once the `build` check passes. Review is optional; mention the owner of any area you touch (the UI / Level designer for screens).

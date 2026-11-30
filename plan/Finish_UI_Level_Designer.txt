@@ -1,0 +1,58 @@
+HEXBOUND - FINISH PLAN - UI / LEVEL DESIGNER
+
+Goal: the game can be played in the browser from the main menu to the score screen. You own the screens. The maps are done.
+
+Board: the Finish milestone. The order and the dates for the whole team are in plan/Finish_Plan.md.
+
+How to merge: open a pull request, wait for the build check, merge it yourself. Review is optional. If you change something in src/core/ or src/data/, mention the programmer in the pull request.
+
+
+D1. Level 1 playable in the browser (#55) - due Wed 2.12
+
+The most important pull request of the week: until it lands, nobody can play the game.
+
+Build it on the state and actions that are already in main. Nothing here waits for the programmer.
+- Actions: planRoute, go, confirmBoss, cancelBoss, playCard, endTurn, pickCard, skipReward.
+- How screens read the state: README.md in the repository root.
+
+Screens:
+1. Map (design/screens/map.md): the grid with the player and the location icons, details within 2 tiles, plan a route by clicking tiles, its food cost, Go, the boss panel, the "Fight the boss now?" confirm dialog.
+2. Fight (design/screens/fight.md): the enemy with its intent, health, block and statuses; the player's health, block, statuses and energy; the hand; draw, discard and exhaust piles; End turn.
+3. Card reward: 3 cards, pick 1 or skip, the gold won.
+4. Tutorial hints in the first fight: intent, energy, block, End turn (data/tutorial/tutorial.json).
+
+This replaces issues #33 and #34.
+
+Done when: someone who didn't build it plays level 1 from the start to the Goblin chief on the deployed build.
+
+
+D2. All other screens (#56) - due Fri 4.12
+
+One pull request, or two if it is easier (locations first, then menus). The state and actions come from the programmer's P1 (#52, due Tue 1.12); start as soon as it's merged.
+
+Screens, from design/screens.md:
+- Locations: chest, locked chest, village (with Deck view in removal mode), shrine, mystery event, event result.
+- Run flow: level intro, level complete, death and retry, run over and score.
+- Menus: main menu, credits, pause menu, deck view.
+
+These need no spec page of their own: design/ui-rules.md and the tokens are the spec. Keep them simple and consistent: one panel layout for all the location screens is fine.
+
+Done when: a full run can be played on the deployed build without a placeholder screen.
+
+
+D3. Fixes, polish and presentation visuals (#57) - due Sun 6.12
+
+- Readability and layout fixes from the tester's bugs and the playtests (from Thu 3.12 on).
+- Hit feedback in fights, if there is time after the fixes.
+- Screenshots of the map, a fight, the village and the score screen for the presentation, to the PM by Sun 6.12.
+
+Done when: no readability bug is open, and the PM has the screenshots.
+
+
+Hand-offs
+
+- To the tester: tell them in the chat when D1 and D2 are on the deployed build.
+- To the programmer: anything a screen needs that isn't in the state, as soon as you see it.
+- To the PM: the screenshots by 6.12.
+
+Blocked for more than half a day? Write in the team chat with a link.
