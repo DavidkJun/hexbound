@@ -1,12 +1,13 @@
 import { render, type VNode } from 'preact';
 import { App } from './App';
 import { createGame } from './core/state';
-import { createGameStore } from './core/store';
+import type { Content } from './core/content';
+import { createGameStore, type GameStore } from './core/store';
 import { bundledFiles } from './data/bundled-files';
 import { DataError } from './data/data-error';
-import { isExampleFile, loadCatalogue } from './data/load';
-import type { LevelMap } from './data/schema';
+import { isExampleFile, loadCatalogue, loadNumbers } from './data/load';
 import { DataErrorScreen } from './screens/data-error/DataErrorScreen';
+import { BuildInfo } from './ui/BuildInfo';
 import { applyTokens } from './ui/design';
 import { GameCanvas } from './ui/GameCanvas';
 import { GameContext } from './ui/game-context';
@@ -19,32 +20,53 @@ function readSeed(): number {
 }
 
 /**
- * TODO(stage-1): keep the whole catalogue in the game. Until data/levels/levels.json arrives with
- * the first real map there is nothing to play, so the example map is shown instead.
+ * The checked data files. Until the first real level file arrives, there is nothing to play, so
+ * the examples are played instead, with an "Example map" warning on screen
+ * (design/levels/map-format.md, #17).
  */
-function firstLevel(): LevelMap {
-  const game = bundledFiles.filter((file) => !isExampleFile(file.path));
-  const examples = bundledFiles.filter((file) => isExampleFile(file.path));
-
-  const level = loadCatalogue(game).levels[0] ?? loadCatalogue(examples).levels[0];
-  if (!level) {
+function loadContent(): { content: Content; examples: boolean } {
+  const numbers = loadNumbers(bundledFiles);
+  const game = loadCatalogue(bundledFiles.filter((file) => !isExampleFile(file.path)));
+  const examples = game.levels.length === 0;
+  const catalogue = examples
+    ? loadCatalogue(bundledFiles.filter((file) => isExampleFile(file.path)))
+    : game;
+  if (catalogue.levels.length === 0) {
     throw new DataError([{ file: 'data/levels', field: '', message: 'no level to load' }]);
   }
-  return level;
+  return { content: { catalogue, numbers }, examples };
+}
+
+/** `?debug` prints the game state as JSON in the console after every action, for bug reports. */
+function logStateForDebugging(store: GameStore): void {
+  if (!new URLSearchParams(window.location.search).has('debug')) return;
+  const log = () => {
+    console.info('[hexbound] state', JSON.stringify(store.getState()));
+  };
+  store.subscribe(log);
+  log();
 }
 
 function startGame(): VNode {
+  const seed = readSeed();
   try {
-    const store = createGameStore(createGame(readSeed()));
-    store.dispatch({ type: 'startLevel', map: firstLevel() });
+    const { content, examples } = loadContent();
+    const store = createGameStore(content, createGame(seed));
+    logStateForDebugging(store);
+    store.dispatch({ type: 'startRun' });
     return (
       <GameContext.Provider value={store}>
-        <App />
+        <App exampleMap={examples} />
       </GameContext.Provider>
     );
   } catch (error) {
-    if (error instanceof DataError) return <DataErrorScreen problems={error.problems} />;
-    throw error;
+    if (!(error instanceof DataError)) throw error;
+    return (
+      <>
+        <DataErrorScreen problems={error.problems} />
+        <BuildInfo seed={seed} />
+      </>
+    );
   }
 }
 
