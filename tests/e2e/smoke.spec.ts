@@ -15,7 +15,9 @@ const tokens = json<{
   color: { bg: { base: string }; land: Record<string, { ground: string; hazard: string }> };
   size: { hex: { radius: number } };
 }>('design/tokens.json');
-const level = json<{ land: string; terrain: string[] }>('data/levels/_example.json');
+// The build draws the first level of data/levels/levels.json (map 1 since #43), as src/main.tsx does.
+const firstLevel = json<string[]>('data/levels/levels.json')[0];
+const level = json<{ land: string; terrain: string[] }>(`data/levels/${firstLevel}.json`);
 const R = tokens.size.hex.radius;
 const H = Math.sqrt(3) * R;
 const GRID = { x: 150, y: 89 };
@@ -203,12 +205,8 @@ test.describe('TC-E2E-05 scaling to the window (ui-rules.md §1)', () => {
   });
 });
 
-/**
- * WindowTooSmall (design/screens.md → System screens, since #15; built by PR #38). Expected failure on
- * main until #38 is merged; E2E_AFTER_38=1 checks a build that has it.
- */
+/** WindowTooSmall (design/screens.md → System screens, since #15; built by PR #38). */
 test.describe('TC-E2E-07 WindowTooSmall below 960 × 540', () => {
-  const pending38 = process.env.E2E_AFTER_38 !== '1';
   const message = 'Hexbound needs a desktop browser window of at least 960 × 540.';
 
   for (const [w, h] of [
@@ -217,7 +215,6 @@ test.describe('TC-E2E-07 WindowTooSmall below 960 × 540', () => {
     [800, 600],
   ] as const) {
     test(`TC-E2E-07a ${w} × ${h} shows the message instead of the canvas`, async ({ page }) => {
-      test.fail(pending38, 'waits for #38 (system screens)');
       await page.setViewportSize({ width: w, height: h });
       await page.goto('?seed=1');
       await expect(page.locator('#WindowTooSmall')).toHaveText(message);
@@ -234,7 +231,6 @@ test.describe('TC-E2E-07 WindowTooSmall below 960 × 540', () => {
   });
 
   test('TC-E2E-07c growing the window back brings the same game back', async ({ page }) => {
-    test.fail(pending38, 'waits for #38 (system screens)');
     await page.setViewportSize({ width: 800, height: 450 });
     await page.goto('?seed=5');
     await expect(page.locator('#WindowTooSmall')).toBeVisible();

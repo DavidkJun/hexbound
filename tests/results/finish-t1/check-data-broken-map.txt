@@ -1,0 +1,4 @@
+numbers: ok (data/numbers.json)
+examples: ok (6 cards, 3 enemies, 3 blessings, 2 events, 1 levels, a tutorial)
+game data: 1 problem(s)
+  data/levels/whisperwood.json › start[1]: tile 0,7 is outside the grid (col 0–8, row 0–6)
