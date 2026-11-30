@@ -67,6 +67,18 @@ A change to the design always goes through the same order: **PM / GD updates the
 
 A stage ends only when its "done when" check passes. Every stage ends with a playable build that the whole team tries.
 
+### Timeline
+
+From Mon 30 Nov, stages 2 to 5 are done as one push to the release, in a few big pull requests per person: **[`Finish_Plan.md`](Finish_Plan.md)** has the order, the dates and the pull requests. The stage table above still says what each stage is for.
+
+| When | What |
+|---|---|
+| Thu 26 – Sat 28 Nov | 1. First level: logic, content and map 1 |
+| Mon 30 Nov – Wed 2 Dec | Level 1 playable in the browser; all content written |
+| Thu 3 – Fri 4 Dec | A full run playable: all systems and screens |
+| Sat 5 Dec | Outside playtests, balance, fixes; feature freeze in the evening |
+| Sun 6 – Mon 7 Dec | Release `v1.0`, acceptance test, report and presentation |
+
 ---
 
 ## 4. Stages in detail
@@ -202,18 +214,22 @@ Each stage lists the goal, what each role does, and the handoffs. Handoffs are l
 
 ## 5. Every stage, every week
 
-- **Weekly sync**, led by the PM: what was handed off, what is blocked, what is next.
+- **Status note** by the PM every 2 days in `plan/status/`: what was done, what is blocked, decisions, what is next.
 - **One task board.** Every task has an owner. A handoff is a task moving to the next person.
-- **Review before merge.** Every change is looked at by another team member.
+- **Pull request, then merge.** Every change is a pull request with a green `build` check. From 30 Nov review is optional: the author merges, and mentions the owner of any area they touch.
 - **Content lives in data files**, so balance can be tuned without touching code.
 - **New ideas go to the nice-to-have list**, not into the current stage.
 
 ---
 
-## 6. Stage briefs
+## 6. Briefs
 
-Each stage has one short brief per role with the concrete tasks for that stage. Briefs for stage 0:
+Each role has a short brief with the concrete tasks, in `plan/`:
 
-- `Stage0_UI_Level_Designer.txt`
-- `Stage0_Programmer.txt`
-- `Stage0_Tester.txt`
+| Part | PM / Game designer | UI / Level designer | Programmer | Tester |
+|---|---|---|---|---|
+| Stage 0 | — | `Stage0_UI_Level_Designer.txt` | `Stage0_Programmer.txt` | `Stage0_Tester.txt` |
+| Stage 1 | `Stage1_PM_Game_Designer.txt` | `Stage1_UI_Level_Designer.txt` | `Stage1_Programmer.txt` | `Stage1_Tester.txt` |
+| Finish (stages 2–5) | `Finish_PM.txt` | `Finish_UI_Level_Designer.txt` | `Finish_Programmer.txt` | `Finish_Tester.txt` |
+
+The separate stage 2–5 briefs were replaced by the finish briefs on 30 Nov; they are in the git history.
