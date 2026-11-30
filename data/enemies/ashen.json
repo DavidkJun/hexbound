@@ -1,0 +1,233 @@
+[
+  {
+    "id": "ember-imp",
+    "name": "Ember imp",
+    "kind": "normal",
+    "land": "ashen",
+    "health": 36,
+    "moves": [
+      {
+        "id": "firebolt",
+        "name": "Firebolt",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 9
+          }
+        ]
+      },
+      {
+        "id": "cackle",
+        "name": "Cackle",
+        "intent": "buff",
+        "effects": [
+          {
+            "type": "gainStrength",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "random",
+      "weights": {
+        "firebolt": 3,
+        "cackle": 1
+      }
+    }
+  },
+  {
+    "id": "ash-hound",
+    "name": "Ash hound",
+    "kind": "normal",
+    "land": "ashen",
+    "health": 44,
+    "moves": [
+      {
+        "id": "maul",
+        "name": "Maul",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 10
+          }
+        ]
+      },
+      {
+        "id": "snap",
+        "name": "Snap",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 5
+          },
+          {
+            "type": "dealDamage",
+            "amount": 5
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "cycle",
+      "order": ["maul", "snap"]
+    }
+  },
+  {
+    "id": "cinder-knight",
+    "name": "Cinder knight",
+    "kind": "normal",
+    "land": "ashen",
+    "health": 50,
+    "moves": [
+      {
+        "id": "shield-up",
+        "name": "Shield up",
+        "intent": "block",
+        "effects": [
+          {
+            "type": "gainBlock",
+            "amount": 10
+          }
+        ]
+      },
+      {
+        "id": "searing-blade",
+        "name": "Searing blade",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 12
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "cycle",
+      "order": ["shield-up", "searing-blade", "searing-blade"]
+    }
+  },
+  {
+    "id": "obsidian-sentinel",
+    "name": "Obsidian sentinel",
+    "kind": "elite",
+    "land": "ashen",
+    "health": 85,
+    "moves": [
+      {
+        "id": "crush",
+        "name": "Crush",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 17
+          }
+        ]
+      },
+      {
+        "id": "harden",
+        "name": "Harden",
+        "intent": "buff",
+        "effects": [
+          {
+            "type": "gainStrength",
+            "amount": 2
+          },
+          {
+            "type": "gainBlock",
+            "amount": 12
+          }
+        ]
+      },
+      {
+        "id": "magma-burst",
+        "name": "Magma burst",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 8
+          },
+          {
+            "type": "dealDamage",
+            "amount": 8
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "cycle",
+      "order": ["crush", "harden", "magma-burst"]
+    }
+  },
+  {
+    "id": "ember-dragon",
+    "name": "Ember dragon",
+    "kind": "boss",
+    "land": "ashen",
+    "health": 130,
+    "moves": [
+      {
+        "id": "claw",
+        "name": "Claw",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 14
+          }
+        ]
+      },
+      {
+        "id": "wing-buffet",
+        "name": "Wing buffet",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 6
+          },
+          {
+            "type": "dealDamage",
+            "amount": 6
+          }
+        ]
+      },
+      {
+        "id": "scale-guard",
+        "name": "Scale guard",
+        "intent": "block",
+        "effects": [
+          {
+            "type": "gainBlock",
+            "amount": 15
+          }
+        ]
+      },
+      {
+        "id": "inferno",
+        "name": "Inferno",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 26
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "cycle",
+      "order": ["claw", "wing-buffet", "scale-guard", "inferno"]
+    },
+    "signature": {
+      "move": "inferno",
+      "text": "Inferno: every 4th turn breathes fire for 26. Save your block for it."
+    }
+  }
+]
