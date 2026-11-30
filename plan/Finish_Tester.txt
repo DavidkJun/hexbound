@@ -1,0 +1,60 @@
+HEXBOUND - FINISH PLAN - TESTER
+
+Goal: the game is checked in the browser, the run plays the way the design says, and the release is accepted against the must-have list.
+
+Board: the Finish milestone. The order and the dates for the whole team are in plan/Finish_Plan.md.
+
+How to merge: open a pull request, wait for the build check, merge it yourself. Review is optional.
+
+Bugs: each bug is an issue on the Finish milestone, assigned to the owner of the broken thing, with the seed and the steps. No separate test pull request per feature: put results in tests/results/ in one pull request per task below.
+
+
+T1. Merge #41 and measure the new enemies (#58) - due Tue 1.12
+
+- Update #41 with main and merge it. Close #17 and #19 if they pass.
+- Re-run the fight simulator:
+  - the Goblin chief at 70 health (#49)
+  - the level 2 and 3 enemies (#51), with a level 1 deck plus a few commons and a rare
+- Write the numbers in #49. The PM decides the changes.
+
+Done when: #41 is merged and the PM has the numbers.
+
+
+T2. Test level 1 in the browser (#59) - due Thu 3.12
+
+As soon as the designer's D1 (#55) is on the deployed build:
+- play level 1 on each of the three routes, to the Goblin chief
+- the tutorial fight: draw order and hints
+- the states from design/screens.md, "States every screen must handle", that level 1 can reach
+- your stage 1 test cases, now through the screens
+
+Done when: level 1 is played to the boss on each route, and every bug found is an issue.
+
+
+T3. Full run test and 2 outside playtests (#60) - due Sat 5.12
+
+As soon as P2 (#53) and D2 (#56) are on the deployed build:
+1. A full run yourself: every location, both hazards, a death and a retry, Run over, the score.
+2. Two people outside the team each play a full run while you watch. Write down:
+   - the run time (target 35-45 min)
+   - the route on each level
+   - where they lost health and where they died
+   - what they didn't understand
+3. Results in tests/results/, and a short summary for the PM by Sat 5.12 midday, so the balance changes still go in that day.
+
+Done when: the PM has the summary, and every bug found is an issue.
+
+
+T4. Acceptance test (#61) - due Sun 6.12
+
+On the release candidate: each must-have in plan/HexBound_DD.md, section 5 (Scope), one line in tests/results/acceptance.md: pass, fail or cut.
+
+Done when: the file is merged, and the PM has signed off every fail and cut.
+
+
+Hand-offs
+
+- To the PM: simulator numbers (T1), the playtest summary (T3), the acceptance results (T4).
+- To the owners: bug issues, as soon as you find them.
+
+Blocked for more than half a day? Write in the team chat with a link.
