@@ -1,0 +1,222 @@
+[
+  {
+    "id": "snow-wolf",
+    "name": "Snow wolf",
+    "kind": "normal",
+    "land": "frostpeak",
+    "health": 36,
+    "moves": [
+      {
+        "id": "fang",
+        "name": "Fang",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 8
+          }
+        ]
+      },
+      {
+        "id": "lunge",
+        "name": "Lunge",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 4
+          },
+          {
+            "type": "dealDamage",
+            "amount": 4
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "random",
+      "weights": {
+        "fang": 2,
+        "lunge": 1
+      }
+    }
+  },
+  {
+    "id": "frost-sprite",
+    "name": "Frost sprite",
+    "kind": "normal",
+    "land": "frostpeak",
+    "health": 32,
+    "moves": [
+      {
+        "id": "ice-needle",
+        "name": "Ice needle",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 7
+          }
+        ]
+      },
+      {
+        "id": "rime",
+        "name": "Rime",
+        "intent": "debuff",
+        "effects": [
+          {
+            "type": "applyChill",
+            "amount": 1
+          },
+          {
+            "type": "dealDamage",
+            "amount": 4
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "cycle",
+      "order": ["ice-needle", "rime", "ice-needle"]
+    }
+  },
+  {
+    "id": "mountain-ram",
+    "name": "Mountain ram",
+    "kind": "normal",
+    "land": "frostpeak",
+    "health": 42,
+    "moves": [
+      {
+        "id": "brace-horns",
+        "name": "Brace horns",
+        "intent": "block",
+        "effects": [
+          {
+            "type": "gainBlock",
+            "amount": 8
+          }
+        ]
+      },
+      {
+        "id": "charge",
+        "name": "Charge",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 12
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "cycle",
+      "order": ["brace-horns", "charge"]
+    }
+  },
+  {
+    "id": "avalanche-golem",
+    "name": "Avalanche golem",
+    "kind": "elite",
+    "land": "frostpeak",
+    "health": 70,
+    "moves": [
+      {
+        "id": "slam",
+        "name": "Slam",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 15
+          }
+        ]
+      },
+      {
+        "id": "pack-snow",
+        "name": "Pack snow",
+        "intent": "block",
+        "effects": [
+          {
+            "type": "gainBlock",
+            "amount": 12
+          }
+        ]
+      },
+      {
+        "id": "shatter",
+        "name": "Shatter",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 6
+          },
+          {
+            "type": "dealDamage",
+            "amount": 6
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "cycle",
+      "order": ["slam", "pack-snow", "shatter"]
+    }
+  },
+  {
+    "id": "frost-giant",
+    "name": "Frost giant",
+    "kind": "boss",
+    "land": "frostpeak",
+    "health": 100,
+    "moves": [
+      {
+        "id": "glacier-fist",
+        "name": "Glacier fist",
+        "intent": "attack",
+        "effects": [
+          {
+            "type": "dealDamage",
+            "amount": 14
+          }
+        ]
+      },
+      {
+        "id": "ice-armour",
+        "name": "Ice armour",
+        "intent": "block",
+        "effects": [
+          {
+            "type": "gainBlock",
+            "amount": 12
+          }
+        ]
+      },
+      {
+        "id": "frost-breath",
+        "name": "Frost breath",
+        "intent": "debuff",
+        "effects": [
+          {
+            "type": "applyChill",
+            "amount": 1
+          },
+          {
+            "type": "dealDamage",
+            "amount": 8
+          }
+        ]
+      }
+    ],
+    "pattern": {
+      "type": "cycle",
+      "order": ["glacier-fist", "ice-armour", "frost-breath"]
+    },
+    "signature": {
+      "move": "frost-breath",
+      "text": "Frost breath: every 3rd turn hits for 8 and chills you, so you have 1 less energy next turn."
+    }
+  }
+]
