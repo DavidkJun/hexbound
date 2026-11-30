@@ -6,10 +6,10 @@ Single-player, turn-based fantasy roguelite for the browser: cross a hand-made 9
 
 Update this section whenever a stage ends or a decision changes.
 
-- **Stage 1 (first level) is finishing; stage 2 (full game) started on 29.11.** Target dates: `plan/HexBound_Team_Plan.md` → Timeline. Each role's tasks: `plan/Stage<N>_<Role>.txt`.
+- **Finishing: stages 2–5 as one push to the release on 7.12.** The order, the dates and every pull request: `plan/Finish_Plan.md`; each role's tasks: `plan/Finish_<Role>.txt`; the board: the [Finish milestone](https://github.com/DavidkJun/hexbound/milestone/2). Status notes: `plan/status/`.
 - **Stage 0 is done:**
   - TypeScript, Vite and Preact, with the hex map in SVG (`README.md` has the reasons, the structure and how screens work with the game); content data format in `data/README.md`
-  - GitHub Pages deploys every merge to `main`. `main` is protected: a pull request with 1 approval and a passing `build` check, for everyone
+  - GitHub Pages deploys every merge to `main`. `main` is protected: a pull request and a passing `build` check, for everyone. Review is optional: the author merges
   - `design/`: fixed UI rules, tokens, layout, map and fight wireframes, the map file format, icons and fonts. The visual direction is **approved by the PM**
   - the game rules: `plan/HexBound_DD.md` → 4. Rules, with every number in 4.9. `plan/reviews/stage-0-answers.md` maps each question of the tester's design review to its rule
   - in-game text is **English**, so Cinzel stays the heading font
@@ -18,8 +18,8 @@ Update this section whenever a stage ends or a decision changes.
   - the system screens
   - map 1, Whisperwood (`data/levels/whisperwood.json`), built to `plan/route-intent.md`
   - level 1 cards, enemies and the tutorial fight (`data/cards/`, `data/enemies/whisperwood.json`, `data/tutorial/`)
-  - what is still open: the [Stage 1 milestone](https://github.com/DavidkJun/hexbound/milestone/1), one issue per task with one owner
-- **Stage 2:** the route intent for maps 2 and 3 is in `plan/route-intent.md`. Maps 2 and 3, the level 2 and 3 enemies and the reward effects come in their own pull requests.
+- **Stage 2 so far in `main`:** maps 2 and 3 (`data/levels/frostpeak.json`, `ashen.json`), the level 2 and 3 enemies, the reward effects (`gainKey`, `gainMaxHealth`, `cardReward`, `gainBlessing`).
+- **Not built yet:** the game screens other than the map grid, villages, shrines, events, hazards, lives, levels 2–3 and the score; blessings and events content. See the Finish plan.
 
 ## Decisions that override the stage briefs
 
@@ -38,7 +38,8 @@ The stage 0 briefs were written before these were decided. Where a brief says ot
 | `plan/HexBound_DD.md` | Design document: what the game is, and its rules. `HexBound_DD.pdf` is exported from it | PM / Game designer |
 | `plan/reviews/`, `plan/route-intent.md` | PM answers to reviews; what each map's routes must offer | PM / Game designer |
 | `plan/HexBound_Team_Plan.md` | Stages, roles, handoffs | PM / Game designer |
-| `plan/Stage<N>_*.txt` | Brief for each role and stage; target dates in `plan/HexBound_Team_Plan.md` → Timeline | PM / Game designer |
+| `plan/Finish_Plan.md`, `plan/Finish_*.txt`, `plan/status/` | How the game gets finished: order, dates, pull requests; each role's brief; status notes | PM / Game designer |
+| `plan/Stage0_*.txt`, `plan/Stage1_*.txt` | Stage 0 and 1 briefs | PM / Game designer |
 | `design/` | How the game looks: UI rules, tokens, layout, screen specs, map format. Start at `design/README.md` | UI / Level designer |
 | `data/levels/` | Map files (JSON) | UI / Level designer |
 | `data/cards/`, `enemies/`, `blessings/`, `events/` | Game content (JSON). Format in `data/README.md`, which the programmer owns | PM / Game designer |
@@ -61,7 +62,7 @@ The stage 0 briefs were written before these were decided. Where a brief says ot
 - **Game rules and content** (numbers, cards, enemies, events) come from the PM's design and the tester's rules, not from screens or maps. Screens read the game state and send actions; they never change the state themselves.
 - **Code:** game rules go in `src/core/`, which knows nothing about the screen. Everything random goes through `src/core/rng.ts`. Text the player sees lives in `data/`, never in code.
 - **Before saying code is done,** run `npm run check`.
-- Every change goes through a pull request reviewed by another team member. Screen changes are reviewed by the UI / Level designer.
+- Every change goes through a pull request with a passing `build` check. Review is optional: the author merges, and mentions the owner of any area the change touches (the UI / Level designer for screens).
 
 ## Git naming
 
