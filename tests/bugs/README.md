@@ -10,18 +10,17 @@ Owner: Tester. Every report follows the fields of the team's issue template (`.g
 
 ## Open
 
-| ID | Issue | Severity | Owner | Summary | Test | Found | State |
-|---|---|---|---|---|---|---|---|
-| [BUG-010](BUG-010.md) | [#12](https://github.com/DavidkJun/hexbound/issues/12) | Minor | PM (`DavidkJun`) | The design PDF can't be searched or copied (fonts without a Unicode map) | design review | 2026-11-04 | fix in PR #21, verified |
-| [BUG-014](BUG-014.md) | [#17](https://github.com/DavidkJun/hexbound/issues/17) | Minor | Programmer (`alomj`); a question for UI / LD (`koksha19`) | A missing `levels.json` is not a data error (new map rule, N-06) | TC-MAP-12d | 2026-11-05 | wording to confirm |
-| [BUG-016](BUG-016.md) | [#19](https://github.com/DavidkJun/hexbound/issues/19) | Minor | UI / LD (`koksha19`) | `BlessingsRow` (96 px) is too narrow for the 4 slots the spec asks for | TC-DES-02g | 2026-11-05 | open |
+None. New bugs from the Finish plan are issues on the [Finish milestone](https://github.com/DavidkJun/hexbound/milestone/2), with the seed and the steps (`plan/Finish_Tester.txt`).
 
 ## Fixed and verified
 
-Retested on 2026-11-05 against main 73f39a3 and the deployed build ([`retest/`](../results/stage-0/retest/README.md)), BUG-009 on 2026-11-15 ([`retest-2/`](../results/stage-0/retest-2/README.md)), and BUG-013 and 015 on 2026-11-15 against main b806090 ([`retest-3/`](../results/stage-0/retest-3/README.md)).
+Retested on 2026-11-05 against main 73f39a3 and the deployed build ([`retest/`](../results/stage-0/retest/README.md)), BUG-009 on 2026-11-15 ([`retest-2/`](../results/stage-0/retest-2/README.md)), BUG-013 and 015 on 2026-11-15 against main b806090 ([`retest-3/`](../results/stage-0/retest-3/README.md)), and BUG-014 and 016 on 2026-11-30 against main 70b1733 ([`finish-t1/`](../results/finish-t1/README.md)).
 
 | ID | Issue | Severity | Owner | Summary | Fixed in | Regression test |
 |---|---|---|---|---|---|---|
+| [BUG-014](BUG-014.md) | [#17](https://github.com/DavidkJun/hexbound/issues/17) | Minor | `alomj`, `koksha19` | A missing `levels.json` was not a data error | PR #44 (dbc2363), wording 35b8898 | TC-MAP-12d |
+| [BUG-016](BUG-016.md) | [#19](https://github.com/DavidkJun/hexbound/issues/19) | Minor | `koksha19` | `BlessingsRow` (96 px) was too narrow for 4 slots | 35b8898 (#43) | TC-DES-02g |
+| [BUG-010](BUG-010.md) | [#12](https://github.com/DavidkJun/hexbound/issues/12) | Minor | `DavidkJun` | The design PDF couldn't be searched or copied | PR #21 (cd9c1d9) | text extraction |
 | [BUG-013](BUG-013.md) | [#16](https://github.com/DavidkJun/hexbound/issues/16) | Minor | `alomj` | A normal or elite enemy was accepted as the boss | PR #36 (b806090) | TC-MAP-10d |
 | [BUG-015](BUG-015.md) | [#18](https://github.com/DavidkJun/hexbound/issues/18) | Minor | `alomj` | An `allow` list that repeated a type was accepted | PR #36 (b806090) | TC-MAP-07f |
 | [BUG-009](BUG-009.md) | [#11](https://github.com/DavidkJun/hexbound/issues/11) | Major (process) | `DavidkJun` | `main` was not protected | repo settings, 2026-11-10 | TC-S0-08 |
@@ -36,4 +35,4 @@ Retested on 2026-11-05 against main 73f39a3 and the deployed build ([`retest/`](
 | [BUG-011](BUG-011.md) | [#13](https://github.com/DavidkJun/hexbound/issues/13) | Minor | `koksha19` | Hazard tiles barely stood out (ice 1.29:1) | abced2c | TC-DES-06c |
 | [BUG-012](BUG-012.md) | [#14](https://github.com/DavidkJun/hexbound/issues/14) | Minor | `koksha19` | 13 px text below 4.5:1 on tiles and in danger states | abced2c | TC-DES-06d–f |
 
-**Totals:** 16 found. 13 fixed and verified in `main`; BUG-010 fixed in PR #21 and verified there, closing when it is merged; 2 open (BUG-014: wording to confirm, BUG-016).
+**Totals:** 16 found, all 16 fixed and verified in `main`. None open.

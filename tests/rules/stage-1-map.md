@@ -98,16 +98,16 @@ Owner: Tester. For: the programmer (#30, PR #40), the UI / Level designer (#32, 
 | MAP-69 | **Mystery:** an event that hasn't come up in this run (Q-M3). A choice is unavailable if its cost can't be paid or its health cost would bring health to 0 | 5 health, choice "lose 5 health" → disabled with "Would kill you"; 6 health → available | 4.5 |
 | MAP-70 | **Bounty** (stage 2 village screen, rule from now): marks one unresolved monster or elite tile of this level at random; winning that fight before the boss fight pays `bountyGold` (40). One at a time; it fails when the boss fight starts (Q-M4) | Take a bounty, win the marked fight → +40 gold on top of the fight's gold | 4.5 |
 
-## Open questions for the PM
+## Questions answered by the PM
 
-Tests use the suggested answer until the PM answers. Each question is 1 line in `plan/reviews/`.
+All answered in PR #46 (merged 2026-11-26) and written into `plan/HexBound_DD.md` 4.1–4.5. The tests follow these answers.
 
-| ID | Rule | Question | Suggested answer |
+| ID | Rule | Question | PM's answer |
 |---|---|---|---|
 | Q-M1 | MAP-21, MAP-15 | A lava step with no food left loses health twice (hunger 3, lava 4). If that kills, which cause is shown? | Hunger is paid first, then lava. The cause is the one that brought health to 0 |
 | Q-M2 | MAP-34 | Does the walk stop on a locked chest entered without a key? | Yes, it's a location, so the walk stops; the chest stays locked |
-| Q-M3 | MAP-69 | An event dealt in a level attempt the player then lost: has it "come up" this run? | Only an event the player actually opened counts. A retry may deal unseen events again |
+| Q-M3 | MAP-69 | An event dealt in a level attempt the player then lost: has it "come up" this run? | Only an event the player actually opened counts. A retry restores the list of events seen to the level start, so an event opened in the lost attempt can come up again (DD 4.1, 4.5) |
 | Q-M4 | MAP-70 | No unresolved monster or elite left on the level: can a bounty still be taken? | No, "Take a bounty" is disabled |
 | Q-M5 | MAP-23, MAP-52 | Chilled or Rested picked up, then the player dies: does the retry keep it? | No. The retry restores the level start, when the player had neither |
 | Q-M6 | MAP-60, MAP-64 | Are gold ranges whole numbers, inclusive, all equally likely? | Yes: 10–15 means 10, 11, 12, 13, 14 or 15 |
-| Q-M7 | MAP-07 | Can two monster tiles of one level deal the same enemy? | Yes, but the deal prefers enemies not yet dealt on this level, so a level shows variety |
+| Q-M7 | MAP-07 | Can two monster tiles of one level deal the same enemy? | Yes, but each monster tile picks from the level's normal enemies not yet dealt in this attempt; once all have been dealt, from all of them. Elites the same (DD 4.3 → Which enemy) |

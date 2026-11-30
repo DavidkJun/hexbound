@@ -121,9 +121,11 @@ The order inside a player turn is fixed (DD 4.6):
 |---|---|---|---|
 | FIGHT-90 | A normal fight lasts 2–4 player turns, a boss fight 6–10, with the starter deck plus the cards picked on level 1 | The fight simulator (stage 3) or a scripted greedy player, 100 seeds per enemy: median turns per enemy | 4.6 |
 
-## Open questions for the PM
+## Questions answered by the PM
 
-| ID | Rule | Question | Suggested answer |
+All answered in PR #46 (merged 2026-11-26) and written into `plan/HexBound_DD.md` 4.6–4.8. The tests follow these answers.
+
+| ID | Rule | Question | PM's answer |
 |---|---|---|---|
 | Q-C1 | FIGHT-61 | When the player applies Chill (or the enemy gains strength) during the player's turn, does the intent number update at once? | Yes: the intent always shows what the enemy will really deal |
 | Q-C2 | FIGHT-56, FIGHT-30 | A card or move with two `dealDamage` effects: does strength (and enemy Chill) apply to each? | Yes, per `dealDamage` effect: each one is an attack |
