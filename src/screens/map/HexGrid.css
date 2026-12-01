@@ -51,3 +51,9 @@
   font-weight: var(--font-weight-number);
   text-anchor: middle;
 }
+
+.bounty-ring {
+  fill: none;
+  stroke: var(--color-resource-gold);
+  stroke-dasharray: 4 3;
+}

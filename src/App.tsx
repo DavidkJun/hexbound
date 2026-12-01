@@ -79,18 +79,18 @@ function RunScreen({ run }: { run: Run }) {
       return <FightScreen run={run} fight={phase.fight} source={phase.source} />;
     case 'reward':
       return phase.reward.source === 'chest' || phase.reward.source === 'lockedChest' ? (
-        <ChestScreen reward={phase.reward} />
+        <ChestScreen run={run} reward={phase.reward} />
       ) : (
         <CardRewardScreen run={run} reward={phase.reward} />
       );
     case 'village':
-      return <VillageScreen at={phase.at} />;
+      return <VillageScreen run={run} at={phase.at} />;
     case 'shrine':
-      return <ShrineScreen phase={phase} />;
+      return <ShrineScreen run={run} phase={phase} />;
     case 'event':
-      return <MysteryEventScreen event={phase.event} />;
+      return <MysteryEventScreen run={run} event={phase.event} />;
     case 'eventResult':
-      return <EventResultScreen result={phase.result} />;
+      return <EventResultScreen run={run} result={phase.result} />;
     case 'levelWon':
       return <LevelCompleteScreen stats={phase.stats} />;
     case 'dead':
