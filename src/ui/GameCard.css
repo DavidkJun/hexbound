@@ -1,0 +1,71 @@
+.game-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: var(--size-card-width);
+  height: var(--size-card-height);
+  padding: var(--space-sm);
+  border: var(--stroke-card) solid;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.game-card:disabled {
+  cursor: default;
+}
+
+.game-card-unplayable {
+  opacity: var(--opacity-disabled);
+}
+
+.game-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.game-card-cost {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-resource-energy);
+  color: var(--color-text-inverse);
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-number);
+}
+
+.game-card-name {
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-card-title);
+}
+
+.game-card-art {
+  flex: none;
+  height: 64px;
+  border-radius: var(--radius-md);
+  opacity: 0.35;
+}
+
+.game-card-rules {
+  flex: 1;
+  font-size: var(--text-card-text);
+}
+
+.game-card-family {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-number);
+  text-transform: uppercase;
+}
