@@ -1,0 +1,39 @@
+.reward-body {
+  position: absolute;
+  top: var(--size-topbar-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.reward-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  font-weight: var(--font-weight-heading);
+}
+
+.reward-won {
+  margin: 0;
+  color: var(--color-resource-gold);
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-number);
+}
+
+.reward-body p {
+  margin: 0;
+}
+
+.reward-cards {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.reward-cards .game-card:hover {
+  transform: translateY(-8px);
+}

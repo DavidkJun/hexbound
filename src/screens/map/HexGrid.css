@@ -2,6 +2,10 @@
   overflow: visible;
 }
 
+.hex {
+  cursor: pointer;
+}
+
 /* Figma draws the stroke inside the shape, SVG centres it on the edge: twice as wide looks the same,
    because the outer half lands on the same colour. */
 .hex-tile {
@@ -9,15 +13,41 @@
   stroke-width: calc(var(--stroke-hex) * 2);
 }
 
-/* Colour is never the only signal (ui-rules.md §8): slow and hazard tiles also carry a word. */
-.hex-marker {
-  dominant-baseline: text-before-edge;
-  fill: var(--color-text-primary);
-  font-size: var(--text-small);
-  text-anchor: middle;
+/* map.md → Tile label: a dark pill, so the text reads the same on every land. */
+.tile-label-row {
+  display: flex;
+  justify-content: center;
+  height: var(--size-label-height);
 }
 
-/* Ice is the one light hazard colour. */
-[data-land='frostpeak'] .hex-marker {
+.tile-label {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: var(--color-label-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-label);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.visited-dot {
+  fill: var(--color-text-muted);
+}
+
+.route-preview,
+.player-token {
+  pointer-events: none;
+}
+
+.route-step-number {
+  dominant-baseline: central;
   fill: var(--color-text-inverse);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-number);
+  text-anchor: middle;
 }
