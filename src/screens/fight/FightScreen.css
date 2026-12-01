@@ -1,0 +1,195 @@
+/* design/screens/fight.md. */
+.turn-counter {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-heading);
+  text-align: right;
+}
+
+.modifiers {
+  position: absolute;
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.modifiers .pill {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--stroke-border) solid;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-panel);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-label);
+  white-space: nowrap;
+}
+
+/* fight.md → EnemyIntent: centred on x 640, a pill with a border in the intent colour. */
+.intent {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 var(--space-lg);
+  border: 2px solid;
+  border-radius: 20px;
+  background: var(--color-bg-panel);
+  font-weight: var(--font-weight-number);
+  transform: translateX(-50%);
+}
+
+.sprite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-raised);
+}
+
+/* fight.md → EnemyName: centred on x 640. */
+.enemy-name {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-heading);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.health-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-bg-raised);
+}
+
+.health-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 10px;
+  background: var(--color-resource-health);
+}
+
+.health-text {
+  position: relative;
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-number);
+}
+
+.fight-chip {
+  position: absolute;
+}
+
+.status-row {
+  position: absolute;
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.status-row-centred {
+  transform: translateX(-50%);
+}
+
+.boss-signature {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.energy-orb {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: var(--stroke-orb) solid var(--color-resource-energy);
+  border-radius: 50%;
+  background: var(--color-bg-panel);
+}
+
+.energy-value {
+  color: var(--color-resource-energy);
+  font-size: var(--text-h2);
+  font-weight: var(--font-weight-number);
+}
+
+.energy-orb .muted {
+  font-size: var(--text-small);
+}
+
+.hand-slot {
+  position: absolute;
+  top: 0;
+  transition: transform 0.12s;
+}
+
+/* fight.md → Hovered card: up 24 px, above its neighbours. */
+.hand-slot:hover {
+  z-index: 1;
+  transform: translateY(-24px);
+}
+
+.pile {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: var(--stroke-border) solid var(--color-line-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-panel);
+  font-size: var(--text-small);
+}
+
+.pile-count {
+  font-size: var(--text-number);
+  font-weight: var(--font-weight-number);
+}
+
+.end-turn .button {
+  width: 100%;
+  height: 100%;
+}
+
+/* fight.md → No playable card left: a stroke.focus outline in color.text.primary. */
+.end-turn-highlight .button {
+  outline: var(--stroke-focus) solid var(--color-text-primary);
+}
+
+/* design/screens.md → Tutorial hints: one bubble at a time, next to what it explains. */
+.tutorial-hint {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 300px;
+  padding: var(--space-md);
+  border: var(--stroke-card) solid var(--color-accent-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-panel);
+  font-size: var(--text-small);
+}
+
+.tutorial-hint p {
+  margin: 0;
+  font-size: var(--text-body);
+}
+
+.tutorial-hint-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

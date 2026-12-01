@@ -1,0 +1,32 @@
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  height: var(--size-button-height);
+  padding: 0 var(--space-xl);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-number);
+  cursor: pointer;
+}
+
+.button-primary {
+  border: none;
+  background: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+}
+
+.button-secondary {
+  border: var(--stroke-border) solid var(--color-line-default);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+}
+
+/* ui-rules.md §8: dimmed and not clickable. */
+.button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}

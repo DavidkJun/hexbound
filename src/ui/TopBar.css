@@ -1,0 +1,67 @@
+/* design/screens.md → TopBar: padding 16, gap 12, everything vertically centred. */
+.top-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 0 var(--space-lg);
+  background: var(--color-bg-panel);
+}
+
+.top-bar-spacer {
+  flex: 1;
+}
+
+.chip {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+}
+
+.chip-value {
+  font-weight: var(--font-weight-number);
+  white-space: nowrap;
+}
+
+.chip-danger {
+  color: var(--color-text-danger);
+}
+
+.blessings-row {
+  display: flex;
+  flex: none;
+  width: calc(4 * var(--size-icon-blessing) + 3 * var(--space-xs));
+  gap: var(--space-xs);
+}
+
+.blessing-slot {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-blessing);
+  height: var(--size-icon-blessing);
+  border: var(--stroke-hex) solid var(--color-card-spell);
+  border-radius: 50%;
+  background: var(--color-bg-raised);
+  font-family: var(--font-heading);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-heading);
+}
+
+.blessing-more {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.level-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-heading);
+  text-align: center;
+  white-space: nowrap;
+}
