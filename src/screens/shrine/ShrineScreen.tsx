@@ -1,25 +1,64 @@
-import type { Phase } from '../../core/state';
+import type { Phase, Run } from '../../core/state';
+import { Button } from '../../ui/Button';
 import { useGame } from '../../ui/game-context';
-import { Placeholder } from '../placeholder/Placeholder';
+import { ScreenPanel } from '../../ui/ScreenPanel';
+import { format, t } from '../../ui/text';
+import './ShrineScreen.css';
 
 type ShrinePhase = Extract<Phase, { kind: 'shrine' }>;
 
-/** Shrine: pick 1 of the offered blessings, no skip. An empty offer healed `heal`: Continue. */
-export function ShrineScreen({ phase }: { phase: ShrinePhase }) {
-  const { content } = useGame();
-  const offer = phase.offer.map((id) => content.catalogue.blessings.get(id));
+/** Shrine: pick 1 of the offered blessings, no skip (G-30). An empty offer healed `heal`. */
+export function ShrineScreen({ run, phase }: { run: Run; phase: ShrinePhase }) {
+  const { content, dispatch } = useGame();
+  const empty = phase.offer.length === 0;
   return (
-    <Placeholder
-      name="ShrineScreen"
-      state={{ offer, heal: phase.heal }}
-      buttons={
-        phase.offer.length === 0
-          ? [{ label: 'leaveLocation', action: { type: 'leaveLocation' } }]
-          : phase.offer.map((id, index) => ({
-              label: `pickBlessing ${String(index)}: ${id}`,
-              action: { type: 'pickBlessing', index } as const,
-            }))
+    <ScreenPanel
+      id="ShrineScreen"
+      run={run}
+      icon={{ type: 'shrine' }}
+      title={t('shrine.title')}
+      subtitle={
+        empty
+          ? phase.heal > 0
+            ? format(t('shrine.empty'), { health: phase.heal })
+            : t('shrine.emptyFull')
+          : t('shrine.subtitle')
       }
-    />
+      wide={!empty}
+      actions={
+        empty && (
+          <Button
+            variant="primary"
+            onClick={() => {
+              dispatch({ type: 'leaveLocation' });
+            }}
+          >
+            {t('shrine.continue')}
+          </Button>
+        )
+      }
+    >
+      {!empty && (
+        <div class="blessing-offer">
+          {phase.offer.map((id, index) => {
+            const blessing = content.catalogue.blessings.get(id);
+            return (
+              <button
+                key={id}
+                id={`Blessing${String(index + 1)}`}
+                type="button"
+                class="blessing-card"
+                onClick={() => {
+                  dispatch({ type: 'pickBlessing', index });
+                }}
+              >
+                <span class="blessing-name">{blessing?.name ?? id}</span>
+                <span>{blessing?.text}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </ScreenPanel>
   );
 }
