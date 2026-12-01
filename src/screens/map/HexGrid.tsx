@@ -129,6 +129,7 @@ function Tile({
       {isBoss && <LocationIcon type="boss" x={top.x} y={top.y} />}
       {isStart && !location && <LocationIcon type="start" x={top.x} y={top.y} />}
       {location && !location.resolved && <LocationIcon type={location.type} x={top.x} y={top.y} />}
+      {level.bounty && sameHex(level.bounty, hex) && <BountyRing x={top.x} y={top.y} />}
       {(marker ?? detail) !== null && (
         <TileLabel x={top.x} y={top.y} text={marker ?? detail ?? ''} />
       )}
@@ -182,6 +183,19 @@ function TileLabel({ x, y, text }: { x: number; y: number; text: string }) {
         <span class="tile-label">{text}</span>
       </div>
     </foreignObject>
+  );
+}
+
+/** The tile a village's bounty marked (G-29): a gold ring around its location icon. */
+function BountyRing({ x, y }: { x: number; y: number }) {
+  return (
+    <circle
+      class="bounty-ring"
+      cx={x + AT.location.x + LOCATION / 2}
+      cy={y + AT.location.y + LOCATION / 2}
+      r={LOCATION / 2 + tokens.stroke.route}
+      stroke-width={tokens.stroke.token}
+    />
   );
 }
 

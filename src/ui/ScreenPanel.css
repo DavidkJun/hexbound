@@ -1,0 +1,118 @@
+/* The shared panel of the location and run-flow screens. Tokens only. */
+.panel-area {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-area-below-bar {
+  top: var(--size-topbar-height);
+}
+
+.screen-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 640px;
+  max-height: calc(100% - 2 * var(--space-xl));
+  padding: var(--space-xl);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-panel);
+}
+
+.screen-panel-wide {
+  width: 1040px;
+}
+
+.screen-panel-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.screen-panel-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  font-weight: var(--font-weight-heading);
+}
+
+.screen-panel-subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.screen-panel p {
+  margin: 0;
+  text-align: center;
+}
+
+.screen-panel-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.location-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: var(--stroke-hex) solid var(--color-text-primary);
+  border-radius: 50%;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+}
+
+.stat-value {
+  font-weight: var(--font-weight-number);
+}
+
+.stat-gain .stat-value {
+  color: var(--color-accent-success);
+}
+
+.stat-loss .stat-value {
+  color: var(--color-text-danger);
+}
+
+.stat-total {
+  background: none;
+  font-size: var(--text-h3);
+}
+
+.stat-total .stat-value {
+  color: var(--color-accent-primary);
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.reason {
+  color: var(--color-text-danger);
+  font-size: var(--text-small);
+}

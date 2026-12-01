@@ -1,0 +1,57 @@
+/* Services on the left, the cards for sale on the right, so the panel fits 664 px. */
+.village-body {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.village-services {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.village-service {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+}
+
+.village-service-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: var(--text-small);
+}
+
+.village-service .button {
+  min-width: 88px;
+}
+
+.village-shop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.village-shop .card-row {
+  flex-wrap: nowrap;
+  gap: var(--space-sm);
+}
+
+.village-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: var(--font-weight-number);
+}
