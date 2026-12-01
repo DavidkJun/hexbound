@@ -12,13 +12,14 @@ import { LevelIntroScreen } from './screens/level-intro/LevelIntroScreen';
 import { MapScreen } from './screens/map/MapScreen';
 import { MainMenu } from './screens/menu/MainMenu';
 import { PauseMenu } from './screens/pause/PauseMenu';
-import { MapPlaceholder } from './screens/placeholder/MapPlaceholder';
 import { CardRewardScreen } from './screens/reward/CardRewardScreen';
 import { RunOverScreen } from './screens/run-over/RunOverScreen';
 import { ShrineScreen } from './screens/shrine/ShrineScreen';
 import { VillageScreen } from './screens/village/VillageScreen';
 import { BuildInfo } from './ui/BuildInfo';
 import { useGame } from './ui/game-context';
+import { enemyOf } from './core/content';
+import { format, t } from './ui/text';
 import { OverlayContext, type Overlay, type Overlays } from './ui/overlays';
 
 /**
@@ -54,35 +55,33 @@ export function App({ exampleMap }: { exampleMap: boolean }) {
 
 /** The screen for each phase of a run. */
 function RunScreen({ run }: { run: Run }) {
+  const { content } = useGame();
   const { phase, level } = run;
   switch (phase.kind) {
     case 'map':
-      return level.started ? (
-        <>
-          <MapScreen level={level} />
-          <MapPlaceholder run={run} />
-        </>
-      ) : (
-        <LevelIntroScreen map={level.map} />
-      );
+      return level.started ? <MapScreen run={run} /> : <LevelIntroScreen map={level.map} />;
     case 'bossConfirm':
       return (
         <>
-          <MapScreen level={level} />
+          <MapScreen run={run} />
           <ConfirmDialog
             name="BossConfirm"
-            cancel={{ label: 'cancelBoss', action: { type: 'cancelBoss' } }}
-            confirm={{ label: 'confirmBoss', action: { type: 'confirmBoss' } }}
+            title={format(t('boss.confirmTitle'), {
+              name: enemyOf(content, level.map.boss.enemy).name,
+            })}
+            text={t('boss.confirmText')}
+            cancel={{ label: t('boss.cancel'), action: { type: 'cancelBoss' } }}
+            confirm={{ label: t('boss.confirm'), action: { type: 'confirmBoss' } }}
           />
         </>
       );
     case 'fight':
-      return <FightScreen fight={phase.fight} source={phase.source} />;
+      return <FightScreen run={run} fight={phase.fight} source={phase.source} />;
     case 'reward':
       return phase.reward.source === 'chest' || phase.reward.source === 'lockedChest' ? (
         <ChestScreen reward={phase.reward} />
       ) : (
-        <CardRewardScreen reward={phase.reward} />
+        <CardRewardScreen run={run} reward={phase.reward} />
       );
     case 'village':
       return <VillageScreen at={phase.at} />;
