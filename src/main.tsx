@@ -53,7 +53,9 @@ function startGame(): VNode {
     const { content, examples } = loadContent();
     const store = createGameStore(content, createGame(seed));
     logStateForDebugging(store);
-    store.dispatch({ type: 'startRun' });
+    // A `?seed=` link replays a run, so it opens straight into it; otherwise the Main menu.
+    if (new URLSearchParams(window.location.search).has('seed'))
+      store.dispatch({ type: 'startRun' });
     return (
       <GameContext.Provider value={store}>
         <App exampleMap={examples} />

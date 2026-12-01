@@ -1,0 +1,67 @@
+/* Placeholder screens only: tokens, no design. The real screens replace them. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-2xl);
+  overflow-y: auto;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+}
+
+.placeholder-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: var(--font-weight-heading);
+}
+
+.placeholder-state {
+  margin: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-panel);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  white-space: pre-wrap;
+}
+
+.placeholder-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.placeholder-button {
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.placeholder-button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+/* An overlay placeholder sits on top of the screen below it. */
+.placeholder.placeholder-overlay {
+  z-index: 1;
+}
+
+/* The map placeholder sits right of the hex grid, so the grid stays visible. */
+.map-placeholder {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 440px;
+}

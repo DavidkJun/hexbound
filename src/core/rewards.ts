@@ -5,7 +5,7 @@ import { rollInt, sample, shuffle, type RngState, type Rolled } from './rng';
 /** Rewards: plan/HexBound_DD.md 4.5. */
 
 export type FightKind = 'monster' | 'elite' | 'boss';
-export type CardOfferKind = FightKind | 'chest' | 'lockedChest';
+export type CardOfferKind = FightKind | 'chest' | 'lockedChest' | 'village' | Rarity;
 
 /** What winning a fight gives. The cards are offered: the player takes 1 or skips. */
 export interface FightReward {
@@ -41,13 +41,15 @@ export function fightReward(
 /**
  * A card reward: different cards, never starter cards, fewer if the pool is smaller. Monsters,
  * chests and villages offer commons, an elite's reward has one rare, bosses and locked chests rares.
+ * A rarity on its own is an event's `cardReward`.
  */
 export function offerCards(
   content: Content,
   kind: CardOfferKind,
   rng: RngState,
 ): Rolled<readonly string[]> {
-  const count = content.numbers.rewards.cardChoices;
+  const count =
+    kind === 'village' ? content.numbers.village.cardChoices : content.numbers.rewards.cardChoices;
   const pool = (rarity: Rarity) =>
     [...content.catalogue.cards.values()]
       .filter((card) => card.rarity === rarity)
@@ -56,10 +58,15 @@ export function offerCards(
   switch (kind) {
     case 'monster':
     case 'chest':
+    case 'village':
+    case 'common':
       return sample(rng, pool('common'), count);
     case 'boss':
     case 'lockedChest':
+    case 'rare':
       return sample(rng, pool('rare'), count);
+    case 'starter':
+      return { value: [], rng };
     case 'elite': {
       const rare = sample(rng, pool('rare'), 1);
       const commons = sample(rare.rng, pool('common'), count - rare.value.length);
