@@ -1,8 +1,15 @@
 import type { LevelMap, LocationType } from '../data/schema';
 import type { Content } from './content';
-import { areNeighbours, distance, isInGrid, sameHex, type Hex } from './hex';
+import { areNeighbours, distance, isInGrid, neighbours, sameHex, type Hex } from './hex';
+import { offerCards } from './rewards';
 import { pick, rollInt, type RngState, type Rolled } from './rng';
-import type { ChestBonus, LevelState, Location, LocationDetail } from './state';
+import {
+  NO_STATS,
+  type ChestBonus,
+  type LevelState,
+  type Location,
+  type LocationDetail,
+} from './state';
 import { foodToEnter } from './terrain';
 
 /** The map side of a level: plan/HexBound_DD.md 4.2 and 4.3. Pure functions, like the fight. */
@@ -12,25 +19,43 @@ const SIGHT = 2;
 
 const CHEST_BONUSES: readonly ChestBonus[] = ['cards', 'food', 'health'];
 
-/** A new attempt at a level: full food, on the start tile, and a fresh deal. */
-export function startLevel(content: Content, map: LevelMap, rng: RngState): Rolled<LevelState> {
-  const dealt = dealLocations(content, map, rng);
+/**
+ * A new attempt at a level: full food, on the start tile, and a fresh deal. `seenEvents` are the
+ * events opened earlier in the run, which a mystery doesn't deal again.
+ */
+export function startLevel(
+  content: Content,
+  map: LevelMap,
+  rng: RngState,
+  seenEvents: readonly string[] = [],
+): Rolled<LevelState> {
+  const dealt = dealLocations(content, map, rng, seenEvents);
   const level: LevelState = {
     map,
+    started: false,
     food: map.startFood,
     playerAt: map.start,
     route: [],
     locations: dealt.value,
+    bounty: null,
+    modifiers: { chilled: false, rested: false },
+    stats: NO_STATS,
   };
   return { value: see(level), rng: dealt.rng };
 }
 
 /**
  * Each slot gets one type from its `allow` list, all equally likely, and every location its
- * details at the same time: which enemy, or what a chest holds. Enemies repeat only once every
- * enemy of their kind is dealt (Q-M7, the PM's answer in #25).
+ * details at the same time: which enemy, what a chest holds, what a village sells, which event.
+ * Enemies repeat only once every enemy of their kind is dealt (DD 4.3 → Which enemy); events never
+ * repeat in a run, so a mystery with no event left holds nothing.
  */
-export function dealLocations(content: Content, map: LevelMap, rng: RngState): Rolled<Location[]> {
+export function dealLocations(
+  content: Content,
+  map: LevelMap,
+  rng: RngState,
+  seenEvents: readonly string[] = [],
+): Rolled<Location[]> {
   let state = rng;
   const roll = <T>(rolled: Rolled<T>): T => {
     state = rolled.rng;
@@ -41,10 +66,11 @@ export function dealLocations(content: Content, map: LevelMap, rng: RngState): R
     ...map.fixed,
     ...map.slots.map(({ at, allow }) => ({ at, type: roll(pick(state, allow)) })),
   ];
-  const dealtEnemies: string[] = [];
+  const dealt: string[] = [...seenEvents];
   const locations = placed.map(({ at, type }): Location => {
-    const detail = roll(dealDetail(content, map, type, dealtEnemies, state));
-    if (detail.kind === 'enemy') dealtEnemies.push(detail.enemy);
+    const detail = roll(dealDetail(content, map, type, dealt, state));
+    if (detail.kind === 'enemy') dealt.push(detail.enemy);
+    if (detail.kind === 'event') dealt.push(detail.event);
     return { at, type, detail, resolved: false, seen: false };
   });
   return { value: locations, rng: state };
@@ -54,10 +80,11 @@ function dealDetail(
   content: Content,
   map: LevelMap,
   type: LocationType,
-  dealtEnemies: readonly string[],
+  /** Enemy and event ids already dealt or seen. */
+  dealt: readonly string[],
   rng: RngState,
 ): Rolled<LocationDetail> {
-  const { enemies } = content.catalogue;
+  const { enemies, events } = content.catalogue;
   switch (type) {
     case 'monster':
     case 'elite': {
@@ -67,7 +94,7 @@ function dealDetail(
         .map(({ id }) => id);
       // The data check makes sure a level that deals these has one; without enemy files, nothing.
       if (pool.length === 0) return { value: { kind: 'none' }, rng };
-      const notDealt = pool.filter((id) => !dealtEnemies.includes(id));
+      const notDealt = pool.filter((id) => !dealt.includes(id));
       const enemy = pick(rng, notDealt.length > 0 ? notDealt : pool);
       return { value: { kind: 'enemy', enemy: enemy.value }, rng: enemy.rng };
     }
@@ -77,11 +104,26 @@ function dealDetail(
       const bonus = pick(coins.rng, CHEST_BONUSES);
       return { value: { kind: 'chest', gold: coins.value, bonus: bonus.value }, rng: bonus.rng };
     }
-    // TODO(stage-2): a mystery deals its event here, a shrine its blessings.
+    case 'village': {
+      const cards = offerCards(content, 'village', rng);
+      return {
+        value: {
+          kind: 'village',
+          cards: cards.value,
+          used: { rest: false, card: false, removal: false },
+        },
+        rng: cards.rng,
+      };
+    }
+    case 'mystery': {
+      const left = [...events.keys()].filter((id) => !dealt.includes(id));
+      if (left.length === 0) return { value: { kind: 'none' }, rng };
+      const event = pick(rng, left);
+      return { value: { kind: 'event', event: event.value }, rng: event.rng };
+    }
+    // A shrine picks its blessings when the player enters, from the ones not owned by then.
     case 'locked-chest':
-    case 'village':
     case 'shrine':
-    case 'mystery':
       return { value: { kind: 'none' }, rng };
   }
 }
@@ -136,6 +178,24 @@ export function stepCost(content: Content, map: LevelMap, food: number, at: Hex)
   const cost = foodToEnter(map, at);
   const paid = Math.min(food, cost);
   return { at, food: paid, health: (cost - paid) * content.numbers.food.healthPerMissingFood };
+}
+
+/** A shortest chain of steps from one tile to another, not counting the first; by steps, not food. */
+export function pathTo(from: Hex, to: Hex): Hex[] {
+  const key = ([col, row]: Hex) => `${String(col)},${String(row)}`;
+  const previous = new Map<string, Hex>([[key(from), from]]);
+  const queue: Hex[] = [from];
+  for (let hex = queue.shift(); hex && !sameHex(hex, to); hex = queue.shift()) {
+    for (const next of neighbours(hex)) {
+      if (!isInGrid(next) || previous.has(key(next))) continue;
+      previous.set(key(next), hex);
+      queue.push(next);
+    }
+  }
+  if (!previous.has(key(to))) return [];
+  const steps: Hex[] = [];
+  for (let hex = to; !sameHex(hex, from); hex = previous.get(key(hex)) ?? from) steps.unshift(hex);
+  return steps;
 }
 
 /** The location on a tile, if any. The boss tile isn't one: it's `map.boss`. */

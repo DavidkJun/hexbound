@@ -38,6 +38,14 @@ export interface FightPlayer extends Side {
   readonly energy: number;
 }
 
+/** What the map gives the next fight (DD 4.4). Each lasts until that fight and doesn't stack. */
+export interface FightModifiers {
+  /** From crossing ice: Chill 1 on the player at the fight start. */
+  readonly chilled: boolean;
+  /** From a village rest: 5 block on the player at the fight start. */
+  readonly rested: boolean;
+}
+
 export interface FightState {
   readonly enemy: FightEnemy;
   readonly player: FightPlayer;
@@ -50,6 +58,8 @@ export interface FightState {
   readonly turn: number;
   readonly outcome: 'ongoing' | 'won' | 'lost';
   readonly tutorial: boolean;
+  /** The modifier row: what the map gave this fight. */
+  readonly modifiers: FightModifiers;
 }
 
 /** A fight together with the run's resources and random generator, which it uses and changes. */
@@ -119,6 +129,7 @@ export function startFight(content: Content, setup: FightSetup): Battle {
     turn: 0,
     outcome: 'ongoing',
     tutorial: scripted.length > 0,
+    modifiers: { chilled: setup.chilled ?? false, rested: setup.rested ?? false },
   };
   return startPlayerTurn(content, { fight, resources: setup.resources, rng: shuffled.rng });
 }

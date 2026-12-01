@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { Content } from './content';
 import { canPlay } from './fight';
-import { distance, hexKey, neighbours, sameHex, type Hex } from './hex';
-import { locationAt, routeCost } from './map';
+import { eventChoices } from './events';
+import { distance, hexKey, isInGrid, neighbours, sameHex, type Hex } from './hex';
+import { dealLocations, isRoute, locationAt, pathTo, routeCost } from './map';
+import { seedRng } from './rng';
+import { scoreOf } from './run';
 import { reduce, type GameAction } from './reducer';
 import { createGame, type GameState, type Phase, type Run } from './state';
 import { testContent as content, testMap as map } from './test-content';
+import { villageServices } from './village';
 
 // Helpers
 
@@ -367,7 +371,7 @@ describe('the boss', () => {
     const hurt = { ...fighting, run: { ...runOf(fighting), health: 30 } };
     const won = winFight(hurt);
     expect(phaseOf(won)).toMatchObject({ kind: 'reward', reward: { gold: 40, health: 18 } });
-    expect(phaseOf(dispatch(won, { type: 'skipReward' }))).toEqual({ kind: 'levelWon' });
+    expect(phaseOf(dispatch(won, { type: 'skipReward' }))).toMatchObject({ kind: 'levelWon' });
   });
 });
 
@@ -423,9 +427,20 @@ describe('a whole level', () => {
         const playable = fight.hand.findIndex((_, i) => canPlay(content, fight, i));
         return playable === -1 ? { type: 'endTurn' } : { type: 'playCard', handIndex: playable };
       }
+      case 'village':
+        return { type: 'leaveLocation' };
+      case 'shrine':
+        return phase.offer.length > 0
+          ? { type: 'pickBlessing', index: 0 }
+          : { type: 'leaveLocation' };
+      case 'event':
+        return { type: 'leaveLocation' };
+      case 'eventResult':
+        return { type: 'continue' };
       case 'map':
       case 'levelWon':
       case 'dead':
+      case 'runOver':
         return { type: 'go' };
     }
   };
@@ -437,6 +452,214 @@ describe('a whole level', () => {
     expect(Math.max(...results.map(({ fights }) => fights))).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('the screens around a run', () => {
+  it('starts on the Main menu: no run until startRun', () => {
+    expect(createGame(1).run).toBeNull();
+    expect(dispatch(createGame(1), { type: 'beginLevel' })).toEqual(createGame(1));
+  });
+
+  it('shows the Level intro until beginLevel, once', () => {
+    const intro = startedRun();
+    expect(runOf(intro).level.started).toBe(false);
+    const started = dispatch(intro, { type: 'beginLevel' });
+    expect(runOf(started).level.started).toBe(true);
+    expect(dispatch(started, { type: 'beginLevel' })).toBe(started);
+  });
+
+  it('quits to the Main menu', () => {
+    expect(dispatch(startedRun(), { type: 'quitToMenu' }).run).toBeNull();
+  });
+
+  it('keeps the run as the level started, for a retry', () => {
+    const run = runOf(startedRun());
+    expect(run.levelStart).toEqual({
+      health: 60,
+      maxHealth: 60,
+      gold: 20,
+      keys: 0,
+      deck: run.deck,
+      blessings: [],
+      seenEvents: [],
+    });
+  });
+
+  it('counts the fights won, gold and cards taken on the level', () => {
+    const won = winFight(walk(startedRun(), [2, 6]));
+    const phase = phaseOf(won);
+    if (phase.kind !== 'reward') throw new Error('expected a reward');
+    const picked = dispatch(won, { type: 'pickCard', index: 0 });
+    expect(runOf(picked).level.stats).toEqual({ fights: 1, gold: phase.reward.gold, cards: 1 });
+    expect(phase.reward).toMatchObject({
+      source: 'monster',
+      bounty: 0,
+      maxHealth: 0,
+      blessings: [],
+    });
+  });
+});
+
+describe('villages', () => {
+  const village: Hex = [0, 2];
+
+  it('opens on entering and stays a village after leaving, with commons for sale', () => {
+    const inside = stepOnto(startedRun(), village);
+    expect(phaseOf(inside)).toEqual({ kind: 'village', at: village });
+    const detail = locationAt(runOf(inside).level, village)?.detail;
+    if (detail?.kind !== 'village') throw new Error('expected a village');
+    expect(detail.used).toEqual({ rest: false, card: false, removal: false });
+    expect(detail.cards).toHaveLength(3);
+    for (const id of detail.cards) expect(content.catalogue.cards.get(id)?.rarity).toBe('common');
+
+    const left = dispatch(inside, { type: 'leaveLocation' });
+    expect(phaseOf(left)).toEqual({ kind: 'map' });
+    expect(locationAt(runOf(left).level, village)?.resolved).toBe(false);
+  });
+
+  it('says why each service is unavailable', () => {
+    const run = runOf(stepOnto(startedRun(), village));
+    const services = villageServices(content, run, village);
+    expect(services.food).toEqual({ price: 10, amount: 3, unavailable: null });
+    expect(services.rest.unavailable).toBe('fullHealth');
+    expect(services.cards.map(({ unavailable }) => unavailable)).toEqual(['gold', 'gold', 'gold']);
+    expect(services.removal.unavailable).toBe('gold');
+    expect(services.bounty).toEqual({ price: 0, gold: 40, unavailable: null });
+
+    const poor = { ...run, gold: 0, health: 30, deck: run.deck.slice(0, 8) };
+    const short = villageServices(content, poor, village);
+    expect([short.food.unavailable, short.rest.unavailable]).toEqual(['gold', 'gold']);
+    expect(short.removal.unavailable).toBe('smallestDeck');
+  });
+});
+
+describe('shrines', () => {
+  const shrine: Hex = [2, 2];
+
+  it('offers 3 different blessings the player does not own; the pick resolves the tile', () => {
+    const inside = stepOnto(startedRun(), shrine);
+    const phase = phaseOf(inside);
+    if (phase.kind !== 'shrine') throw new Error('expected a shrine');
+    expect(new Set(phase.offer).size).toBe(3);
+    for (const id of phase.offer) expect(content.catalogue.blessings.has(id)).toBe(true);
+    expect(dispatch(inside, { type: 'leaveLocation' })).toBe(inside);
+
+    const picked = dispatch(inside, { type: 'pickBlessing', index: 1 });
+    expect(runOf(picked).blessings).toEqual([phase.offer[1]]);
+    expect(locationAt(runOf(picked).level, shrine)?.resolved).toBe(true);
+    expect(phaseOf(picked)).toEqual({ kind: 'map' });
+  });
+
+  it('heals instead when the player owns every blessing', () => {
+    const start = startedRun();
+    const run = runOf(start);
+    const blessed = {
+      ...start,
+      run: { ...run, health: 52, blessings: [...content.catalogue.blessings.keys()] },
+    };
+    const inside = stepOnto(blessed, shrine);
+    expect(phaseOf(inside)).toEqual({ kind: 'shrine', at: shrine, offer: [], heal: 8 });
+    expect(runOf(inside).health).toBe(60);
+    expect(phaseOf(dispatch(inside, { type: 'leaveLocation' }))).toEqual({ kind: 'map' });
+  });
+});
+
+describe('mystery events', () => {
+  const mystery: Hex = [4, 1];
+  const eventAt = (locations: readonly { at: Hex; detail: { kind: string } }[]) =>
+    locations.find(({ at }) => sameHex(at, mystery))?.detail;
+
+  it('deals an event, never one the player opened earlier in the run', () => {
+    for (let seed = 0; seed < 20; seed++) {
+      expect(['well', 'trap']).toContainEqual(
+        (eventAt(dealLocations(content, map, seedRng(seed)).value) as { event?: string }).event,
+      );
+      expect(eventAt(dealLocations(content, map, seedRng(seed), ['well']).value)).toEqual({
+        kind: 'event',
+        event: 'trap',
+      });
+    }
+    expect(eventAt(dealLocations(content, map, seedRng(1), ['well', 'trap']).value)).toEqual({
+      kind: 'none',
+    });
+  });
+
+  it('opens the event dealt to the tile', () => {
+    const inside = stepOnto(startedRun(), mystery);
+    const detail = locationAt(runOf(inside).level, mystery)?.detail;
+    if (detail?.kind !== 'event') throw new Error('expected an event');
+    expect(phaseOf(inside)).toEqual({ kind: 'event', at: mystery, event: detail.event });
+  });
+
+  it('marks a choice that costs too much or would kill', () => {
+    const run = { ...runOf(startedRun()), health: 5 };
+    expect(eventChoices(content, run, 'well').map(({ unavailable }) => unavailable)).toEqual([
+      'wouldKill',
+      'cost',
+      null,
+    ]);
+  });
+
+  it('resolves at once when no event is left', () => {
+    const noEvents = { ...content, catalogue: { ...content.catalogue, events: new Map() } };
+    const inside = stepOnto(startedRun(1, noEvents), mystery, noEvents);
+    expect(phaseOf(inside)).toEqual({ kind: 'map' });
+    expect(locationAt(runOf(inside).level, mystery)?.resolved).toBe(true);
+  });
+});
+
+describe('death', () => {
+  const starving = (lives: number) => {
+    const start = startedRun();
+    const run = runOf(start);
+    return { ...start, run: { ...run, health: 3, lives, level: { ...run.level, food: 0 } } };
+  };
+
+  it('shows the Death screen with a life left', () => {
+    const dead = dispatch(starving(1), { type: 'planRoute', route: [[1, 6]] }, { type: 'go' });
+    expect(phaseOf(dead)).toEqual({ kind: 'dead', cause: { kind: 'starved' } });
+    expect(runOf(dead).health).toBe(0);
+  });
+
+  it('ends the run with the score when no life is left', () => {
+    const over = dispatch(starving(0), { type: 'planRoute', route: [[1, 6]] }, { type: 'go' });
+    expect(phaseOf(over)).toEqual({
+      kind: 'runOver',
+      won: false,
+      cause: { kind: 'starved' },
+      score: { levels: 0, health: 0, gold: 20, lives: 0, total: 20 },
+    });
+  });
+
+  it('scores 1000 per level, 10 per health, 1 per gold and 300 per life (DD 4.1)', () => {
+    const run = { ...runOf(startedRun()), health: 22, gold: 85, lives: 1 };
+    expect(scoreOf(content, run, 3)).toEqual({
+      levels: 3000,
+      health: 220,
+      gold: 85,
+      lives: 300,
+      total: 3605,
+    });
+  });
+});
+
+describe('pathTo', () => {
+  it('is a shortest chain of steps', () => {
+    const route = pathTo([0, 6], [8, 0]);
+    expect(route).toHaveLength(distance([0, 6], [8, 0]));
+    expect(isRoute([0, 6], route)).toBe(true);
+    expect(pathTo([3, 3], [3, 3])).toEqual([]);
+  });
+});
+
+/** Puts the player on a free tile next to `at`, then steps onto it. */
+function stepOnto(state: GameState, at: Hex, withContent: Content = content): GameState {
+  const run = runOf(state);
+  const from = neighbours(at).find((hex) => isInGrid(hex) && notOnLocations(hex));
+  if (!from) throw new Error(`no free tile next to ${hexKey(at)}`);
+  const placed: GameState = { ...state, run: { ...run, level: { ...run.level, playerAt: from } } };
+  const actions: GameAction[] = [{ type: 'planRoute', route: [at] }, { type: 'go' }];
+  return actions.reduce<GameState>((next, action) => reduce(withContent, next, action), placed);
+}
 
 function enemyAt(level: Run['level'], at: Hex): string | undefined {
   const detail = locationAt(level, at)?.detail;
