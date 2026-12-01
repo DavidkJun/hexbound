@@ -1,5 +1,5 @@
-import type { Effect } from '../data/schema';
-import { cardOf, enemyOf, type Content, type Move } from './content';
+import { isFightEffect, type Effect } from '../data/schema';
+import { blessingOf, cardOf, enemyOf, type Content, type Move } from './content';
 import { pickWeighted, shuffle, type RngState } from './rng';
 
 /**
@@ -60,6 +60,8 @@ export interface FightState {
   readonly tutorial: boolean;
   /** The modifier row: what the map gave this fight. */
   readonly modifiers: FightModifiers;
+  /** The player's blessings: the `fightStart` ones applied at the start, `turnStart` each turn. */
+  readonly blessings: readonly string[];
 }
 
 /** A fight together with the run's resources and random generator, which it uses and changes. */
@@ -80,6 +82,8 @@ export interface FightSetup {
   readonly rested?: boolean;
   /** The tutorial's first draws, in order. The rest of the deck is shuffled under them. */
   readonly scriptedDraws?: readonly string[];
+  /** Blessing ids, in the order they were gained. */
+  readonly blessings?: readonly string[];
 }
 
 /** What the enemy shows above it (DD 4.7 → Intent). */
@@ -97,7 +101,10 @@ type ResourceEffect = Extract<
   { type: 'heal' | 'loseHealth' | 'gainFood' | 'loseFood' | 'gainGold' | 'loseGold' }
 >;
 
-/** Fight start: the deck shuffled into the draw pile, the modifiers applied, the first turn. */
+/**
+ * Fight start: the deck shuffled into the draw pile, the modifiers and `fightStart` blessings
+ * applied, the first turn. A blessing can end the fight before it.
+ */
 export function startFight(content: Content, setup: FightSetup): Battle {
   const { numbers } = content;
   const enemy = enemyOf(content, setup.enemy);
@@ -130,8 +137,14 @@ export function startFight(content: Content, setup: FightSetup): Battle {
     outcome: 'ongoing',
     tutorial: scripted.length > 0,
     modifiers: { chilled: setup.chilled ?? false, rested: setup.rested ?? false },
+    blessings: setup.blessings ?? [],
   };
-  return startPlayerTurn(content, { fight, resources: setup.resources, rng: shuffled.rng });
+  const started = blessed(
+    content,
+    { fight, resources: setup.resources, rng: shuffled.rng },
+    'fightStart',
+  );
+  return started.fight.outcome === 'ongoing' ? startPlayerTurn(content, started) : started;
 }
 
 /** Plays the card at `handIndex`. Does nothing if the fight is over or energy is short. */
@@ -199,7 +212,7 @@ export function intentOf(content: Content, fight: FightState): Intent {
 
 // Turns
 
-/** Player turn steps 1–4 of DD 4.6: block, energy, draw, then the enemy's intent. */
+/** Player turn steps 1–4 of DD 4.6: block, energy, draw and `turnStart` blessings, the intent. */
 function startPlayerTurn(content: Content, battle: Battle): Battle {
   const { fight } = battle;
   const { player } = fight;
@@ -214,7 +227,27 @@ function startPlayerTurn(content: Content, battle: Battle): Battle {
       chill: 0,
     },
   });
-  return chooseIntent(content, draw(content, started, content.numbers.fight.cardsPerTurn));
+  const drawn = blessed(
+    content,
+    draw(content, started, content.numbers.fight.cardsPerTurn),
+    'turnStart',
+  );
+  return drawn.fight.outcome === 'ongoing' ? chooseIntent(content, drawn) : drawn;
+}
+
+/** The effects of the player's blessings with this trigger, in the order they were gained. */
+function blessed(content: Content, battle: Battle, trigger: 'fightStart' | 'turnStart'): Battle {
+  let next = battle;
+  for (const id of battle.fight.blessings) {
+    const blessing = blessingOf(content, id);
+    if (blessing.trigger !== trigger) continue;
+    for (const effect of blessing.effects) {
+      // The data check keeps rewards out of these triggers.
+      if (isFightEffect(effect)) next = applyPlayerEffect(content, next, effect);
+      if (next.fight.outcome !== 'ongoing') return next;
+    }
+  }
+  return next;
 }
 
 function chooseIntent(content: Content, battle: Battle): Battle {

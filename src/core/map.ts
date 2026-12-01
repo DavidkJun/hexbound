@@ -10,7 +10,7 @@ import {
   type Location,
   type LocationDetail,
 } from './state';
-import { foodToEnter } from './terrain';
+import { foodToEnter, terrainAt } from './terrain';
 
 /** The map side of a level: plan/HexBound_DD.md 4.2 and 4.3. Pure functions, like the fight. */
 
@@ -36,6 +36,7 @@ export function startLevel(
     food: map.startFood,
     playerAt: map.start,
     route: [],
+    visited: [map.start],
     locations: dealt.value,
     bounty: null,
     modifiers: { chilled: false, rested: false },
@@ -148,13 +149,18 @@ export function isRoute(from: Hex, route: readonly Hex[]): boolean {
 export interface StepCost {
   readonly at: Hex;
   readonly food: number;
-  /** Health paid for the food the step can't pay for. */
+  /** Health paid for the food the step can't pay for (DD 4.2 → Out of food). */
+  readonly hunger: number;
+  /** Damage from entering a lava tile; block doesn't count on the map (DD 4.4). */
+  readonly lava: number;
+  /** All the health the step costs: hunger, then lava. */
   readonly health: number;
 }
 
 /**
  * What walking the planned route would cost, step by step, before the player presses Go. Moving is
- * never blocked: each food a step can't pay for costs health instead (DD 4.2 → Out of food).
+ * never blocked: each food a step can't pay for costs health instead (DD 4.2 → Out of food), and
+ * lava burns on every lava tile entered.
  */
 export function routeCost(
   content: Content,
@@ -173,11 +179,14 @@ export function routeCost(
   };
 }
 
-/** One step: the food paid, and the health for the rest. */
+/** One step: the food paid, the health for the food missing, and lava. */
 export function stepCost(content: Content, map: LevelMap, food: number, at: Hex): StepCost {
+  const { numbers } = content;
   const cost = foodToEnter(map, at);
   const paid = Math.min(food, cost);
-  return { at, food: paid, health: (cost - paid) * content.numbers.food.healthPerMissingFood };
+  const hunger = (cost - paid) * numbers.food.healthPerMissingFood;
+  const lava = terrainAt(map, at) === 'lava' ? numbers.hazards.lavaDamage : 0;
+  return { at, food: paid, hunger, lava, health: hunger + lava };
 }
 
 /** A shortest chain of steps from one tile to another, not counting the first; by steps, not food. */

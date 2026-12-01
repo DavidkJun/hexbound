@@ -1,4 +1,5 @@
 import type { Content } from './content';
+import { continueEvent, pickChoice } from './events';
 import { endTurn, playCard } from './fight';
 import type { Hex } from './hex';
 import {
@@ -8,14 +9,18 @@ import {
   go,
   inFight,
   leaveLocation,
+  nextLevel,
   pickBlessing,
   pickCard,
   planRoute,
+  restartLevel,
+  retryLevel,
   skipReward,
   startRun,
   type RunStep,
 } from './run';
 import type { GameState } from './state';
+import { buyCard, buyFood, removeCard, rest, takeBounty } from './village';
 
 /**
  * Everything a screen can ask the game to do. An action that doesn't fit the current phase (see
@@ -80,7 +85,7 @@ function act(
 ): RunStep {
   switch (action.type) {
     case 'beginLevel':
-      return beginLevel(step);
+      return beginLevel(content, step);
     case 'planRoute':
       return planRoute(step, action.route);
     case 'go':
@@ -100,18 +105,26 @@ function act(
     case 'leaveLocation':
       return leaveLocation(step);
     case 'pickBlessing':
-      return pickBlessing(step, action.index);
-    // TODO(P2, #53): the village services, events, the next level and lives.
+      return pickBlessing(content, step, action.index);
     case 'buyFood':
+      return buyFood(content, step);
     case 'rest':
+      return rest(content, step);
     case 'buyCard':
+      return buyCard(content, step, action.index);
     case 'removeCard':
+      return removeCard(content, step, action.deckIndex);
     case 'takeBounty':
+      return takeBounty(content, step);
     case 'pickChoice':
+      return pickChoice(content, step, action.index);
     case 'continue':
+      return continueEvent(content, step);
     case 'nextLevel':
+      return nextLevel(content, step);
     case 'retryLevel':
+      return retryLevel(content, step);
     case 'restartLevel':
-      return step;
+      return restartLevel(content, step);
   }
 }

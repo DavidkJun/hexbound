@@ -48,6 +48,8 @@ export interface LevelState {
   readonly playerAt: Hex;
   /** The planned steps still to walk, not counting the tile the player is on. */
   readonly route: readonly Hex[];
+  /** Every tile the player has stood on this attempt, the start tile first, each once. */
+  readonly visited: readonly Hex[];
   /** Fixed locations plus this attempt's deal into the map's slots. The boss is `map.boss`. */
   readonly locations: readonly Location[];
   /** The tile a village marked: winning its fight before the boss pays `bountyGold`. */
@@ -73,8 +75,14 @@ export interface Changes {
   readonly blessings: readonly string[];
 }
 
-/** Which screen shows a reward: the card reward after a fight, a chest, or an event's cards. */
-export type RewardSource = FightKind | 'chest' | 'lockedChest' | 'event';
+/**
+ * Which screen shows a reward: the card reward after a fight, a chest, or the cards an event or a
+ * blessing offers with `cardReward`.
+ */
+export type RewardSource = FightKind | 'chest' | 'lockedChest' | 'event' | 'blessing';
+
+/** Card rewards, each its own pick of 1 or skip. */
+export type CardOffers = readonly (readonly string[])[];
 
 /** What the player got. The changes are already applied; the cards are offered. */
 export interface Reward extends Changes {
@@ -83,6 +91,8 @@ export interface Reward extends Changes {
   readonly bounty: number;
   /** Take 1 or skip. Empty when there is no card to pick. */
   readonly cards: readonly string[];
+  /** More card rewards from the same source, offered one after the other once this one is done. */
+  readonly queued: CardOffers;
   /** Where the game goes once the player takes a card or moves on. */
   readonly then: 'map' | 'levelWon';
 }
@@ -111,8 +121,10 @@ export interface EventResult {
   readonly roll: number;
   /** The cost paid and the outcome's effects together. */
   readonly changes: Changes;
-  /** Cards a `cardReward` effect offers next. */
+  /** Cards a `cardReward` effect offers next; empty when there are none. */
   readonly cards: readonly string[];
+  /** More card rewards after those, if the outcome gave more than one. */
+  readonly queued: CardOffers;
 }
 
 /**

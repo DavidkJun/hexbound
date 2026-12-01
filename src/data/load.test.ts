@@ -473,7 +473,7 @@ describe('reward effects (#29)', () => {
     }
   });
 
-  it('open no reward screen in the middle of a fight', () => {
+  it('never run in the middle of a fight', () => {
     const problems = problemsOf([
       file('data/blessings/a.json', [blessing('fightStart', rewards)]),
       file('data/blessings/b.json', [
@@ -481,6 +481,16 @@ describe('reward effects (#29)', () => {
       ]),
     ]);
     expect(problems).toEqual([
+      {
+        file: 'data/blessings/a.json',
+        field: '[0].effects[0].type',
+        message: '"gainKey" changes the run, not a fight, so it can\'t run at fightStart',
+      },
+      {
+        file: 'data/blessings/a.json',
+        field: '[0].effects[1].type',
+        message: '"gainMaxHealth" changes the run, not a fight, so it can\'t run at fightStart',
+      },
       {
         file: 'data/blessings/a.json',
         field: '[0].effects[2].type',
