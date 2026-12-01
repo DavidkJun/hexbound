@@ -1,6 +1,5 @@
 import { eventChoices, eventOf } from '../../core/events';
 import type { Run } from '../../core/state';
-import { Button } from '../../ui/Button';
 import { useGame } from '../../ui/game-context';
 import { ScreenPanel } from '../../ui/ScreenPanel';
 import { format, t } from '../../ui/text';
@@ -15,23 +14,7 @@ export function MysteryEventScreen({ run, event }: { run: Run; event: string }) 
   const { name, text } = eventOf(content, event);
   const choices = eventChoices(content, run, event);
   return (
-    <ScreenPanel
-      id="MysteryEvent"
-      run={run}
-      icon={{ type: 'mystery' }}
-      title={name}
-      wide
-      actions={
-        // TODO(P2, #53): only until pickChoice works, so a run never gets stuck here.
-        <Button
-          onClick={() => {
-            dispatch({ type: 'leaveLocation' });
-          }}
-        >
-          {t('event.leave')}
-        </Button>
-      }
-    >
+    <ScreenPanel id="MysteryEvent" run={run} icon={{ type: 'mystery' }} title={name} wide>
       <p class="event-text">{text}</p>
       <div class="event-choices">
         {choices.map(({ choice, unavailable }, index) => {

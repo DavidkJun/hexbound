@@ -49,6 +49,18 @@ const rewardEffects = [
 
 const REWARD_TYPES: readonly unknown[] = rewardEffects.map((effect) => effect.shape.type.value);
 
+/** Effects that need a fight: outside one there is no enemy, block, energy or hand. */
+const FIGHT_ONLY: readonly string[] = [
+  'dealDamage',
+  'gainBlock',
+  'gainEnergy',
+  'draw',
+  'gainStrength',
+  'applyFreeze',
+  'applyChill',
+  'exhaust',
+];
+
 /** Effects of cards and enemy moves. A reward effect there gets its own message. */
 const effectSchema = z.discriminatedUnion('type', fightEffects, {
   error: (issue) => {
@@ -67,6 +79,11 @@ const anyEffectsSchema = z.array(anyEffectSchema);
 
 const hasEffect = (effects: readonly { type: string }[], type: string) =>
   effects.some((effect) => effect.type === type);
+
+/** Whether an effect can happen in a fight: everything but the rewards. */
+export function isFightEffect(effect: AnyEffect): effect is Effect {
+  return !REWARD_TYPES.includes(effect.type);
+}
 
 // Cards
 
@@ -170,6 +187,7 @@ const enemySchema = z
 
 /** Rewards that open a screen of their own can't happen in the middle of a fight. */
 const REWARD_SCREENS = ['cardReward', 'gainBlessing'];
+const IN_FIGHT = ['fightStart', 'turnStart'];
 
 const blessingSchema = z
   .strictObject({
@@ -180,24 +198,39 @@ const blessingSchema = z
     effects: anyEffectsSchema.min(1),
   })
   .superRefine((blessing, context) => {
-    if (blessing.trigger !== 'fightStart' && blessing.trigger !== 'turnStart') return;
-    blessing.effects.forEach((effect, i) => {
-      if (!REWARD_SCREENS.includes(effect.type)) return;
-      context.addIssue({
-        code: 'custom',
-        path: ['effects', i, 'type'],
-        message: `"${effect.type}" opens a reward screen, so it can't run at ${blessing.trigger}`,
-      });
+    const { trigger } = blessing;
+    const inFight = IN_FIGHT.includes(trigger);
+    blessing.effects.forEach(({ type }, i) => {
+      let message: string | undefined;
+      if (inFight && REWARD_SCREENS.includes(type)) {
+        message = `"${type}" opens a reward screen, so it can't run at ${trigger}`;
+      } else if (inFight && REWARD_TYPES.includes(type)) {
+        message = `"${type}" changes the run, not a fight, so it can't run at ${trigger}`;
+      } else if (!inFight && FIGHT_ONLY.includes(type)) {
+        message = `"${type}" works only in a fight: use the trigger fightStart or turnStart`;
+      }
+      if (message) context.addIssue({ code: 'custom', path: ['effects', i, 'type'], message });
     });
   });
 
 // Events
 
-const outcomeSchema = z.strictObject({
-  chance: z.number().int().min(1).max(100),
-  text: textSchema,
-  effects: anyEffectsSchema,
-});
+const outcomeSchema = z
+  .strictObject({
+    chance: z.number().int().min(1).max(100),
+    text: textSchema,
+    effects: anyEffectsSchema,
+  })
+  .superRefine((outcome, context) => {
+    outcome.effects.forEach(({ type }, i) => {
+      if (!FIGHT_ONLY.includes(type)) return;
+      context.addIssue({
+        code: 'custom',
+        path: ['effects', i, 'type'],
+        message: `"${type}" works only in a fight, so an event can't use it`,
+      });
+    });
+  });
 
 const choiceSchema = z
   .strictObject({

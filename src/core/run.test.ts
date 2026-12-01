@@ -1,81 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import type { Content } from './content';
-import { canPlay } from './fight';
 import { eventChoices } from './events';
-import { distance, hexKey, isInGrid, neighbours, sameHex, type Hex } from './hex';
+import { distance, sameHex, type Hex } from './hex';
 import { dealLocations, isRoute, locationAt, pathTo, routeCost } from './map';
 import { seedRng } from './rng';
 import { scoreOf } from './run';
 import { reduce, type GameAction } from './reducer';
 import { createGame, type GameState, type Phase, type Run } from './state';
 import { testContent as content, testMap as map } from './test-content';
+import {
+  dispatch,
+  nextAction,
+  notOnLocations,
+  phaseOf,
+  runOf,
+  startedRun,
+  stepOnto,
+  walk,
+  winFight,
+} from './test-run';
 import { villageServices } from './village';
-
-// Helpers
-
-function startedRun(seed = 1, withContent: Content = content): GameState {
-  return reduce(withContent, createGame(seed), { type: 'startRun' });
-}
-
-function dispatch(state: GameState, ...actions: GameAction[]): GameState {
-  return actions.reduce((next, action) => reduce(content, next, action), state);
-}
-
-function runOf(state: GameState): Run {
-  if (!state.run) throw new Error('no run');
-  return state.run;
-}
-
-function phaseOf(state: GameState): Phase {
-  return runOf(state).phase;
-}
-
-/** A shortest chain of steps from one tile to another, not counting the first. */
-function path(from: Hex, to: Hex): Hex[] {
-  const previous = new Map<string, Hex>([[hexKey(from), from]]);
-  const queue: Hex[] = [from];
-  for (let hex = queue.shift(); hex; hex = queue.shift()) {
-    if (sameHex(hex, to)) break;
-    for (const next of neighbours(hex)) {
-      if (previous.has(hexKey(next))) continue;
-      previous.set(hexKey(next), hex);
-      queue.push(next);
-    }
-  }
-  const steps: Hex[] = [];
-  for (let hex = to; !sameHex(hex, from); hex = previous.get(hexKey(hex)) ?? from)
-    steps.unshift(hex);
-  return steps;
-}
-
-/** Plans a route through the given tiles in turn and walks it. */
-function walk(state: GameState, ...via: Hex[]): GameState {
-  let from = runOf(state).level.playerAt;
-  const route = via.flatMap((to) => {
-    const steps = path(from, to);
-    from = to;
-    return steps;
-  });
-  return dispatch(state, { type: 'planRoute', route }, { type: 'go' });
-}
-
-/** Wins the fight in progress: the enemy at 1 health, a Strike in hand. */
-function winFight(state: GameState): GameState {
-  const run = runOf(state);
-  const { phase } = run;
-  if (phase.kind !== 'fight') throw new Error(`not in a fight but in ${phase.kind}`);
-  const fight = {
-    ...phase.fight,
-    hand: ['strike'],
-    player: { ...phase.fight.player, energy: 3 },
-    enemy: { ...phase.fight.enemy, health: 1, block: 0 },
-  };
-  const ready = { ...state, run: { ...run, phase: { ...phase, fight } } };
-  return dispatch(ready, { type: 'playCard', handIndex: 0 });
-}
-
-const notOnLocations = (hex: Hex) =>
-  ![...map.fixed, ...map.slots].some(({ at }) => sameHex(at, hex)) && !sameHex(hex, map.boss.at);
 
 // Tests
 
@@ -149,7 +92,7 @@ describe('a new run', () => {
 
 describe('planning a route', () => {
   it('takes a chain of neighbouring tiles that starts next to the player', () => {
-    const route = path(map.start, [3, 5]);
+    const route = pathTo(map.start, [3, 5]);
     expect(runOf(dispatch(startedRun(), { type: 'planRoute', route })).level.route).toEqual(route);
   });
 
@@ -286,10 +229,10 @@ describe('locations', () => {
     };
     const withTutorial = { ...content, catalogue: { ...content.catalogue, tutorial } };
     const go = (state: GameState, to: Hex) =>
-      [{ type: 'planRoute', route: path(runOf(state).level.playerAt, to) }, { type: 'go' }].reduce(
-        (next, action) => reduce(withTutorial, next, action as GameAction),
-        state,
-      );
+      [
+        { type: 'planRoute', route: pathTo(runOf(state).level.playerAt, to) },
+        { type: 'go' },
+      ].reduce((next, action) => reduce(withTutorial, next, action as GameAction), state);
     const first = go(startedRun(1, withTutorial), [2, 6]);
     const phase = phaseOf(first);
     expect(phase).toMatchObject({
@@ -343,7 +286,7 @@ describe('the boss', () => {
   const nextToBoss: Hex = [7, 0];
   const atBossDoor = () => {
     const state = startedRun();
-    const route = path(map.start, nextToBoss).filter(notOnLocations);
+    const route = pathTo(map.start, nextToBoss).filter(notOnLocations);
     const run = runOf(state);
     return {
       ...state,
@@ -409,41 +352,10 @@ describe('a whole level', () => {
       }
       if (phase.kind === 'fight' && phase.fight.turn === 1 && phase.fight.hand.length === 5)
         fights++;
-      state = dispatch(state, nextAction(phase));
+      state = dispatch(state, nextAction(content, runOf(state)));
     }
     throw new Error(`seed ${seed} didn't finish the level`);
   }
-
-  const nextAction = (phase: Phase): GameAction => {
-    switch (phase.kind) {
-      case 'bossConfirm':
-        return { type: 'confirmBoss' };
-      case 'reward':
-        return phase.reward.cards.length > 0
-          ? { type: 'pickCard', index: 0 }
-          : { type: 'skipReward' };
-      case 'fight': {
-        const { fight } = phase;
-        const playable = fight.hand.findIndex((_, i) => canPlay(content, fight, i));
-        return playable === -1 ? { type: 'endTurn' } : { type: 'playCard', handIndex: playable };
-      }
-      case 'village':
-        return { type: 'leaveLocation' };
-      case 'shrine':
-        return phase.offer.length > 0
-          ? { type: 'pickBlessing', index: 0 }
-          : { type: 'leaveLocation' };
-      case 'event':
-        return { type: 'leaveLocation' };
-      case 'eventResult':
-        return { type: 'continue' };
-      case 'map':
-      case 'levelWon':
-      case 'dead':
-      case 'runOver':
-        return { type: 'go' };
-    }
-  };
 
   it('always ends in a won level or a death, never stuck, through every kind of location', () => {
     const results = [...Array(25).keys()].map(playThrough);
@@ -650,16 +562,6 @@ describe('pathTo', () => {
     expect(pathTo([3, 3], [3, 3])).toEqual([]);
   });
 });
-
-/** Puts the player on a free tile next to `at`, then steps onto it. */
-function stepOnto(state: GameState, at: Hex, withContent: Content = content): GameState {
-  const run = runOf(state);
-  const from = neighbours(at).find((hex) => isInGrid(hex) && notOnLocations(hex));
-  if (!from) throw new Error(`no free tile next to ${hexKey(at)}`);
-  const placed: GameState = { ...state, run: { ...run, level: { ...run.level, playerAt: from } } };
-  const actions: GameAction[] = [{ type: 'planRoute', route: [at] }, { type: 'go' }];
-  return actions.reduce<GameState>((next, action) => reduce(withContent, next, action), placed);
-}
 
 function enemyAt(level: Run['level'], at: Hex): string | undefined {
   const detail = locationAt(level, at)?.detail;

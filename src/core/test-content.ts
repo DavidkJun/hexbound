@@ -33,6 +33,8 @@ const blessings = blessingsFileSchema.parse([
   blessing('full-pack', 'onPickup', [effect('gainFood', 3)]),
   blessing('heart', 'onPickup', [effect('gainMaxHealth', 5)]),
   blessing('sharp', 'turnStart', [effect('gainStrength', 1)]),
+  blessing('forager', 'levelStart', [effect('gainFood', 2)]),
+  blessing('scholar', 'onPickup', [{ type: 'cardReward', rarity: 'common' }]),
 ]);
 
 const events = eventsFileSchema.parse([
@@ -144,13 +146,50 @@ export const testMap = levelSchema.parse({
   },
 });
 
+/**
+ * Level 2 for the tests: the test map with ice on the way to the first monster. Its land is
+ * Whisperwood's, so it deals the same enemies.
+ */
+export const iceMap = levelSchema.parse({
+  ...testMap,
+  id: 'test-ice',
+  name: 'Test ice',
+  hazard: 'ice',
+  terrain: [
+    '.........',
+    '.........',
+    '.........',
+    '.........',
+    '.........',
+    '.........',
+    '.ii......',
+  ],
+});
+
+/** Level 3 for the tests: the test map with lava next to the start, the chest on lava. */
+export const lavaMap = levelSchema.parse({
+  ...testMap,
+  id: 'test-lava',
+  name: 'Test lava',
+  hazard: 'lava',
+  terrain: [
+    '.........',
+    '.........',
+    '.........',
+    '.........',
+    'l........',
+    'l........',
+    '.l.......',
+  ],
+});
+
 export const testContent: Content = {
   catalogue: {
     cards: new Map(cards.map((entry) => [entry.id, entry])),
     enemies: new Map(enemies.map((entry) => [entry.id, entry])),
     blessings: new Map(blessings.map((entry) => [entry.id, entry])),
     events: new Map(events.map((entry) => [entry.id, entry])),
-    levels: [testMap],
+    levels: [testMap, iceMap, lavaMap],
     tutorial: undefined,
   },
   numbers: numbersSchema.parse(numbersJson),
