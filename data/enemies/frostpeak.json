@@ -170,7 +170,7 @@
     "name": "Frost giant",
     "kind": "boss",
     "land": "frostpeak",
-    "health": 100,
+    "health": 75,
     "moves": [
       {
         "id": "glacier-fist",

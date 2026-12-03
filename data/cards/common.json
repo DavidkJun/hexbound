@@ -6,8 +6,14 @@
     "rarity": "common",
     "cost": 1,
     "effects": [
-      { "type": "dealDamage", "amount": 4 },
-      { "type": "draw", "amount": 1 }
+      {
+        "type": "dealDamage",
+        "amount": 4
+      },
+      {
+        "type": "draw",
+        "amount": 1
+      }
     ],
     "text": "Deal 4 damage. Draw 1."
   },
@@ -17,7 +23,12 @@
     "family": "weapon",
     "rarity": "common",
     "cost": 2,
-    "effects": [{ "type": "dealDamage", "amount": 14 }],
+    "effects": [
+      {
+        "type": "dealDamage",
+        "amount": 14
+      }
+    ],
     "text": "Deal 14 damage."
   },
   {
@@ -26,7 +37,15 @@
     "family": "weapon",
     "rarity": "common",
     "cost": 1,
-    "effects": [{ "type": "gainStrength", "amount": 2 }, { "type": "exhaust" }],
+    "effects": [
+      {
+        "type": "gainStrength",
+        "amount": 2
+      },
+      {
+        "type": "exhaust"
+      }
+    ],
     "text": "Gain 2 strength. Exhaust."
   },
   {
@@ -36,8 +55,14 @@
     "rarity": "common",
     "cost": 1,
     "effects": [
-      { "type": "dealDamage", "amount": 5 },
-      { "type": "applyChill", "amount": 2 }
+      {
+        "type": "dealDamage",
+        "amount": 5
+      },
+      {
+        "type": "applyChill",
+        "amount": 2
+      }
     ],
     "text": "Deal 5 damage. Apply 2 Chill."
   },
@@ -47,7 +72,18 @@
     "family": "spell",
     "rarity": "common",
     "cost": 2,
-    "effects": [{ "type": "applyFreeze" }, { "type": "draw", "amount": 1 }, { "type": "exhaust" }],
+    "effects": [
+      {
+        "type": "applyFreeze"
+      },
+      {
+        "type": "draw",
+        "amount": 1
+      },
+      {
+        "type": "exhaust"
+      }
+    ],
     "text": "Freeze. Draw 1. Exhaust."
   },
   {
@@ -56,7 +92,15 @@
     "family": "spell",
     "rarity": "common",
     "cost": 0,
-    "effects": [{ "type": "draw", "amount": 2 }, { "type": "exhaust" }],
+    "effects": [
+      {
+        "type": "draw",
+        "amount": 2
+      },
+      {
+        "type": "exhaust"
+      }
+    ],
     "text": "Draw 2. Exhaust."
   },
   {
@@ -66,8 +110,14 @@
     "rarity": "common",
     "cost": 1,
     "effects": [
-      { "type": "gainBlock", "amount": 6 },
-      { "type": "draw", "amount": 1 }
+      {
+        "type": "gainBlock",
+        "amount": 6
+      },
+      {
+        "type": "draw",
+        "amount": 1
+      }
     ],
     "text": "Gain 6 block. Draw 1."
   },
@@ -77,7 +127,12 @@
     "family": "armour",
     "rarity": "common",
     "cost": 2,
-    "effects": [{ "type": "gainBlock", "amount": 13 }],
+    "effects": [
+      {
+        "type": "gainBlock",
+        "amount": 13
+      }
+    ],
     "text": "Gain 13 block."
   },
   {
@@ -87,8 +142,14 @@
     "rarity": "common",
     "cost": 1,
     "effects": [
-      { "type": "gainBlock", "amount": 4 },
-      { "type": "dealDamage", "amount": 4 }
+      {
+        "type": "gainBlock",
+        "amount": 4
+      },
+      {
+        "type": "dealDamage",
+        "amount": 4
+      }
     ],
     "text": "Gain 4 block. Deal 4 damage."
   },
@@ -98,7 +159,15 @@
     "family": "item",
     "rarity": "common",
     "cost": 1,
-    "effects": [{ "type": "heal", "amount": 5 }, { "type": "exhaust" }],
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 5
+      },
+      {
+        "type": "exhaust"
+      }
+    ],
     "text": "Heal 5. Exhaust."
   },
   {
@@ -107,7 +176,54 @@
     "family": "item",
     "rarity": "common",
     "cost": 1,
-    "effects": [{ "type": "gainFood", "amount": 2 }, { "type": "exhaust" }],
+    "effects": [
+      {
+        "type": "gainFood",
+        "amount": 2
+      },
+      {
+        "type": "exhaust"
+      }
+    ],
     "text": "Gain 2 food. Exhaust."
+  },
+  {
+    "id": "twin-strike",
+    "name": "Twin Strike",
+    "family": "weapon",
+    "rarity": "common",
+    "cost": 1,
+    "effects": [
+      {
+        "type": "dealDamage",
+        "amount": 3
+      },
+      {
+        "type": "dealDamage",
+        "amount": 3
+      }
+    ],
+    "text": "Deal 3 damage twice."
+  },
+  {
+    "id": "second-breath",
+    "name": "Second Breath",
+    "family": "item",
+    "rarity": "common",
+    "cost": 0,
+    "effects": [
+      {
+        "type": "gainEnergy",
+        "amount": 1
+      },
+      {
+        "type": "draw",
+        "amount": 1
+      },
+      {
+        "type": "exhaust"
+      }
+    ],
+    "text": "Gain 1 energy. Draw 1 card. Exhaust."
   }
 ]
