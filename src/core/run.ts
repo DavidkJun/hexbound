@@ -1,9 +1,17 @@
+import {
+  gainBlessing,
+  gainedFrom,
+  gainRandomBlessing,
+  healed,
+  levelStartBlessings,
+  unownedBlessings,
+} from './blessings';
 import type { Content } from './content';
-import { startFight, type Battle, type Resources } from './fight';
+import { startFight, type Battle, type FightState } from './fight';
 import { sameHex, type Hex } from './hex';
 import { isRoute, locationAt, see, startLevel, stepCost } from './map';
 import { fightReward, offerCards, type FightKind } from './rewards';
-import { sample, type RngState } from './rng';
+import { sample } from './rng';
 import {
   NO_CHANGES,
   NO_STATS,
@@ -13,21 +21,31 @@ import {
   type LevelStart,
   type LevelStats,
   type Location,
-  type Phase,
   type Reward,
   type Run,
   type Score,
 } from './state';
+import {
+  changesBetween,
+  counted,
+  offerThenMap,
+  resolveAt,
+  resourcesOf,
+  withLevel,
+  withPhase,
+  withResources,
+  type RunStep,
+} from './step';
+import { terrainAt } from './terrain';
 
 /**
- * A run across the map, its fights and its rewards: plan/HexBound_DD.md 4.1–4.5. Each function
- * takes the run with its random generator and returns the next one, unchanged if the action
- * doesn't fit the current phase.
+ * A run across the map, its fights and its rewards, its levels and lives: plan/HexBound_DD.md
+ * 4.1–4.5. Each function takes the run with its random generator and returns the next one,
+ * unchanged if the action doesn't fit the current phase. The village is in village.ts, events in
+ * events.ts, blessings in blessings.ts.
  */
-export interface RunStep {
-  readonly run: Run;
-  readonly rng: RngState;
-}
+export type { RunStep } from './step';
+export { resourcesOf } from './step';
 
 /** A new run on the first level, with the starter deck and the starting numbers of DD 4.9. */
 export function startRun(content: Content, state: GameState): GameState {
@@ -60,11 +78,16 @@ export function startRun(content: Content, state: GameState): GameState {
   };
 }
 
-/** Level intro → Start: the player sees the map. */
-export function beginLevel(step: RunStep): RunStep {
+/**
+ * Level intro → Start: the player sees the map, and the `levelStart` blessings apply, on every
+ * attempt. A card reward they offer comes first.
+ */
+export function beginLevel(content: Content, step: RunStep): RunStep {
   const { run } = step;
   if (run.phase.kind !== 'map' || run.level.started) return step;
-  return { ...step, run: { ...run, level: { ...run.level, started: true } } };
+  const started = { ...step, run: withLevel(run, { started: true }) };
+  const blessed = levelStartBlessings(content, gainedFrom(started));
+  return offerThenMap(blessed, blessed.offers, 'blessing', changesBetween(run, blessed.run));
 }
 
 /** Every starter card, as many times as its `copies`. */
@@ -80,7 +103,7 @@ export function starterDeck({ catalogue }: Content): string[] {
 export function planRoute(step: RunStep, route: readonly Hex[]): RunStep {
   const { run } = step;
   if (run.phase.kind !== 'map' || !isRoute(run.level.playerAt, route)) return step;
-  return { ...step, run: { ...run, level: { ...run.level, route } } };
+  return { ...step, run: withLevel(run, { route }) };
 }
 
 /**
@@ -114,16 +137,19 @@ export function confirmBoss(content: Content, step: RunStep): RunStep {
 /** No: the player stays where they are, and the planned route is cleared. */
 export function cancelBoss(step: RunStep): RunStep {
   if (step.run.phase.kind !== 'bossConfirm') return step;
-  const { run } = step;
-  return { ...step, run: { ...run, level: { ...run.level, route: [] }, phase: { kind: 'map' } } };
+  return withPhase({ ...step, run: withLevel(step.run, { route: [] }) }, { kind: 'map' });
 }
 
-/** One step: food for it, health for the food it can't pay for, and what the player now sees. */
+/**
+ * One step: food for it, health for the food it can't pay for, then lava. Ice gives Chilled for
+ * the next fight. Hunger is applied first, and the death is whichever brings health to 0 (DD 4.1).
+ */
 function walkOnto(content: Content, step: RunStep, at: Hex): RunStep {
   const { run } = step;
   const { level } = run;
   const cost = stepCost(content, level.map, level.food, at);
-  const health = Math.max(0, run.health - cost.health);
+  const fed = Math.max(0, run.health - cost.hunger);
+  const health = Math.max(0, fed - cost.lava);
   const walked: Run = {
     ...run,
     health,
@@ -132,10 +158,19 @@ function walkOnto(content: Content, step: RunStep, at: Hex): RunStep {
       food: level.food - cost.food,
       playerAt: at,
       route: level.route.slice(1),
+      visited: level.visited.some((hex) => sameHex(hex, at))
+        ? level.visited
+        : [...level.visited, at],
+      modifiers:
+        terrainAt(level.map, at) === 'ice'
+          ? { ...level.modifiers, chilled: true }
+          : level.modifiers,
     }),
   };
   const next = { ...step, run: walked };
-  return health === 0 ? die(content, next, { kind: 'starved' }) : next;
+  if (fed === 0) return die(content, next, { kind: 'starved' });
+  if (health === 0) return die(content, next, { kind: 'lava' });
+  return next;
 }
 
 /** Entering a location always resolves it (DD 4.3, 4.5). */
@@ -156,7 +191,7 @@ function enter(content: Content, step: RunStep, location: Location): RunStep {
       return enterShrine(content, step, location);
     case 'mystery':
       return location.detail.kind === 'event'
-        ? withPhase(step, { kind: 'event', at: location.at, event: location.detail.event })
+        ? openEvent(step, location.at, location.detail.event)
         : { ...step, run: resolveAt(step.run, location.at) };
   }
 }
@@ -176,10 +211,9 @@ function openChest(content: Content, step: RunStep, location: Location): RunStep
 
   const opened: Run = resolveAt(
     {
-      ...counted(run, { gold: detail.gold }),
+      ...withLevel(counted(run, { gold: detail.gold }), { food: run.level.food + food }),
       gold: run.gold + detail.gold,
       health: run.health + health,
-      level: { ...run.level, food: run.level.food + food },
     },
     location.at,
   );
@@ -191,31 +225,44 @@ function openChest(content: Content, step: RunStep, location: Location): RunStep
     health,
     food,
     cards: cards.value,
+    queued: [],
     then: 'map',
   };
   return { run: { ...opened, phase: { kind: 'reward', reward } }, rng: cards.rng };
 }
 
-/** Needs a key; without one it does nothing and stays locked, so the player can come back. */
+/**
+ * Needs a key; without one it does nothing and stays locked, so the player can come back. Opened,
+ * it gives a card reward of rares and a random blessing the player doesn't own yet.
+ */
 function openLockedChest(content: Content, step: RunStep, location: Location): RunStep {
   const { run } = step;
   if (run.keys === 0) return step;
-  // TODO(stage-2): a random blessing the player doesn't own yet, with the shrines.
-  const cards = offerCards(content, 'lockedChest', step.rng);
+  const opened = resolveAt({ ...run, keys: run.keys - 1 }, location.at);
+  const rares = offerCards(content, 'lockedChest', step.rng);
+  const blessed = gainRandomBlessing(content, {
+    run: opened,
+    rng: rares.rng,
+    offers: [rares.value],
+  });
+  const [cards = [], ...queued] = blessed.offers;
   const reward: Reward = {
-    ...NO_CHANGES,
+    ...changesBetween(run, blessed.run),
     source: 'lockedChest',
     bounty: 0,
-    keys: -1,
-    cards: cards.value,
+    cards,
+    queued,
     then: 'map',
   };
-  const opened = resolveAt({ ...run, keys: run.keys - 1 }, location.at);
-  return { run: { ...opened, phase: { kind: 'reward', reward } }, rng: cards.rng };
+  return withPhase(blessed, { kind: 'reward', reward });
 }
 
 // Fights
 
+/**
+ * The fight with the map's modifiers and the player's blessings. The modifiers are used up, and a
+ * bounty fails when the boss fight starts (DD 4.4, 4.5).
+ */
 function beginFight(
   content: Content,
   step: RunStep,
@@ -224,23 +271,28 @@ function beginFight(
   at: Hex,
 ): RunStep {
   const { run } = step;
+  const { modifiers, bounty } = run.level;
   // The first monster fight of a new run, on level 1, is the tutorial (DD 4.8).
   const first = kind === 'monster' && run.levelIndex === 0 && !run.tutorialDone;
   const tutorial = first ? content.catalogue.tutorial : undefined;
-  // TODO(stage-2): Chilled from crossing ice and Rested from a village rest, with the hazards.
   const battle = startFight(content, {
     enemy: tutorial?.enemy ?? enemy,
     deck: run.deck,
     resources: resourcesOf(run),
     rng: step.rng,
     scriptedDraws: tutorial?.drawOrder ?? [],
+    chilled: modifiers.chilled,
+    rested: modifiers.rested,
+    blessings: run.blessings,
   });
   const started: Run = {
-    ...withResources(run, battle.resources),
+    ...withLevel(withResources(run, battle.resources), {
+      modifiers: { chilled: false, rested: false },
+      bounty: kind === 'boss' ? null : bounty,
+    }),
     tutorialDone: run.tutorialDone || kind === 'monster',
-    phase: { kind: 'fight', fight: battle.fight, source: { kind, at } },
   };
-  return { run: started, rng: battle.rng };
+  return settle(content, { run: started, rng: battle.rng }, { kind, at }, battle.fight);
 }
 
 /** Runs a fight action and moves on when the fight ends: a reward, or death. */
@@ -252,42 +304,54 @@ export function inFight(content: Content, step: RunStep, act: (battle: Battle) =
   const battle = act({ fight: phase.fight, resources: resourcesOf(run), rng: step.rng });
   if (battle.fight === phase.fight) return step;
   const next: RunStep = { run: withResources(run, battle.resources), rng: battle.rng };
-  switch (battle.fight.outcome) {
+  return settle(content, next, phase.source, battle.fight);
+}
+
+function settle(content: Content, step: RunStep, source: FightSource, fight: FightState): RunStep {
+  switch (fight.outcome) {
     case 'ongoing':
-      return withPhase(next, { ...phase, fight: battle.fight });
+      return withPhase(step, { kind: 'fight', fight, source });
     case 'lost':
-      return die(content, next, { kind: 'fight', enemy: battle.fight.enemy.id });
+      return die(content, step, { kind: 'fight', enemy: fight.enemy.id });
     case 'won':
-      return winFight(content, next, phase.source);
+      return winFight(content, step, source);
   }
 }
 
-/** Gold, keys and the boss heal now; the card reward next. Winning the boss ends the level. */
+/**
+ * Gold, keys, a bounty and the boss heal now; the card reward next. Winning the boss ends the
+ * level, and the last level's boss wins the run instead of a reward (DD 4.1, 4.5).
+ */
 function winFight(content: Content, step: RunStep, source: FightSource): RunStep {
-  const rolled = fightReward(content, source.kind, step.run.maxHealth, step.rng);
-  const { gold, keys, heal, cards } = rolled.value;
-  const run = resolveAt(step.run, source.at);
-  const health = Math.min(run.maxHealth, run.health + heal);
+  const won = counted(resolveAt(step.run, source.at), { fights: 1 });
+  if (source.kind === 'boss' && isLastLevel(content, won)) {
+    return endRun(content, { ...step, run: won }, null);
+  }
+
+  const rolled = fightReward(content, source.kind, won.maxHealth, step.rng);
+  const { keys, heal, cards } = rolled.value;
+  const { bounty: marked } = won.level;
+  const bounty = marked && sameHex(marked, source.at) ? content.numbers.bountyGold : 0;
+  const gold = rolled.value.gold + bounty;
+  const health = Math.min(won.maxHealth, won.health + heal);
   const reward: Reward = {
     ...NO_CHANGES,
     source: source.kind,
-    bounty: 0,
+    bounty,
     gold,
     keys,
-    health: health - run.health,
+    health: health - won.health,
     cards,
+    queued: [],
     then: source.kind === 'boss' ? 'levelWon' : 'map',
   };
-  return {
-    run: {
-      ...counted(run, { fights: 1, gold }),
-      gold: run.gold + gold,
-      keys: run.keys + keys,
-      health,
-      phase: { kind: 'reward', reward },
-    },
-    rng: rolled.rng,
+  const paid: Run = {
+    ...withLevel(counted(won, { gold }), { bounty: bounty > 0 ? null : marked }),
+    gold: won.gold + gold,
+    keys: won.keys + keys,
+    health,
   };
+  return { run: { ...paid, phase: { kind: 'reward', reward } }, rng: rolled.rng };
 }
 
 // Rewards
@@ -299,17 +363,22 @@ export function pickCard(step: RunStep, index: number): RunStep {
   const card = phase.reward.cards[index];
   if (card === undefined) return step;
   const taken = counted({ ...step.run, deck: [...step.run.deck, card] }, { cards: 1 });
-  return leave({ ...step, run: taken }, phase.reward);
+  return leaveReward({ ...step, run: taken }, phase.reward);
 }
 
 /** Skips the card reward, or moves on from a reward with no card to pick. */
 export function skipReward(step: RunStep): RunStep {
   const { phase } = step.run;
-  return phase.kind === 'reward' ? leave(step, phase.reward) : step;
+  return phase.kind === 'reward' ? leaveReward(step, phase.reward) : step;
 }
 
-function leave(step: RunStep, reward: Reward): RunStep {
-  // TODO(P2, #53): the level 3 boss wins the run instead of a reward.
+/** The next queued card reward, or where the reward leads. */
+function leaveReward(step: RunStep, reward: Reward): RunStep {
+  const [cards, ...queued] = reward.queued;
+  if (cards) {
+    const next: Reward = { ...reward, ...NO_CHANGES, bounty: 0, cards, queued };
+    return withPhase(step, { kind: 'reward', reward: next });
+  }
   return withPhase(
     step,
     reward.then === 'levelWon'
@@ -318,13 +387,13 @@ function leave(step: RunStep, reward: Reward): RunStep {
   );
 }
 
-// Villages, shrines and events
+// Shrines and events
 
 /** Shrine: 3 different blessings the player doesn't own; with none left, it heals instead. */
 function enterShrine(content: Content, step: RunStep, location: Location): RunStep {
   const { run } = step;
   const { shrine } = content.numbers;
-  const left = [...content.catalogue.blessings.keys()].filter((id) => !run.blessings.includes(id));
+  const left = unownedBlessings(content, run);
   if (left.length > 0) {
     const offer = sample(step.rng, left, shrine.choices);
     return {
@@ -332,41 +401,46 @@ function enterShrine(content: Content, step: RunStep, location: Location): RunSt
       rng: offer.rng,
     };
   }
-  const heal = Math.min(shrine.healWhenEmpty, run.maxHealth - run.health);
-  const healed = resolveAt({ ...run, health: run.health + heal }, location.at);
-  return withPhase({ ...step, run: healed }, { kind: 'shrine', at: location.at, offer: [], heal });
+  const healedRun = resolveAt(healed(run, shrine.healWhenEmpty), location.at);
+  const heal = healedRun.health - run.health;
+  return withPhase(
+    { ...step, run: healedRun },
+    { kind: 'shrine', at: location.at, offer: [], heal },
+  );
 }
 
-/** Shrine: takes one of the offered blessings. */
-export function pickBlessing(step: RunStep, index: number): RunStep {
+/** Shrine: takes one of the offered blessings. Its `onPickup` effects happen at once. */
+export function pickBlessing(content: Content, step: RunStep, index: number): RunStep {
   const { run } = step;
   const { phase } = run;
   if (phase.kind !== 'shrine') return step;
   const blessing = phase.offer[index];
   if (blessing === undefined) return step;
-  // TODO(P2, #53): the blessing's onPickup effects.
-  const blessed = resolveAt({ ...run, blessings: [...run.blessings, blessing] }, phase.at);
-  return withPhase({ ...step, run: blessed }, { kind: 'map' });
+  const resolved = { ...step, run: resolveAt(run, phase.at) };
+  const blessed = gainBlessing(content, gainedFrom(resolved), blessing);
+  return offerThenMap(blessed, blessed.offers, 'blessing', changesBetween(run, blessed.run));
 }
 
-/**
- * Leaves a village, or a shrine that had nothing left to offer, back to the map.
- * TODO(P2, #53): until events are played, a mystery event can be left too, so a run never sticks.
- */
-export function leaveLocation(step: RunStep): RunStep {
+/** A mystery shows its event. Opened, it has come up this run, so no mystery deals it again. */
+function openEvent(step: RunStep, at: Hex, event: string): RunStep {
   const { run } = step;
-  const { phase } = run;
+  const seenEvents = run.seenEvents.includes(event) ? run.seenEvents : [...run.seenEvents, event];
+  return withPhase({ ...step, run: { ...run, seenEvents } }, { kind: 'event', at, event });
+}
+
+/** Leaves a village, or a shrine that had nothing left to offer, back to the map. */
+export function leaveLocation(step: RunStep): RunStep {
+  const { phase } = step.run;
   switch (phase.kind) {
     case 'village':
       return withPhase(step, { kind: 'map' });
     case 'shrine':
       return phase.offer.length === 0 ? withPhase(step, { kind: 'map' }) : step;
-    case 'event':
-      return withPhase({ ...step, run: resolveAt(run, phase.at) }, { kind: 'map' });
     case 'map':
     case 'bossConfirm':
     case 'fight':
     case 'reward':
+    case 'event':
     case 'eventResult':
     case 'levelWon':
     case 'dead':
@@ -375,18 +449,74 @@ export function leaveLocation(step: RunStep): RunStep {
   }
 }
 
-// Death and the end of a run
+// Levels, lives and the end of a run
+
+/**
+ * Level complete → the next level's intro. Health, max health, gold, keys, the deck, blessings and
+ * the events seen carry over; food is reset to the map's, and the slots are dealt (DD 4.2, 4.3).
+ */
+export function nextLevel(content: Content, step: RunStep): RunStep {
+  const { run } = step;
+  if (run.phase.kind !== 'levelWon') return step;
+  const levelIndex = run.levelIndex + 1;
+  const map = content.catalogue.levels[levelIndex];
+  if (!map) return step;
+  const level = startLevel(content, map, step.rng, run.seenEvents);
+  const next: Run = {
+    ...run,
+    levelIndex,
+    levelStart: snapshot(run),
+    stats: addStats(run.stats, run.level.stats),
+    level: level.value,
+    phase: { kind: 'map' },
+  };
+  return { run: next, rng: level.rng };
+}
+
+/** Death: spend a life and play the level again from its start. */
+export function retryLevel(content: Content, step: RunStep): RunStep {
+  return step.run.phase.kind === 'dead' ? replayLevel(content, step) : step;
+}
+
+/** Pause menu → Restart level: works like a death, so it costs a life (DD 4.1). */
+export function restartLevel(content: Content, step: RunStep): RunStep {
+  const { kind } = step.run.phase;
+  return kind === 'levelWon' || kind === 'runOver' ? step : replayLevel(content, step);
+}
+
+/**
+ * The run as it was when the level started, one life less, and the slots dealt again by the run's
+ * random generator, which keeps going. Modifiers and a bounty from the lost attempt are gone.
+ */
+function replayLevel(content: Content, step: RunStep): RunStep {
+  const { run } = step;
+  if (run.lives === 0) return step;
+  const level = startLevel(content, run.level.map, step.rng, run.levelStart.seenEvents);
+  const next: Run = {
+    ...run,
+    ...run.levelStart,
+    lives: run.lives - 1,
+    level: level.value,
+    phase: { kind: 'map' },
+  };
+  return { run: next, rng: level.rng };
+}
 
 /** Health reached 0: with a life left, the Death screen offers a retry; without, the run is over. */
-function die(content: Content, step: RunStep, cause: DeathCause): RunStep {
+export function die(content: Content, step: RunStep, cause: DeathCause): RunStep {
+  const dead = { ...step, run: { ...step.run, health: 0 } };
+  return dead.run.lives > 0
+    ? withPhase(dead, { kind: 'dead', cause })
+    : endRun(content, dead, cause);
+}
+
+/** Run over, won or lost, with the score. The last level counts as cleared only when won. */
+function endRun(content: Content, step: RunStep, cause: DeathCause | null): RunStep {
   const { run } = step;
-  const dead = { ...run, health: 0 };
-  return withPhase(
-    { ...step, run: dead },
-    run.lives > 0
-      ? { kind: 'dead', cause }
-      : { kind: 'runOver', won: false, score: scoreOf(content, dead, run.levelIndex), cause },
-  );
+  const won = cause === null;
+  const ended: Run = { ...run, stats: addStats(run.stats, run.level.stats) };
+  const score = scoreOf(content, ended, run.levelIndex + (won ? 1 : 0));
+  return withPhase({ ...step, run: ended }, { kind: 'runOver', won, score, cause });
 }
 
 /** 1000 per level cleared + 10 per health left + 1 per gold left + 300 per life left (DD 4.1). */
@@ -403,33 +533,16 @@ export function scoreOf({ numbers }: Content, run: Run, levelsCleared: number): 
 
 // Helpers
 
-/** What a fight can change in the run. Food is the level's. */
-export function resourcesOf(run: Run): Resources {
-  return { health: run.health, maxHealth: run.maxHealth, gold: run.gold, food: run.level.food };
+function isLastLevel({ catalogue }: Content, run: Run): boolean {
+  return run.levelIndex >= catalogue.levels.length - 1;
 }
 
-function withResources(run: Run, { health, maxHealth, gold, food }: Resources): Run {
-  return { ...run, health, maxHealth, gold, level: { ...run.level, food } };
+/** What a retry of the level restores. */
+function snapshot(run: Run): LevelStart {
+  const { health, maxHealth, gold, keys, deck, blessings, seenEvents } = run;
+  return { health, maxHealth, gold, keys, deck, blessings, seenEvents };
 }
 
-function withPhase(step: RunStep, phase: Phase): RunStep {
-  return { ...step, run: { ...step.run, phase } };
-}
-
-/** Adds to the level's stats: fights won, gold earned, cards taken. */
-function counted(run: Run, add: Partial<LevelStats>): Run {
-  const { stats } = run.level;
-  const next: LevelStats = {
-    fights: stats.fights + (add.fights ?? 0),
-    gold: stats.gold + (add.gold ?? 0),
-    cards: stats.cards + (add.cards ?? 0),
-  };
-  return { ...run, level: { ...run.level, stats: next } };
-}
-
-function resolveAt(run: Run, at: Hex): Run {
-  const locations = run.level.locations.map((location) =>
-    sameHex(location.at, at) ? { ...location, resolved: true } : location,
-  );
-  return { ...run, level: { ...run.level, locations } };
+function addStats(a: LevelStats, b: LevelStats): LevelStats {
+  return { fights: a.fights + b.fights, gold: a.gold + b.gold, cards: a.cards + b.cards };
 }
