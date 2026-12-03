@@ -65,7 +65,8 @@ Cards, enemy moves, blessings and event outcomes all change the game the same wa
 - a card that applies Freeze also has `exhaust`
 - enemy moves never apply Freeze
 - cards and enemy moves never give a reward
-- a `fightStart` or `turnStart` blessing never uses `cardReward` or `gainBlessing`, because they open a screen of their own
+- a `fightStart` or `turnStart` blessing never gives a reward: `cardReward` and `gainBlessing` open a screen of their own, and `gainKey` and `gainMaxHealth` change the run, not the fight
+- an `onPickup` or `levelStart` blessing and an event outcome never use the effects that need a fight: `dealDamage`, `gainBlock`, `gainEnergy`, `draw`, `gainStrength`, `applyFreeze`, `applyChill`, `exhaust`
 
 If you need an effect that isn't here, ask the programmer; don't work around it in text.
 
@@ -139,7 +140,16 @@ If you need an effect that isn't here, ask the programmer; don't work around it 
 }
 ```
 
-`trigger` says when the effects happen: `onPickup`, `levelStart`, `fightStart` or `turnStart`. A blessing can also give rewards, for example `gainMaxHealth` when it's picked up (`_example.json` → Heart of oak).
+`trigger` says when the effects happen:
+
+| `trigger`    | When                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------- |
+| `onPickup`   | Once, when the player gets the blessing                                               |
+| `levelStart` | When the player presses Start on each level's intro, a retry too                      |
+| `fightStart` | At the start of each fight, before the first draw: block from it lasts the first turn |
+| `turnStart`  | At the start of each of the player's turns, after the draw                            |
+
+A blessing can also give rewards when it's picked up or a level starts, for example `gainMaxHealth` (`_example.json` → Heart of oak).
 
 ## Event
 

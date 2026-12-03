@@ -24,7 +24,9 @@ export function CardRewardScreen({ run, reward }: { run: Run; reward: Reward }) 
       <TopBar run={run} />
       <div class="reward-body">
         <h1 class="reward-title">
-          {reward.source === 'event' ? t('reward.titleEvent') : t('reward.titleFight')}
+          {reward.source === 'event' || reward.source === 'blessing'
+            ? t('reward.titleEvent')
+            : t('reward.titleFight')}
         </h1>
         {won.length > 0 && <p class="reward-won">{won.join(' · ')}</p>}
         {reward.cards.length > 0 ? (
