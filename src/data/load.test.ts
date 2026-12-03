@@ -358,6 +358,21 @@ describe('content files', () => {
     const problems = problemsOf([file('data/events/a.json', [{ ...event, choices }])]);
     expect(problems[0]).toMatchObject({ field: '[0].choices[0].outcomes' });
   });
+
+  it('requires an event choice with no cost, so a player who has nothing can still go on', () => {
+    const paid = (cost: object) => event.choices.map((choice) => ({ ...choice, cost }));
+    const problems = problemsOf([
+      file('data/events/a.json', [{ ...event, choices: paid({ gold: 5 }) }]),
+    ]);
+    expect(problems).toEqual([
+      {
+        file: 'data/events/a.json',
+        field: '[0].choices',
+        message: expect.stringContaining('needs a choice with no cost') as string,
+      },
+    ]);
+    expect(problemsOf([file('data/events/a.json', [{ ...event, choices: paid({}) }])])).toEqual([]);
+  });
 });
 
 describe('cards and the starter deck', () => {
