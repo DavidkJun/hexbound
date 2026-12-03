@@ -97,11 +97,11 @@ The exact rules, decided after the stage 0 design review (`tests/design-review/d
 ### 4.1 Run, lives and score
 
 - A run is the three levels in order. The run is **won** when the level 3 boss, the Ember dragon, dies.
-- The player starts the run with **3 lives**. A life is a retry: dying with at least 1 life left spends 1 life and restarts the level. Dying with 0 lives left ends the run (**Run over**).
+- The player starts the run with **3 lives**. A life is a retry: dying with at least 1 life left spends 1 life and restarts the level. The life is spent when the player presses Retry, so the death screen still shows the lives before it. Dying with 0 lives left ends the run (**Run over**).
 - Health reaching 0 is a death wherever it happens: in a fight, on lava, from an event or from hunger. The death screen names the cause: "Fight: &lt;enemy&gt;", "Burned by lava", "Event: &lt;name&gt;" or "Starved". If hunger and lava both hit on one step, hunger is applied first, and the cause is whichever brings health to 0.
 - **A retry restores the state from the moment the level started:** deck, gold, health, max health, food, keys, blessings and the list of events seen this run. Fight modifiers (Chilled, Rested) gained in the lost attempt are gone. The slots are dealt again. The deal uses the run's random generator, which keeps going, so the same seed replays the same retries.
 - **Restart level** in the Pause menu works like a death: it costs 1 life and asks to confirm first. With 0 lives left it is unavailable.
-- **Score**, shown at the end of every run, won or lost: 1000 per level cleared + 10 per health left + 1 per gold left + 300 per life left. Time doesn't count: the game is turn-based, and the player should never feel rushed.
+- **Score**, shown at the end of every run, won or lost: 1000 per level cleared + 10 per health left + 1 per gold left + 300 per life left. Time doesn't count: the game is turn-based, and the player should never feel rushed. The run stats on Run over include the last attempt; the Level complete stats count every card taken, a card bought in a village too.
 
 ### 4.2 Health, gold and food
 
@@ -144,6 +144,7 @@ The exact rules, decided after the stage 0 design review (`tests/design-review/d
 - **Boss:** winning gives 40 gold, heals 30% of max health (rounded down) and a card reward of rares. The level 3 boss wins the run instead.
 - **Card reward:** 3 different cards, the player takes 1 or skips. Cards already in the deck can be offered; starter cards never are.
 - **Chest:** 10–20 gold, plus one of these, equally likely: a card reward of commons, 3 food, or 10 health.
+- **Several card rewards at once** (a locked chest whose blessing also gives cards, an outcome with two card rewards) come one after the other on the same screen.
 - **Locked chest:** needs a key. It holds a card reward of rares and a random blessing the player doesn't own yet. Keys carry over between levels. Every map has an elite slot and a locked-chest slot.
 - **Village:**
     - Buy food: 3 food for 10 gold, as many times as the player likes.
@@ -154,7 +155,7 @@ The exact rules, decided after the stage 0 design review (`tests/design-review/d
 - **Bounty:** the village marks one unresolved monster or elite tile on this level, chosen at random. Winning that fight before the boss fight pays 40 gold. Only one bounty can be active; it fails when the boss fight starts. "Take a bounty" is unavailable when no unresolved monster or elite tile is left on the level.
 - **Shrine:** pick 1 of 3 different blessings the player doesn't own yet. There is no skip, since every blessing helps. If fewer than 3 are left, it offers the rest; if none are left, it heals 10.
 - **Random blessing** (a locked chest, an event outcome): a blessing the player doesn't own yet, chosen at random. If the player already owns every blessing, it heals 10 instead, like an empty shrine.
-- **Mystery:** a random event that hasn't come up this run yet. An event has come up once the player has opened it; an event only dealt to a tile has not. Each choice shows its cost and its outcomes with their chances on the button, e.g. "50%: +30 gold". A choice is unavailable if the player can't pay its cost, or if its health cost would bring health to 0. The game has **8 events** (at least 6 are a must-have), shared by all three levels.
+- **Mystery:** a random event that hasn't come up this run yet. An event has come up once the player has opened it; an event only dealt to a tile has not. Each choice shows its cost and its outcomes with their chances on the button, e.g. "50%: +30 gold". A choice is unavailable if the player can't pay its cost, or if its health cost would bring health to 0. An outcome's effects happen in order; once one brings health to 0, the rest are skipped, like a card's in a fight. The game has **8 events** (at least 6 are a must-have), shared by all three levels.
 
 ### 4.6 Combat
 
