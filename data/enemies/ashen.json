@@ -116,7 +116,7 @@
     "name": "Obsidian sentinel",
     "kind": "elite",
     "land": "ashen",
-    "health": 85,
+    "health": 65,
     "moves": [
       {
         "id": "crush",
@@ -125,7 +125,7 @@
         "effects": [
           {
             "type": "dealDamage",
-            "amount": 17
+            "amount": 13
           }
         ]
       },
@@ -170,7 +170,7 @@
     "name": "Ember dragon",
     "kind": "boss",
     "land": "ashen",
-    "health": 130,
+    "health": 100,
     "moves": [
       {
         "id": "claw",
@@ -179,7 +179,7 @@
         "effects": [
           {
             "type": "dealDamage",
-            "amount": 14
+            "amount": 10
           }
         ]
       },
@@ -216,7 +216,7 @@
         "effects": [
           {
             "type": "dealDamage",
-            "amount": 26
+            "amount": 18
           }
         ]
       }
@@ -227,7 +227,7 @@
     },
     "signature": {
       "move": "inferno",
-      "text": "Inferno: every 4th turn breathes fire for 26. Save your block for it."
+      "text": "Inferno: every 4th turn breathes fire for 18. Save your block for it."
     }
   }
 ]
