@@ -282,21 +282,19 @@ describe('a whole run', () => {
     expect(runs.some(({ end }) => end.kind === 'runOver' && !end.won)).toBe(true);
   });
 
-  it('works with the real levels, cards and enemies, and the example blessings and events', () => {
-    const files = readDataFiles();
-    const real = loadCatalogue(files.filter((file) => !isExampleFile(file.path)));
-    const examples = loadCatalogue(files.filter((file) => isExampleFile(file.path)));
-    const withReal: Content = {
-      catalogue: { ...real, blessings: examples.blessings, events: examples.events },
-      numbers: loadNumbers(files),
-    };
+  it('works with the real data, never stuck on a shrine or an event', () => {
+    const files = readDataFiles().filter((file) => !isExampleFile(file.path));
+    const real: Content = { catalogue: loadCatalogue(files), numbers: loadNumbers(files) };
+    const seen = new Set<string>();
     // A careless player rarely gets far on the real levels, so it also starts on levels 2 and 3.
     for (const fromLevel of [0, 1, 2]) {
       for (let seed = 0; seed < 8; seed++) {
-        const { end, levels } = playRun(withReal, seed, fromLevel);
-        expect(end.kind).toBe('runOver');
-        expect(levels).toBeGreaterThan(fromLevel);
+        const run = playRun(real, seed, fromLevel);
+        expect(run.end.kind).toBe('runOver');
+        expect(run.levels).toBeGreaterThan(fromLevel);
+        for (const kind of run.seen) seen.add(kind);
       }
     }
+    for (const kind of ['village', 'shrine', 'event', 'eventResult']) expect(seen).toContain(kind);
   });
 });
