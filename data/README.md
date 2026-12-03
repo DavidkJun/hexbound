@@ -179,7 +179,7 @@ A blessing can also give rewards when it's picked up or a level starts, for exam
 }
 ```
 
-An outcome can give rewards too: `data/events/_example.json` → The fallen knight gives a key and a rare card reward, or a blessing. An event has at least two choices. `cost` is optional and can hold `gold`, `food` and `health`. `chance` is a percentage, and the chances of a choice must add up to 100; how they are shown as dice is still an open question for the PM.
+An outcome can give rewards too: `data/events/_example.json` → The fallen knight gives a key and a rare card reward, or a blessing. An event has at least two choices, and at least one of them has no `cost`: an event can't be left without a choice, so a player who can't pay any cost needs a way on. `cost` is optional and can hold `gold`, `food` and `health`. `chance` is a percentage, and the chances of a choice must add up to 100; how they are shown as dice is still an open question for the PM.
 
 ## Tutorial
 

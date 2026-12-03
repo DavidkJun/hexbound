@@ -246,12 +246,23 @@ const choiceSchema = z
     message: 'outcome chances must add up to 100',
   });
 
-const eventSchema = z.strictObject({
-  id: idSchema,
-  name: textSchema,
-  text: textSchema,
-  choices: z.array(choiceSchema).min(2),
-});
+/** A choice with no cost: the player can always pick it. */
+function isFree({ cost }: { cost?: Partial<Record<string, number>> | undefined }): boolean {
+  return !cost || Object.keys(cost).length === 0;
+}
+
+const eventSchema = z
+  .strictObject({
+    id: idSchema,
+    name: textSchema,
+    text: textSchema,
+    choices: z.array(choiceSchema).min(2),
+  })
+  // One problem at a time: an event with fewer than two choices is already reported.
+  .refine((event) => event.choices.length < 2 || event.choices.some(isFree), {
+    path: ['choices'],
+    message: "needs a choice with no cost: a player who can't pay any cost has no other way out",
+  });
 
 // Levels: design/levels/map-format.md. Rules that compare fields live in level-rules.ts.
 
