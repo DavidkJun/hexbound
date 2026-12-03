@@ -5,7 +5,12 @@
     "family": "weapon",
     "rarity": "rare",
     "cost": 2,
-    "effects": [{ "type": "dealDamage", "amount": 20 }],
+    "effects": [
+      {
+        "type": "dealDamage",
+        "amount": 20
+      }
+    ],
     "text": "Deal 20 damage."
   },
   {
@@ -15,8 +20,14 @@
     "rarity": "rare",
     "cost": 2,
     "effects": [
-      { "type": "dealDamage", "amount": 8 },
-      { "type": "applyChill", "amount": 3 }
+      {
+        "type": "dealDamage",
+        "amount": 8
+      },
+      {
+        "type": "applyChill",
+        "amount": 3
+      }
     ],
     "text": "Deal 8 damage. Apply 3 Chill."
   },
@@ -27,9 +38,61 @@
     "rarity": "rare",
     "cost": 2,
     "effects": [
-      { "type": "gainBlock", "amount": 16 },
-      { "type": "draw", "amount": 1 }
+      {
+        "type": "gainBlock",
+        "amount": 16
+      },
+      {
+        "type": "draw",
+        "amount": 1
+      }
     ],
     "text": "Gain 16 block. Draw 1."
+  },
+  {
+    "id": "whirlwind",
+    "name": "Whirlwind",
+    "family": "weapon",
+    "rarity": "rare",
+    "cost": 2,
+    "effects": [
+      {
+        "type": "dealDamage",
+        "amount": 4
+      },
+      {
+        "type": "dealDamage",
+        "amount": 4
+      },
+      {
+        "type": "dealDamage",
+        "amount": 4
+      },
+      {
+        "type": "dealDamage",
+        "amount": 4
+      }
+    ],
+    "text": "Deal 4 damage 4 times."
+  },
+  {
+    "id": "deep-freeze",
+    "name": "Deep Freeze",
+    "family": "spell",
+    "rarity": "rare",
+    "cost": 1,
+    "effects": [
+      {
+        "type": "applyFreeze"
+      },
+      {
+        "type": "applyChill",
+        "amount": 2
+      },
+      {
+        "type": "exhaust"
+      }
+    ],
+    "text": "Freeze the enemy. Apply 2 Chill. Exhaust."
   }
 ]

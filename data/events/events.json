@@ -1,0 +1,474 @@
+[
+  {
+    "id": "wishing-well",
+    "name": "The wishing well",
+    "text": "A moss-covered well hums softly. Coins glint far below.",
+    "choices": [
+      {
+        "label": "Toss in a coin",
+        "cost": {
+          "gold": 15
+        },
+        "outcomes": [
+          {
+            "chance": 60,
+            "text": "Warmth spreads through you.",
+            "effects": [
+              {
+                "type": "heal",
+                "amount": 12
+              }
+            ]
+          },
+          {
+            "chance": 40,
+            "text": "Nothing happens. The well keeps your coin.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "label": "Climb down for the coins",
+        "cost": {
+          "health": 6
+        },
+        "outcomes": [
+          {
+            "chance": 70,
+            "text": "You come back up with a heavy purse.",
+            "effects": [
+              {
+                "type": "gainGold",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "chance": 30,
+            "text": "The rope snaps halfway down.",
+            "effects": [
+              {
+                "type": "loseHealth",
+                "amount": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk on",
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "You leave it behind.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stuck-merchant",
+    "name": "The stuck merchant",
+    "text": "A merchant's cart lies on its side in the mud, one wheel snapped.",
+    "choices": [
+      {
+        "label": "Help lift the cart",
+        "cost": {
+          "food": 2
+        },
+        "outcomes": [
+          {
+            "chance": 70,
+            "text": "Grateful, the merchant presses coins into your hand.",
+            "effects": [
+              {
+                "type": "gainGold",
+                "amount": 30
+              }
+            ]
+          },
+          {
+            "chance": 30,
+            "text": "The merchant offers you a card from their stock.",
+            "effects": [
+              {
+                "type": "cardReward",
+                "rarity": "common"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Search the cart while they're busy",
+        "outcomes": [
+          {
+            "chance": 50,
+            "text": "You slip a purse into your coat.",
+            "effects": [
+              {
+                "type": "gainGold",
+                "amount": 35
+              }
+            ]
+          },
+          {
+            "chance": 50,
+            "text": "The merchant's guard catches you.",
+            "effects": [
+              {
+                "type": "loseHealth",
+                "amount": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk on",
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "You leave the merchant to the mud.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "abandoned-camp",
+    "name": "The abandoned camp",
+    "text": "A cold fire pit, a torn tent and a pack nobody came back for.",
+    "choices": [
+      {
+        "label": "Search the pack",
+        "outcomes": [
+          {
+            "chance": 50,
+            "text": "Dried meat and hard bread.",
+            "effects": [
+              {
+                "type": "gainFood",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "chance": 50,
+            "text": "A worn card tucked in a side pocket.",
+            "effects": [
+              {
+                "type": "cardReward",
+                "rarity": "common"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Rest by the ashes",
+        "cost": {
+          "food": 1
+        },
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "You sleep a little and wake up stronger.",
+            "effects": [
+              {
+                "type": "heal",
+                "amount": 10
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "knights-grave",
+    "name": "The knight's grave",
+    "text": "A sword stands in a mound of stones. A key hangs from its hilt.",
+    "choices": [
+      {
+        "label": "Dig up the grave",
+        "cost": {
+          "health": 8
+        },
+        "outcomes": [
+          {
+            "chance": 60,
+            "text": "Under the stones: an old key and a card wrapped in oilcloth.",
+            "effects": [
+              {
+                "type": "gainKey",
+                "amount": 1
+              },
+              {
+                "type": "cardReward",
+                "rarity": "rare"
+              }
+            ]
+          },
+          {
+            "chance": 40,
+            "text": "Only bones, and a chill that follows you.",
+            "effects": [
+              {
+                "type": "loseHealth",
+                "amount": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Pay your respects",
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "A quiet moment. You feel rested.",
+            "effects": [
+              {
+                "type": "heal",
+                "amount": 5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goblin-peddler",
+    "name": "The goblin peddler",
+    "text": "A goblin with a huge sack grins at you. \"Bargains! Real bargains!\"",
+    "choices": [
+      {
+        "label": "Buy a mystery bundle",
+        "cost": {
+          "gold": 30
+        },
+        "outcomes": [
+          {
+            "chance": 50,
+            "text": "A rare card, still sealed.",
+            "effects": [
+              {
+                "type": "cardReward",
+                "rarity": "rare"
+              }
+            ]
+          },
+          {
+            "chance": 50,
+            "text": "Just dried meat. Still, food is food.",
+            "effects": [
+              {
+                "type": "gainFood",
+                "amount": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Grab the sack and run",
+        "outcomes": [
+          {
+            "chance": 40,
+            "text": "You get away with a fistful of coins.",
+            "effects": [
+              {
+                "type": "gainGold",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "chance": 60,
+            "text": "The peddler is faster than he looks.",
+            "effects": [
+              {
+                "type": "loseHealth",
+                "amount": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk on",
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "You walk past the peddler.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hermits-hut",
+    "name": "The hermit's hut",
+    "text": "An old hermit offers you a cup of tea and a strange bargain.",
+    "choices": [
+      {
+        "label": "Accept the bargain",
+        "cost": {
+          "health": 10
+        },
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "Your body aches, then hardens.",
+            "effects": [
+              {
+                "type": "gainMaxHealth",
+                "amount": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Drink the tea",
+        "outcomes": [
+          {
+            "chance": 70,
+            "text": "The tea is warm and bitter. Your wounds close.",
+            "effects": [
+              {
+                "type": "heal",
+                "amount": 15
+              }
+            ]
+          },
+          {
+            "chance": 30,
+            "text": "You sleep too long and wake up hungry.",
+            "effects": [
+              {
+                "type": "loseFood",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk on",
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "You thank the hermit and leave.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ember-altar",
+    "name": "The ember altar",
+    "text": "A small altar burns with a flame that gives no heat.",
+    "choices": [
+      {
+        "label": "Offer your blood",
+        "cost": {
+          "health": 12
+        },
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "The flame flares, and something answers.",
+            "effects": [
+              {
+                "type": "gainBlessing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Offer your gold",
+        "cost": {
+          "gold": 40
+        },
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "The coins melt into the flame, and something answers.",
+            "effects": [
+              {
+                "type": "gainBlessing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk on",
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "You leave the altar to burn.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lost-caravan",
+    "name": "The lost caravan",
+    "text": "Wagon tracks leave the road and disappear into the fog.",
+    "choices": [
+      {
+        "label": "Follow the tracks",
+        "cost": {
+          "food": 2
+        },
+        "outcomes": [
+          {
+            "chance": 50,
+            "text": "You find the wagons, abandoned but full.",
+            "effects": [
+              {
+                "type": "gainGold",
+                "amount": 30
+              },
+              {
+                "type": "gainFood",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "chance": 50,
+            "text": "Wolves found the caravan first, and now you.",
+            "effects": [
+              {
+                "type": "loseHealth",
+                "amount": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Stay on the road",
+        "outcomes": [
+          {
+            "chance": 100,
+            "text": "You keep to the road.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  }
+]
