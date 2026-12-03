@@ -18,8 +18,11 @@ Update this section whenever a stage ends or a decision changes.
   - the system screens
   - map 1, Whisperwood (`data/levels/whisperwood.json`), built to `plan/route-intent.md`
   - level 1 cards, enemies and the tutorial fight (`data/cards/`, `data/enemies/whisperwood.json`, `data/tutorial/`)
-- **Stage 2 so far in `main`:** maps 2 and 3 (`data/levels/frostpeak.json`, `ashen.json`), the level 2 and 3 enemies, the reward effects (`gainKey`, `gainMaxHealth`, `cardReward`, `gainBlessing`).
-- **Not built yet:** the game screens other than the map grid, villages, shrines, events, hazards, lives, levels 2–3 and the score; blessings and events content. See the Finish plan.
+- **Stage 2 in `main`: a full run can be played** on the deployed build, from the main menu to the score:
+  - every screen (#67, #68, #69) and every system: chests and keys, villages, shrines and blessings, events, hazards, levels 2 and 3, lives and the score (#70)
+  - maps 2 and 3 (`data/levels/frostpeak.json`, `ashen.json`) and their enemies
+  - all the content: 22 cards, 10 blessings, 8 events (`data/blessings/`, `data/events/`), with the boss balance from #49 (#71)
+- **Left before the release:** the tester's browser tests and playtests, fixes from them, the balance from the playtests, a tab icon, the `v1.0` tag. See the Finish plan.
 
 ## Decisions that override the stage briefs
 
