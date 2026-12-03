@@ -1,0 +1,122 @@
+[
+  {
+    "id": "heart-of-oak",
+    "name": "Heart of oak",
+    "text": "Gain 8 max health when you take this blessing.",
+    "trigger": "onPickup",
+    "effects": [
+      {
+        "type": "gainMaxHealth",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "id": "travellers-purse",
+    "name": "Traveller's purse",
+    "text": "Gain 50 gold when you take this blessing.",
+    "trigger": "onPickup",
+    "effects": [
+      {
+        "type": "gainGold",
+        "amount": 50
+      }
+    ]
+  },
+  {
+    "id": "skeleton-key",
+    "name": "Skeleton key",
+    "text": "Gain 1 key when you take this blessing.",
+    "trigger": "onPickup",
+    "effects": [
+      {
+        "type": "gainKey",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "deep-pockets",
+    "name": "Deep pockets",
+    "text": "Start each level with 2 more food.",
+    "trigger": "levelStart",
+    "effects": [
+      {
+        "type": "gainFood",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "second-wind",
+    "name": "Second wind",
+    "text": "Heal 8 at the start of each level.",
+    "trigger": "levelStart",
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "id": "iron-skin",
+    "name": "Iron skin",
+    "text": "Start each fight with 4 block.",
+    "trigger": "fightStart",
+    "effects": [
+      {
+        "type": "gainBlock",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "battle-fury",
+    "name": "Battle fury",
+    "text": "Start each fight with 1 strength.",
+    "trigger": "fightStart",
+    "effects": [
+      {
+        "type": "gainStrength",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "rime-ward",
+    "name": "Rime ward",
+    "text": "Each fight, the enemy starts with 2 Chill.",
+    "trigger": "fightStart",
+    "effects": [
+      {
+        "type": "applyChill",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "spirit-lantern",
+    "name": "Spirit lantern",
+    "text": "Draw 1 more card at the start of each fight.",
+    "trigger": "fightStart",
+    "effects": [
+      {
+        "type": "draw",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "stone-skin",
+    "name": "Stone skin",
+    "text": "Gain 2 block at the start of each turn.",
+    "trigger": "turnStart",
+    "effects": [
+      {
+        "type": "gainBlock",
+        "amount": 2
+      }
+    ]
+  }
+]
