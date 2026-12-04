@@ -47,7 +47,7 @@ Tile positions follow the hex formula in [ui-rules.md](../ui-rules.md#5-hex-grid
   - a number badge, `size.badge.step`, in `color.accent.primary` with the number in `color.text.inverse`, at `(tx + 64, ty + 6)`
   - Steps are numbered from 1; the player's tile isn't numbered.
 - **Visibility**: tiles more than 2 steps from the player are drawn at `opacity.far-tile`, and their location shows the type icon only. The boss tile always shows the boss.
-- **Visited tile**: a tile the player has stepped on gets a visited dot, a `size.dot.visited` circle in `color.text.muted` at the tile centre `(tx + 46, ty + 39.84)`.
+- **Visited tile**: a tile the player has stepped on gets a visited dot, a `size.dot.visited` circle in `color.label.bg` at the tile centre `(tx + 46, ty + 39.84)`.
 - **Resolved location** (fight won, chest opened, shrine or event used): the location icon is removed, and the tile shows the visited dot. A village stays: its icon remains at full opacity, so it can be visited again.
 - **TileTooltip**: a panel placed to the right of the hovered tile at `(tx + 84, ty + 4)`. If it would leave `MapArea`, it goes on the left side instead.
   - Fill `color.bg.panel`, a `stroke.border` border in `color.line.default`, radius `radius.md`.

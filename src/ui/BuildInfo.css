@@ -1,7 +1,9 @@
 .build-info {
   position: absolute;
-  bottom: var(--space-sm);
+  bottom: 0;
   left: var(--space-sm);
+  /* Fits the 16 px strip under the fight's DrawPile (design/screens.md → BuildInfo). */
+  line-height: var(--space-lg);
   color: var(--color-text-muted);
   font-size: var(--text-small);
   /* Drawn above everything, but it never takes clicks. */

@@ -1,6 +1,8 @@
 import type { Phase, Run } from '../../core/state';
 import { Button } from '../../ui/Button';
+import { tokens } from '../../ui/design';
 import { useGame } from '../../ui/game-context';
+import { hasIcon, Icon } from '../../ui/Icon';
 import { ScreenPanel } from '../../ui/ScreenPanel';
 import { format, t } from '../../ui/text';
 import './ShrineScreen.css';
@@ -52,6 +54,13 @@ export function ShrineScreen({ run, phase }: { run: Run; phase: ShrinePhase }) {
                   dispatch({ type: 'pickBlessing', index });
                 }}
               >
+                {hasIcon(`blessing-${id}`) && (
+                  <Icon
+                    name={`blessing-${id}`}
+                    size={tokens.size.icon.md}
+                    color="var(--color-location-shrine)"
+                  />
+                )}
                 <span class="blessing-name">{blessing?.name ?? id}</span>
                 <span>{blessing?.text}</span>
               </button>

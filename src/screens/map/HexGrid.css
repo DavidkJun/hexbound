@@ -14,6 +14,10 @@
 }
 
 /* map.md → Tile label: a dark pill, so the text reads the same on every land. */
+.tile-labels {
+  pointer-events: none;
+}
+
 .tile-label-row {
   display: flex;
   justify-content: center;
@@ -35,7 +39,7 @@
 }
 
 .visited-dot {
-  fill: var(--color-text-muted);
+  fill: var(--color-label-bg);
 }
 
 .route-preview,

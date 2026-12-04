@@ -48,7 +48,7 @@ All cards are 140 × 196. A card has: an energy cost circle (top left), a name, 
 
 ## Icons
 
-28 game-icons.net icons, saved in [`assets/icons/`](../assets/icons/) as `<group>-<name>.svg` (see [ui-rules.md](ui-rules.md#7-assets)). In Figma they are components named `icon/<group>-<name>` (Foundations → `Icons`), and every component uses them.
+38 game-icons.net icons, saved in [`assets/icons/`](../assets/icons/) as `<group>-<name>.svg` (see [ui-rules.md](ui-rules.md#7-assets)). In Figma the first 28 are components named `icon/<group>-<name>` (Foundations → `Icons`), and every component uses them. The 10 blessing icons are only in the repo.
 
 | Group | Icons |
 |---|---|
@@ -57,11 +57,13 @@ All cards are 140 × 196. A card has: an energy cost circle (top left), a name, 
 | Keywords (`kw-`) | freeze, chill, exhaust, draw |
 | Card families (`family-`) | weapon, spell, armour, item |
 | Intents (`intent-`) | attack, block, buff, debuff |
+| Blessings (`blessing-`) | one per blessing id: heart-of-oak, travellers-purse, skeleton-key, deep-pockets, second-wind, iron-skin, battle-fury, rime-ward, spirit-lantern, stone-skin |
 
 How they're used:
 - Location: a white icon (`size.icon.glyph`) in a coloured circle (`size.icon.location`)
 - Resource chips and intents: the icon in the resource or intent colour
 - Cards: the family icon next to the family label
+- Blessings: a `size.icon.badge` icon in `color.text.primary` inside the TopBar's blessing slot; a `size.icon.md` icon in `color.location.shrine` on the Shrine's blessing cards
 
 Authors and license: [`assets/icons/CREDITS.md`](../assets/icons/CREDITS.md).
 

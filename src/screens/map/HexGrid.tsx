@@ -66,6 +66,16 @@ export function HexGrid({
           onHover={onHover}
         />
       ))}
+      <g id="TileLabels" class="tile-labels">
+        {allHexes().map((hex) => (
+          <TileLabel
+            key={hexKey(hex)}
+            hex={hex}
+            level={level}
+            far={distance(hex, playerAt) > SIGHT}
+          />
+        ))}
+      </g>
       <g id="RoutePreview" class="route-preview">
         {steps.map((step, i) => (
           <RouteStep
@@ -94,7 +104,6 @@ function Tile({
   onTile: (hex: Hex) => void;
   onHover: (hex: Hex | null) => void;
 }) {
-  const { content } = useGame();
   const { map } = level;
   const { x, y } = tileCentre(hex);
   const top = { x: x - RADIUS, y: y - HEX_HALF_HEIGHT };
@@ -103,9 +112,7 @@ function Tile({
   const location = level.locations.find((l) => sameHex(l.at, hex));
   const isBoss = sameHex(map.boss.at, hex);
   const isStart = sameHex(map.start, hex);
-  const marker = terrain === 'normal' ? null : t(`terrain.${terrain}`);
-  const detail =
-    !marker && location?.seen && !location.resolved ? detailText(content, location) : null;
+  const visited = location?.resolved === true || level.visited.some((v) => sameHex(v, hex));
 
   return (
     <g
@@ -125,14 +132,11 @@ function Tile({
         points={HEX_CORNERS}
         fill={terrain === 'normal' ? colours.ground : colours.hazard}
       />
-      {location?.resolved && <VisitedDot x={x} y={y} />}
+      {visited && <VisitedDot x={x} y={y} />}
       {isBoss && <LocationIcon type="boss" x={top.x} y={top.y} />}
       {isStart && !location && <LocationIcon type="start" x={top.x} y={top.y} />}
       {location && !location.resolved && <LocationIcon type={location.type} x={top.x} y={top.y} />}
       {level.bounty && sameHex(level.bounty, hex) && <BountyRing x={top.x} y={top.y} />}
-      {(marker ?? detail) !== null && (
-        <TileLabel x={top.x} y={top.y} text={marker ?? detail ?? ''} />
-      )}
     </g>
   );
 }
@@ -175,10 +179,28 @@ export function LocationIcon({
   );
 }
 
-/** A dark pill under the icon: the terrain marker or the detail label (map.md → Tile label). */
-function TileLabel({ x, y, text }: { x: number; y: number; text: string }) {
+/**
+ * A dark pill under the icon: the terrain marker or the detail label (map.md → Tile label). Drawn
+ * above every tile and as wide as 2 tiles, so a long name is never cut off by its tile's edge.
+ */
+function TileLabel({ hex, level, far }: { hex: Hex; level: LevelState; far: boolean }) {
+  const { content } = useGame();
+  const terrain = terrainAt(level.map, hex);
+  const location = level.locations.find((l) => sameHex(l.at, hex));
+  const marker = terrain === 'normal' ? null : t(`terrain.${terrain}`);
+  const detail =
+    !marker && location?.seen && !location.resolved ? detailText(content, location) : null;
+  const text = marker ?? detail;
+  if (text === null) return null;
+  const { x, y } = tileCentre(hex);
   return (
-    <foreignObject x={x} y={y + AT.label.y} width={2 * RADIUS} height={LABEL_HEIGHT}>
+    <foreignObject
+      x={x - 2 * RADIUS}
+      y={y - HEX_HALF_HEIGHT + AT.label.y}
+      width={4 * RADIUS}
+      height={LABEL_HEIGHT}
+      opacity={far ? tokens.opacity['far-tile'] : 1}
+    >
       <div class="tile-label-row">
         <span class="tile-label">{text}</span>
       </div>
