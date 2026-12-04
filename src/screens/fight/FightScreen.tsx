@@ -12,6 +12,7 @@ import { format, t } from '../../ui/text';
 import { TopBar } from '../../ui/TopBar';
 import { TutorialHints } from './TutorialHints';
 import './FightScreen.css';
+import { HitNumbers, useHits } from './HitFeedback';
 
 const rects = layout.FightScreen;
 
@@ -43,6 +44,8 @@ export function FightScreen({
   const enemy = enemyOf(content, fight.enemy.id);
   const playable = fight.hand.map((_, i) => canPlay(content, fight, i));
   const stuck = fight.outcome === 'ongoing' && !playable.some(Boolean);
+  const enemyHits = useHits(fight.enemy.health);
+  const playerHits = useHits(run.health);
 
   return (
     <div id="FightScreen" class="screen">
@@ -53,13 +56,19 @@ export function FightScreen({
       </div>
 
       <EnemyIntent fight={fight} />
-      <div id="EnemySprite" class="sprite" style={rectStyle(rects.EnemySprite)}>
+      <div
+        key={`enemy-${String(enemyHits.damage)}`}
+        id="EnemySprite"
+        class={enemyHits.damage > 0 ? 'sprite sprite-hit' : 'sprite'}
+        style={rectStyle(rects.EnemySprite)}
+      >
         <Icon
           name={`loc-${enemy.kind === 'normal' ? 'monster' : enemy.kind}`}
           size={120}
           color="var(--color-text-muted)"
         />
       </div>
+      <HitNumbers id="EnemyHits" hits={enemyHits.hits} rect={rects.EnemySprite} />
       <div
         id="EnemyName"
         class="enemy-name"
@@ -86,9 +95,15 @@ export function FightScreen({
         </div>
       )}
 
-      <div id="PlayerSprite" class="sprite" style={rectStyle(rects.PlayerSprite)}>
+      <div
+        key={`player-${String(playerHits.damage)}`}
+        id="PlayerSprite"
+        class={playerHits.damage > 0 ? 'sprite sprite-hit' : 'sprite'}
+        style={rectStyle(rects.PlayerSprite)}
+      >
         <span class="muted">{t('fight.wayfarer')}</span>
       </div>
+      <HitNumbers id="PlayerHits" hits={playerHits.hits} rect={rects.PlayerSprite} />
       <HealthBar
         id="PlayerHealthBar"
         textId="PlayerHealthText"

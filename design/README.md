@@ -24,6 +24,7 @@ The repo copy is what the code is built from. Figma is where it's designed.
 | [`foundations.png`](foundations.png) | Snapshot of the Foundations page (palette, type, components, icons) | v1 |
 | [`../assets/icons/`](../assets/icons/) | 38 icons (SVG, one colour), 10 of them for blessings, + [`CREDITS.md`](../assets/icons/CREDITS.md) | v1 |
 | [`../assets/favicon.svg`](../assets/favicon.svg) | Browser tab icon | v1 |
+| [`screenshots/`](screenshots/) | Presentation screenshots of the built game, 2× | 4 Dec, before the playtest fixes |
 
 ## How a design reaches the code
 
