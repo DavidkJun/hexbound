@@ -56,6 +56,14 @@ Rectangles are `x, y, w, h` on the 1280 × 720 canvas.
 
 - **Frozen enemy** (G-39): it skips its next move. `EnemyIntent` uses the `IntentBadge` variant `Intent=frozen`: the `kw-freeze` icon and "Skips", with a `color.keyword.freeze` border. `EnemyStatus` shows a "Freeze" pill until the skipped move has passed.
 
+- **Hit feedback** (`EnemyHits`, `PlayerHits`), every time the enemy's or the player's health changes:
+  - **Damage:** the sprite (`EnemySprite` or `PlayerSprite`) shakes `space.xs` left and right for 250 ms, and its edge flashes a `stroke.focus` line in `color.text.danger` that fades over 400 ms. A "−N" rises from the sprite's centre.
+  - **Healing:** a "+N" rises, with no shake or flash.
+  - **The number:** Inter Bold `text.number` on a `color.label.bg` pill (`radius.sm`, padding `space.xs` left and right), `color.text.danger` for damage and `color.accent.success` for healing. It rises `space.2xl` over 900 ms and fades out over the last 30 %. Several hits in a row each get their own number.
+  - **One action, one number:** a card that hits twice (Twin Strike) shows the total.
+  - **Reduced motion** (`prefers-reduced-motion`): no shake and no rise; the flash and a fading number stay.
+  - Numbers and sprites never take clicks.
+
 ## States
 
 | State | Look |
