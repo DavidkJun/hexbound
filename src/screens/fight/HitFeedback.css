@@ -1,0 +1,84 @@
+/* fight.md → Hit feedback. Tokens only; the timings are in the spec. */
+.hit-numbers {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hit-number {
+  position: absolute;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: var(--color-label-bg);
+  font-family: var(--font-body);
+  font-size: var(--text-number);
+  font-weight: var(--font-weight-number);
+  animation: hit-rise 900ms ease-out forwards;
+}
+
+.hit-damage {
+  color: var(--color-text-danger);
+}
+
+.hit-heal {
+  color: var(--color-accent-success);
+}
+
+.sprite-hit {
+  animation:
+    sprite-shake 250ms ease-in-out,
+    sprite-flash 400ms ease-out;
+}
+
+@keyframes hit-rise {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(-1 * var(--space-2xl)));
+    opacity: 0;
+  }
+}
+
+@keyframes hit-fade {
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sprite-shake {
+  25% {
+    transform: translateX(calc(-1 * var(--space-xs)));
+  }
+  75% {
+    transform: translateX(var(--space-xs));
+  }
+}
+
+@keyframes sprite-flash {
+  from {
+    box-shadow: inset 0 0 0 var(--stroke-focus) var(--color-text-danger);
+  }
+  to {
+    box-shadow: inset 0 0 0 var(--stroke-focus) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hit-number {
+    animation-name: hit-fade;
+  }
+
+  .sprite-hit {
+    animation: sprite-flash 400ms ease-out;
+  }
+}
