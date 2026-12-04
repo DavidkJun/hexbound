@@ -84,6 +84,7 @@ assets/
   ui/      panels, card frames, buttons (SVG or PNG)
   art/     player, enemies, bosses, level backgrounds (PNG)
   fonts/   Cinzel, Inter: variable woff2 + fonts.css (@font-face), OFL licence files
+  favicon.svg   the browser tab icon: three nested flat-top hexes in color.accent.primary and color.bg.base
 ```
 
 - File names: kebab-case, `<group>-<name>[-<variant>].<ext>`.
@@ -91,6 +92,7 @@ assets/
   - `icons/res-food.svg`, `icons/res-health.svg`
   - `icons/kw-chill.svg`, `icons/kw-exhaust.svg`
   - `icons/family-spell.svg`
+  - `icons/blessing-iron-skin.svg`: one icon per blessing, named `blessing-<blessing id>`; without one, the slot shows the blessing's first letter
   - `ui/card-frame-weapon.png`
   - `art/enemy-bog-rat.png`, `art/boss-goblin-chief.png`
   - `art/terrain-swamp.png`
