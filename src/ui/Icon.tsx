@@ -12,6 +12,11 @@ const paths = new Map(
   ]),
 );
 
+/** Whether assets/icons has this icon, for content that may not have one yet. */
+export function hasIcon(name: string): boolean {
+  return paths.has(name);
+}
+
 /**
  * One icon, tinted with `color` (a CSS colour, usually a token variable). Works inside HTML and
  * inside the hex grid's SVG. `x` and `y` place it inside an SVG.

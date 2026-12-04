@@ -4,10 +4,11 @@ import { useGame } from '../../ui/game-context';
 import { ScreenPanel } from '../../ui/ScreenPanel';
 import { format, t } from '../../ui/text';
 import './MysteryEventScreen.css';
+import { outcomeText } from './outcome-text';
 
 /**
  * Mystery event: its text and choices, each with its cost and the chance of each outcome on the
- * button (DD 4.5). `eventChoices` says why a choice is unavailable: "cost" or "Would kill you".
+ * button, e.g. "50%: +30 gold" (DD 4.5). `eventChoices` says why a choice is unavailable: "cost" or "Would kill you".
  */
 export function MysteryEventScreen({ run, event }: { run: Run; event: string }) {
   const { content, dispatch } = useGame();
@@ -36,13 +37,15 @@ export function MysteryEventScreen({ run, event }: { run: Run; event: string }) 
             >
               <span class="event-choice-label">{choice.label}</span>
               {cost.length > 0 && <span class="event-cost">{cost.join(' · ')}</span>}
-              {choice.outcomes.length > 1 && (
-                <span class="muted">
-                  {choice.outcomes
-                    .map((outcome) => `${String(outcome.chance)}%: ${outcome.text}`)
-                    .join(' / ')}
-                </span>
-              )}
+              <span class="muted">
+                {choice.outcomes.length === 1
+                  ? outcomeText(choice.outcomes[0]?.effects ?? [])
+                  : choice.outcomes
+                      .map(
+                        (outcome) => `${String(outcome.chance)}%: ${outcomeText(outcome.effects)}`,
+                      )
+                      .join(' · ')}
+              </span>
               {unavailable && <span class="reason">{t(`event.unavailable.${unavailable}`)}</span>}
             </button>
           );
