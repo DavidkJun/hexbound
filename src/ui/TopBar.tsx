@@ -3,10 +3,15 @@ import type { Run } from '../core/state';
 import { Button } from './Button';
 import { layout, rectStyle, tokens } from './design';
 import { useGame } from './game-context';
-import { Icon } from './Icon';
+import { hasIcon, Icon } from './Icon';
 import { useOverlays } from './overlays';
 import { format, t } from './text';
 import './TopBar.css';
+
+/** A blessing slot's hover text: its name and what it does. */
+function blessingTitle(name: string, text: string): string {
+  return text ? `${name}: ${text}` : name;
+}
 
 /** At most 4 blessing slots; from 5 blessings the 4th is "+N" (design/screens.md → TopBar). */
 const BLESSING_SLOTS = 4;
@@ -18,9 +23,13 @@ const BLESSING_SLOTS = 4;
 export function TopBar({ run }: { run: Run }) {
   const { content } = useGame();
   const overlays = useOverlays();
-  const names = run.blessings.map((id) => content.catalogue.blessings.get(id)?.name ?? id);
-  const shown = names.length > BLESSING_SLOTS ? names.slice(0, BLESSING_SLOTS - 1) : names;
-  const hidden = names.slice(shown.length);
+  const blessings = run.blessings.map((id) => {
+    const blessing = content.catalogue.blessings.get(id);
+    return { id, name: blessing?.name ?? id, text: blessing?.text ?? '' };
+  });
+  const shown =
+    blessings.length > BLESSING_SLOTS ? blessings.slice(0, BLESSING_SLOTS - 1) : blessings;
+  const hidden = blessings.slice(shown.length);
 
   return (
     <div id="TopBar" class="top-bar" style={rectStyle(layout.MapScreen.TopBar)}>
@@ -45,13 +54,20 @@ export function TopBar({ run }: { run: Run }) {
         {run.keys}
       </Chip>
       <div id="BlessingsRow" class="blessings-row">
-        {shown.map((name, i) => (
-          <span key={i} class="blessing-slot" title={name}>
-            {name.charAt(0)}
+        {shown.map(({ id, name, text }) => (
+          <span key={id} class="blessing-slot" title={blessingTitle(name, text)}>
+            {hasIcon(`blessing-${id}`) ? (
+              <Icon name={`blessing-${id}`} size={tokens.size.icon.badge} />
+            ) : (
+              name.charAt(0)
+            )}
           </span>
         ))}
         {hidden.length > 0 && (
-          <span class="blessing-slot blessing-more" title={hidden.join(', ')}>
+          <span
+            class="blessing-slot blessing-more"
+            title={hidden.map(({ name, text }) => blessingTitle(name, text)).join('\n')}
+          >
             +{hidden.length}
           </span>
         )}

@@ -38,5 +38,15 @@ The game's credits screen must show this line:
 | `intent-block.svg` | checked-shield | Lorc |
 | `intent-buff.svg` | muscle-up | Lorc |
 | `intent-debuff.svg` | cursed-star | Lorc |
+| `blessing-heart-of-oak.svg` | oak | Lorc |
+| `blessing-travellers-purse.svg` | coins-pile | Delapouite |
+| `blessing-skeleton-key.svg` | three-keys | Lorc |
+| `blessing-deep-pockets.svg` | knapsack | Lorc |
+| `blessing-second-wind.svg` | whirlwind | Lorc |
+| `blessing-iron-skin.svg` | armor-vest | Lorc |
+| `blessing-battle-fury.svg` | fire-punch | Lorc |
+| `blessing-rime-ward.svg` | ice-shield | Lorc |
+| `blessing-spirit-lantern.svg` | lantern-flame | Lorc |
+| `blessing-stone-skin.svg` | stone-block | Lorc |
 
 When you add an icon, add its row here in the same commit.
