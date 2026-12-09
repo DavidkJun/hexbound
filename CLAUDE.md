@@ -6,7 +6,8 @@ Single-player, turn-based fantasy roguelite for the browser: cross a hand-made 9
 
 Update this section whenever a stage ends or a decision changes.
 
-- **Finishing: stages 2–5 as one push to the release on 7.12.** The order, the dates and every pull request: `plan/Finish_Plan.md`; each role's tasks: `plan/Finish_<Role>.txt`; the board: the [Finish milestone](https://github.com/DavidkJun/hexbound/milestone/2). Status notes: `plan/status/`.
+- **Released: `v1.0` on 9.12.** Report and presentation plan: `plan/report/`; every decision with its reason: `plan/Decision_Log.md`.
+- **Finishing: stages 2–5 were one push to the release.** The order, the dates and every pull request: `plan/Finish_Plan.md`; each role's tasks: `plan/Finish_<Role>.txt`; the board: the [Finish milestone](https://github.com/DavidkJun/hexbound/milestone/2). Status notes: `plan/status/`.
 - **Stage 0 is done:**
   - TypeScript, Vite and Preact, with the hex map in SVG (`README.md` has the reasons, the structure and how screens work with the game); content data format in `data/README.md`
   - GitHub Pages deploys every merge to `main`. `main` is protected: a pull request and a passing `build` check, for everyone. Review is optional: the author merges
@@ -22,7 +23,7 @@ Update this section whenever a stage ends or a decision changes.
   - every screen (#67, #68, #69) and every system: chests and keys, villages, shrines and blessings, events, hazards, levels 2 and 3, lives and the score (#70)
   - maps 2 and 3 (`data/levels/frostpeak.json`, `ashen.json`) and their enemies
   - all the content: 22 cards, 10 blessings, 8 events (`data/blessings/`, `data/events/`), with the boss balance from #49 (#71)
-- **Left before the release:** the tester's browser tests and playtests, fixes from them, the balance from the playtests, a tab icon, the `v1.0` tag. See the Finish plan.
+- **Not done:** the outside playtests (T3) and the acceptance test (T4); the browser tests still expect the old first screen (#59). Balance stays at the simulator values (`plan/status/2026-12-09.md`).
 
 ## Decisions that override the stage briefs
 
@@ -42,6 +43,7 @@ The stage 0 briefs were written before these were decided. Where a brief says ot
 | `plan/reviews/`, `plan/route-intent.md` | PM answers to reviews; what each map's routes must offer | PM / Game designer |
 | `plan/HexBound_Team_Plan.md` | Stages, roles, handoffs | PM / Game designer |
 | `plan/Finish_Plan.md`, `plan/Finish_*.txt`, `plan/status/` | How the game gets finished: order, dates, pull requests; each role's brief; status notes | PM / Game designer |
+| `plan/Decision_Log.md`, `plan/report/` | Every decision with its reason; the course report and the presentation plan (Ukrainian) | PM / Game designer |
 | `plan/Stage0_*.txt`, `plan/Stage1_*.txt` | Stage 0 and 1 briefs | PM / Game designer |
 | `design/` | How the game looks: UI rules, tokens, layout, screen specs, map format. Start at `design/README.md` | UI / Level designer |
 | `data/levels/` | Map files (JSON) | UI / Level designer |
