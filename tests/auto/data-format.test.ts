@@ -153,7 +153,9 @@ describe('TC-DATA-03 enemies', () => {
 
 describe('TC-DATA-04 blessings', () => {
   it.each(['onPickup', 'levelStart', 'fightStart', 'turnStart'])('TC-DATA-04a accepts the trigger %s', (trigger) => {
-    expect(inFile(BLESSINGS, [{ ...blessings[0], trigger }, ...blessings.slice(1)])).toEqual([]);
+    // heal is allowed with every trigger (#70); the example's own effect is a fight effect, not allowed onPickup or levelStart
+    const blessing = { ...blessings[0], trigger, effects: [{ type: 'heal', amount: 3 }] };
+    expect(inFile(BLESSINGS, [blessing, ...blessings.slice(1)])).toEqual([]);
   });
   it('TC-DATA-04b rejects an unknown trigger', () => {
     const problems = inFile(BLESSINGS, [{ ...blessings[0], trigger: 'onDeath' }, ...blessings.slice(1)]);
