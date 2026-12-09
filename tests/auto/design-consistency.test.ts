@@ -349,13 +349,15 @@ describe('TC-DES-05 assets (ui-rules.md §7, visual-direction.md Icons)', () => 
     kw: ['freeze', 'chill', 'exhaust', 'draw'],
     family: ['weapon', 'spell', 'armour', 'item'],
     intent: ['attack', 'block', 'buff', 'debuff'],
+    // ui-rules.md §7: one icon per blessing, named blessing-<blessing id>
+    blessing: readJson<{ id: string }[]>('data/blessings/blessings.json').map((b) => b.id),
   };
   const expected = Object.entries(groups).flatMap(([g, names]) => names.map((n) => `${g}-${n}.svg`));
   const onDisk = globSync('assets/icons/*.svg').map((p) => p.replaceAll('\\', '/').split('/').at(-1) ?? '');
   const credits = readText('assets/icons/CREDITS.md');
 
-  it('TC-DES-05a all 28 icons in the list exist, and no others', () => {
-    expect(expected).toHaveLength(28);
+  it('TC-DES-05a all 28 icons in the list and one per blessing exist, and no others', () => {
+    expect(expected).toHaveLength(28 + groups.blessing.length);
     expect(new Set(onDisk)).toEqual(new Set(expected));
   });
   it.each(expected)('TC-DES-05b %s is credited in CREDITS.md with an author', (icon) => {
