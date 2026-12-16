@@ -10,7 +10,18 @@ Owner: Tester. Every report follows the fields of the team's issue template (`.g
 
 ## Open
 
-None. New bugs from the Finish plan are issues on the [Finish milestone](https://github.com/DavidkJun/hexbound/milestone/2), with the seed and the steps (`plan/Finish_Tester.txt`).
+Found after the release, by the browser runs through the screens (16.12: [`finish-t3/`](../results/finish-t3/README.md) for 017 and 018, [`finish-t2/`](../results/finish-t2/README.md) for 019–022, where each has its seed, steps, expected and actual). All are issues on the [Finish milestone](https://github.com/DavidkJun/hexbound/milestone/2).
+
+| ID | Issue | Severity | Owner | Summary | Expected-failure test |
+|---|---|---|---|---|---|
+| [BUG-018](BUG-018.md) | [#80](https://github.com/DavidkJun/hexbound/issues/80) | Major | `alomj` (rule: `DavidkJun`) | The first monster tile shows one enemy; the tutorial fight there is against another | `BUG-018 (#80) TC-T2-05 …` |
+| [BUG-017](BUG-017.md) | [#79](https://github.com/DavidkJun/hexbound/issues/79) | Minor | `koksha19` | Tutorial hint 4 covers the corner of hand card 5 | `BUG-017 (#79) …` |
+| BUG-019 | [#81](https://github.com/DavidkJun/hexbound/issues/81) | Minor | `alomj`, `koksha19` (rule: `DavidkJun`) | `PlayerStatus` never shows "Chill 1" on a chilled turn | `BUG-019 (#81) TC-FIGHT-29 …` |
+| BUG-020 | [#82](https://github.com/DavidkJun/hexbound/issues/82) | Minor | `koksha19` | Clicking a card pile does not open its list | `BUG-020 (#82) TC-FIGHT-28 …` |
+| BUG-021 | [#83](https://github.com/DavidkJun/hexbound/issues/83) | Minor | `koksha19` | No "Hand full" message when a card is drawn into a full hand | none (a 10-card hand can't be reached in the browser test; found in the build) |
+| BUG-022 | [#84](https://github.com/DavidkJun/hexbound/issues/84) | Minor | `koksha19` | An intent's extra effect icon is grey instead of its own colour | `BUG-022 (#84) TC-FIGHT-31 …` |
+
+In the browser tests an expected failure is `test.fail(…)`, the Playwright form of `it.fails`.
 
 ## Fixed and verified
 
@@ -35,4 +46,4 @@ Retested on 2026-11-05 against main 73f39a3 and the deployed build ([`retest/`](
 | [BUG-011](BUG-011.md) | [#13](https://github.com/DavidkJun/hexbound/issues/13) | Minor | `koksha19` | Hazard tiles barely stood out (ice 1.29:1) | abced2c | TC-DES-06c |
 | [BUG-012](BUG-012.md) | [#14](https://github.com/DavidkJun/hexbound/issues/14) | Minor | `koksha19` | 13 px text below 4.5:1 on tiles and in danger states | abced2c | TC-DES-06d–f |
 
-**Totals:** 16 found, all 16 fixed and verified in `main`. None open.
+**Totals:** 22 found: 16 fixed and verified in `main`, 6 open (BUG-017 to BUG-022).

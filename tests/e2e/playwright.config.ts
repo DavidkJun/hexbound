@@ -14,8 +14,12 @@ const repo = fileURLToPath(new URL('../..', import.meta.url));
  *   E2E_BASE_URL=https://davidkjun.github.io/hexbound/ E2E_COMMIT=<sha> npm --prefix tests run e2e
  * E2E_OUT: where reports and screenshots go, relative to the repository (default tests/results/latest,
  * not committed).
+ * E2E_CHANNEL: run in an installed browser instead of Playwright's own Chromium, e.g.
+ *   E2E_CHANNEL=chrome npm --prefix tests run e2e
+ * (for a machine where `npm --prefix tests run browsers` can't download Chromium).
  */
 const remote = process.env.E2E_BASE_URL;
+const channel = process.env.E2E_CHANNEL;
 const out = `../../${process.env.E2E_OUT ?? 'tests/results/latest'}`;
 
 export default defineConfig({
@@ -34,7 +38,12 @@ export default defineConfig({
     screenshot: 'on',
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } } }],
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 }, ...(channel ? { channel } : {}) },
+    },
+  ],
   webServer: remote
     ? undefined
     : {

@@ -1,0 +1,96 @@
+{
+  "route": "rich",
+  "seed": 1,
+  "build": "build a322fe5 · seed 1",
+  "steps": 11,
+  "foodAtBoss": 2,
+  "healthAtBoss": 60,
+  "fightsBeforeBoss": 1,
+  "turnsBeforeBoss": 2,
+  "bossTurns": 9,
+  "bossWon": true,
+  "healthAfterBoss": 50,
+  "entered": [
+    {
+      "level": 1,
+      "type": "monster",
+      "at": "1,5"
+    },
+    {
+      "level": 1,
+      "type": "chest",
+      "at": "3,5"
+    },
+    {
+      "level": 1,
+      "type": "shrine",
+      "at": "5,4"
+    },
+    {
+      "level": 1,
+      "type": "event",
+      "at": "6,4"
+    },
+    {
+      "level": 1,
+      "type": "chest",
+      "at": "7,3"
+    }
+  ],
+  "villageActions": [],
+  "fights": [
+    {
+      "level": 1,
+      "attempt": 1,
+      "enemy": "bog-rat",
+      "kind": "monster",
+      "at": "1,5",
+      "healthStart": 60,
+      "chilled": false,
+      "rested": false,
+      "energyTurn1": 3,
+      "turns": 2,
+      "won": true,
+      "healthEnd": 60
+    },
+    {
+      "level": 1,
+      "attempt": 1,
+      "enemy": "goblin-chief",
+      "kind": "boss",
+      "at": "8,0",
+      "healthStart": 60,
+      "chilled": false,
+      "rested": false,
+      "energyTurn1": 3,
+      "turns": 9,
+      "won": true,
+      "healthEnd": 50
+    }
+  ],
+  "actions": 68,
+  "wallSeconds": 3.1,
+  "screens": [
+    "LevelIntro",
+    "MapScreen",
+    "FightScreen",
+    "CardReward",
+    "Chest",
+    "ShrineScreen",
+    "MysteryEvent",
+    "EventResult",
+    "BossConfirm",
+    "LevelComplete"
+  ],
+  "rulesChecked": {
+    "walk cost": 5,
+    "fight modifiers": 2,
+    "reward monster": 1,
+    "chest": 2,
+    "shrine offer": 1,
+    "blessing taken": 1,
+    "boss confirm": 1,
+    "boss fight after confirm": 1,
+    "reward boss": 1
+  }
+}

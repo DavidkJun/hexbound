@@ -1,0 +1,674 @@
+<testsuites id="" name="" tests="54" failures="7" skipped="0" errors="0" time="206.15711000000002">
+<testsuite name="screens.spec.ts" timestamp="2026-12-16T08:49:12.026Z" hostname="chromium" tests="54" failures="7" skipped="0" time="51.457" errors="0">
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-01 the layout matches the spec: rects from layout.json, colours from tokens (screenshot vs map.png)" classname="screens.spec.ts" time="0.594">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-8d446-kens-screenshot-vs-map-png--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-02 tile centres 0,0 · 1,0 · 8,6 at (196, 128.84), (265, 168.67), (748, 606.87)" classname="screens.spec.ts" time="0.23">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-6c078-8-84-265-168-67-748-606-87--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-03 the boss is always shown: BossPanel name in accent.danger and signature; boss icon from the far corner" classname="screens.spec.ts" time="0.229">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-fef6e-ss-icon-from-the-far-corner-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-04 visibility radius 2: details within 2 steps, farther tiles at 70% with the icon only; seen stays seen" classname="screens.spec.ts" time="0.573">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-ba69a-e-icon-only-seen-stays-seen-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-05 plan a route step by step: outlines, badges 1-2-3, cost and food left after each click" classname="screens.spec.ts" time="0.353">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-01511--food-left-after-each-click-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-06 a click on the last step removes it; the cost updates" classname="screens.spec.ts" time="0.333">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-c3c50-removes-it-the-cost-updates-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-07 a click on a tile that is not next to the last step is ignored" classname="screens.spec.ts" time="0.699">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-ca9bb-to-the-last-step-is-ignored-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-08 Clear removes the route; the empty text; Go and Clear disabled at 40% and not clickable" classname="screens.spec.ts" time="1.19">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-4ea47-led-at-40-and-not-clickable-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-09 food short (G-09): danger outlines from step 4, &quot;Food runs out at step 4: −3 health&quot;, Go stays enabled" classname="screens.spec.ts" time="0.742">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-574dc--−3-health-Go-stays-enabled-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-10 boundary: food exactly enough, everything gold, Go enabled, food left 0" classname="screens.spec.ts" time="0.634">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-80e95-gold-Go-enabled-food-left-0-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-11 walking: the token moves step by step with &quot;Walking…&quot; and stops at a location, where the fight opens" classname="screens.spec.ts" time="2.045">
+<failure message="screens.spec.ts:607:3 TC-MAPSCR-11 walking: the token moves step by step with &quot;Walking…&quot; and stops at a location, where the fight opens" type="FAILURE">
+<![CDATA[  [chromium] › screens.spec.ts:607:3 › TC-MAPSCR map screen › TC-MAPSCR-11 walking: the token moves step by step with "Walking…" and stops at a location, where the fight opens 
+
+    Error: token positions seen: 46,518.0460228890101 → 115,318.86018001858923
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4
+    Received:    2
+
+      540 |     const seen = await page.evaluate(() => (window as unknown as { t2Walk: { at: string; go: string }[] }).t2Walk);
+      541 |     const positions = [...new Set(seen.map((s) => s.at))];
+    > 542 |     expect.soft(positions.length, `token positions seen: ${positions.join(' → ')}`).toBeGreaterThanOrEqual(4);
+          |                                                                                     ^
+      543 |     expect.soft(seen.some((s) => s.go.includes('Walking')), 'Go showed "Walking…"').toBe(true);
+      544 |   });
+      545 |
+        at <repo>/tests/e2e/screens.spec.ts:542:85
+
+    Error: Go showed "Walking…"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      541 |     const positions = [...new Set(seen.map((s) => s.at))];
+      542 |     expect.soft(positions.length, `token positions seen: ${positions.join(' → ')}`).toBeGreaterThanOrEqual(4);
+    > 543 |     expect.soft(seen.some((s) => s.go.includes('Walking')), 'Go showed "Walking…"').toBe(true);
+          |                                                                                     ^
+      544 |   });
+      545 |
+      546 |   test('TC-MAPSCR-12 food is spent per step by the game logic: 2 normal + 1 swamp step = −4 in the TopBar', async ({ page }) => {
+        at <repo>/tests/e2e/screens.spec.ts:543:85
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/finish-t2/e2e-artifacts/screens-TC-MAPSCR-map-scre-1dafc-ation-where-the-fight-opens-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/finish-t2/e2e-artifacts/screens-TC-MAPSCR-map-scre-1dafc-ation-where-the-fight-opens-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-1dafc-ation-where-the-fight-opens-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-1dafc-ation-where-the-fight-opens-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-12 food is spent per step by the game logic: 2 normal + 1 swamp step = −4 in the TopBar" classname="screens.spec.ts" time="0.433">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-fe6ed-swamp-step-−4-in-the-TopBar-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-13 food 0: the chip number in text.danger; moving goes on and each missing food costs 3 health (G-09)" classname="screens.spec.ts" time="0.809">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-29083-g-food-costs-3-health-G-09--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-14 tooltip placement: right of the tile at (tx + 84, ty + 4); on (8,3) it flips left and stays inside MapArea" classname="screens.spec.ts" time="0.376">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-273ca-ft-and-stays-inside-MapArea-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-15 a route over swamp says so in RouteSummary" classname="screens.spec.ts" time="0.3">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-40b57-amp-says-so-in-RouteSummary-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-16 a resolved tile: the monster icon is gone, an 8 px label.bg dot at the tile centre (G-13)" classname="screens.spec.ts" time="0.636">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-b7905-ot-at-the-tile-centre-G-13--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-17 the same seed deals the same map" classname="screens.spec.ts" time="0.311">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-03efd-ame-seed-deals-the-same-map-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-18 different seeds deal different maps: both types of each two-way slot show across seeds 1–20" classname="screens.spec.ts" time="1.171">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-f3958-slot-show-across-seeds-1–20-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-19 keyboard: Tab reaches Go and Clear, with a visible focus ring" classname="screens.spec.ts" time="0.491">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-ef24a-r-with-a-visible-focus-ring-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-20 the smallest window, 960 × 540: everything scaled by 0.75, same layout" classname="screens.spec.ts" time="0.314">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-72b83--scaled-by-0-75-same-layout-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-21 tile labels sit on label.bg pills, 18 high, top at ty + 54, centred on the tile, text.primary" classname="screens.spec.ts" time="0.218">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-5fa23-ed-on-the-tile-text-primary-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-22 a village stays after a visit: its icon at full opacity" classname="screens.spec.ts" time="0.438">
+<properties>
+<property name="visited dot under the village icon" value="1">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-0f6bf-it-its-icon-at-full-opacity-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-23 the rest of the route is kept after a stop: renumbered 1–3, food checked again" classname="screens.spec.ts" time="0.684">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-ae0ed-ered-1–3-food-checked-again-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-24 boss confirmation: &quot;Fight the Goblin chief now?&quot;, Fight (primary) and Not yet (secondary); Not yet stays next to the boss" classname="screens.spec.ts" time="0.773">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-85405--yet-stays-next-to-the-boss-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-25 lava (level 3): &quot;−4&quot; in text.danger rises from the token and fades; the health chip updates" classname="screens.spec.ts" time="4.279">
+<failure message="screens.spec.ts:920:3 TC-MAPSCR-25 lava (level 3): &quot;−4&quot; in text.danger rises from the token and fades; the health chip updates" type="FAILURE">
+<![CDATA[  [chromium] › screens.spec.ts:920:3 › TC-MAPSCR map screen › TC-MAPSCR-25 lava (level 3): "−4" in text.danger rises from the token and fades; the health chip updates 
+
+    Error: a "−4" on the map
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('#MapScreen').getByText('−4', { exact: true })
+    Expected: visible
+    Timeout: 600ms
+    Error: element(s) not found
+
+    Call log:
+      - a "−4" on the map with timeout 600ms
+      - waiting for locator('#MapScreen').getByText('−4', { exact: true })
+
+
+      788 |     await g.go();
+      789 |     const damage = page.locator('#MapScreen').getByText(fill('fight.hitDamage', { amount: 4 }), { exact: true });
+    > 790 |     await expect.soft(damage, 'a "−4" on the map').toBeVisible({ timeout: 600 });
+          |                                                    ^
+      791 |     expect.soft(await chip(page, 'HealthChip')).toBe(`${String(before - 4)}/${String(g.run.maxHealth)}`);
+      792 |     await g.shot('mapscr-25-after-lava');
+      793 |   });
+        at <repo>/tests/e2e/screens.spec.ts:790:52
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/finish-t2/e2e-artifacts/screens-TC-MAPSCR-map-scre-fe2e0-des-the-health-chip-updates-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/finish-t2/e2e-artifacts/screens-TC-MAPSCR-map-scre-fe2e0-des-the-health-chip-updates-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-fe2e0-des-the-health-chip-updates-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-fe2e0-des-the-health-chip-updates-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-26 Chilled badge after ice (level 2): label.bg badge with kw-chill at the token, the TileDetails line, gone after the fight" classname="screens.spec.ts" time="2.488">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-48187-s-line-gone-after-the-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-27 not enough food (G-09): &quot;Food runs out at step N: −X health&quot; in text.danger, danger outlines from that step" classname="screens.spec.ts" time="0.74">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-e1faa-ger-outlines-from-that-step-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-01 the layout matches the spec: every element at its layout.json rect (screenshot vs fight.png)" classname="screens.spec.ts" time="0.832">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-27cb0-ct-screenshot-vs-fight-png--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-02 the intent is visible all turn: attack icon and &quot;5&quot; in intent.attack, after 2 cards and on hover" classname="screens.spec.ts" time="0.409">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-0074b--after-2-cards-and-on-hover-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-03 the intent follows the pattern: bite 5, bite 5, burrow 5, then bite 5 again" classname="screens.spec.ts" time="0.394">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-900ea--burrow-5-then-bite-5-again-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-04 energy: 3/3 on turn 1; a 1-cost card leaves 2/3" classname="screens.spec.ts" time="0.304">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-cdbb7--1-a-1-cost-card-leaves-2-3-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-05 an unaffordable card is at 40% and a click does nothing" classname="screens.spec.ts" time="1.212">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-733e9-40-and-a-click-does-nothing-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-06 a 0-cost card (Glimpse) is playable at 0 energy" classname="screens.spec.ts" time="1.822">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-83ba4-pse-is-playable-at-0-energy-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-07 a hand of 5 fits exactly: HandCard1..5 at their layout.json rects" classname="screens.spec.ts" time="0.285">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-17f0e--at-their-layout-json-rects-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-08 a hand of 6 stays inside x 266–1014, the cards overlapping" classname="screens.spec.ts" time="1.292">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-79477-–1014-the-cards-overlapping-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-09 hover: the card moves up 24 px and is drawn on top" classname="screens.spec.ts" time="0.68">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-8c870-p-24-px-and-is-drawn-on-top-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-10 block absorbs damage: 5 block vs Cleave 11 → health −6, block 0, PlayerBlock hidden" classname="screens.spec.ts" time="0.713">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-ef1ac--block-0-PlayerBlock-hidden-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-11 block resets at the start of the player turn (G-36)" classname="screens.spec.ts" time="0.387">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-563a3-rt-of-the-player-turn-G-36--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-12 unplayed cards are discarded at turn end (G-37)" classname="screens.spec.ts" time="0.382">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-8c467-discarded-at-turn-end-G-37--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-13 the draw pile reshuffles: discard into draw, the DrawPile count highlights, the order follows the seed" classname="screens.spec.ts" time="0.545">
+<failure message="screens.spec.ts:1276:3 TC-FIGHT-13 the draw pile reshuffles: discard into draw, the DrawPile count highlights, the order follows the seed" type="FAILURE">
+<![CDATA[  [chromium] › screens.spec.ts:1276:3 › TC-FIGHT fight screen › TC-FIGHT-13 the draw pile reshuffles: discard into draw, the DrawPile count highlights, the order follows the seed 
+
+    Error: DrawPile looks during the reshuffle: pile|rgb(242, 237, 228)|0 ; pile|rgb(242, 237, 228)|0 ; pile|rgb(242, 237, 228)|0
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+      1089 |     const again = await turn3();
+      1090 |     expect.soft(again.hand, 'same seed, same reshuffle').toEqual(first.hand);
+    > 1091 |     expect.soft(new Set(first.looks).size, `DrawPile looks during the reshuffle: ${first.looks.join(' ; ')}`).toBeGreaterThan(1);
+           |                                                                                                               ^
+      1092 |   });
+      1093 |
+      1094 |   test('TC-FIGHT-15 Exhaust: Ration goes to ExhaustPile, not the discard; it is back in the deck after the fight', async ({ page }) => {
+        at <repo>/tests/e2e/screens.spec.ts:1091:111
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-e0211--the-order-follows-the-seed-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-e0211--the-order-follows-the-seed-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-e0211--the-order-follows-the-seed-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-e0211--the-order-follows-the-seed-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-15 Exhaust: Ration goes to ExhaustPile, not the discard; it is back in the deck after the fight" classname="screens.spec.ts" time="0.766">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-5f8a3-in-the-deck-after-the-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-16 Chill on the enemy: a &quot;Chill 1&quot; pill in keyword.chill; its attack drops to 4, then the Chill goes (G-40)" classname="screens.spec.ts" time="0.463">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-fd6c3-4-then-the-Chill-goes-G-40--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-17 Freeze (G-39): the intent shows &quot;Skips&quot; with kw-freeze, a &quot;Freeze&quot; pill, the enemy skips its move" classname="screens.spec.ts" time="1.115">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-c9433-ll-the-enemy-skips-its-move-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-18 Chilled from the ice: the FightModifiers pill, EnergyOrb 2/3 on turn 1 only" classname="screens.spec.ts" time="1.835">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-12713-nergyOrb-2-3-on-turn-1-only-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-19 the enemy turn: after End turn nothing can be played until the next player turn" classname="screens.spec.ts" time="0.312">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-566c1--until-the-next-player-turn-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-20 no playable card: all dimmed; End turn gets a 3 px text.primary outline" classname="screens.spec.ts" time="0.379">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-56f47-a-3-px-text-primary-outline-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-21 win: a &quot;Victory&quot; banner for about 1 s, then the Card reward with the gold added" classname="screens.spec.ts" time="0.524">
+<failure message="screens.spec.ts:1438:3 TC-FIGHT-21 win: a &quot;Victory&quot; banner for about 1 s, then the Card reward with the gold added" type="FAILURE">
+<![CDATA[  [chromium] › screens.spec.ts:1438:3 › TC-FIGHT fight screen › TC-FIGHT-21 win: a "Victory" banner for about 1 s, then the Card reward with the gold added 
+
+    Error: a Victory banner over the fight
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      1213 |       },
+      1214 |     });
+    > 1215 |     expect.soft(banner, 'a Victory banner over the fight').toBe(true);
+           |                                                            ^
+      1216 |     await expect(page.locator('#CardReward')).toBeVisible();
+      1217 |     const won = g.run.gold - gold;
+      1218 |     expect(won).toBeGreaterThanOrEqual(10);
+        at <repo>/tests/e2e/screens.spec.ts:1215:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/error-context.md]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-22 loss with lives left: Death and retry; after Retry lives 2 and the level-start state (G-05)" classname="screens.spec.ts" time="1.021">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-75fe1-the-level-start-state-G-05--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-23 loss with no lives left: Run over (G-08)" classname="screens.spec.ts" time="4.474">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-04516-o-lives-left-Run-over-G-08--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-25 enemy block: the EnemyBlock chip &quot;5&quot;, right edge at x 512, centred on EnemyHealthBar; hidden at 0" classname="screens.spec.ts" time="0.52">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-02d0b--EnemyHealthBar-hidden-at-0-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-26 the boss signature shows in the boss fight only" classname="screens.spec.ts" time="0.723">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-df094-hows-in-the-boss-fight-only-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-28 piles can be inspected: a click opens a list of the pile" classname="screens.spec.ts" time="1.327">
+<failure message="screens.spec.ts:1548:3 TC-FIGHT-28 piles can be inspected: a click opens a list of the pile" type="FAILURE">
+<![CDATA[  [chromium] › screens.spec.ts:1548:3 › TC-FIGHT fight screen › TC-FIGHT-28 piles can be inspected: a click opens a list of the pile 
+
+    Error: DrawPile: something opened
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 120
+    Received:   120
+
+      1299 |       await page.waitForTimeout(300);
+      1300 |       const after = await page.locator('#app *').count();
+    > 1301 |       expect.soft(after, `${id}: something opened`).toBeGreaterThan(before);
+           |                                                     ^
+      1302 |       await page.keyboard.press('Escape');
+      1303 |     }
+      1304 |   });
+        at <repo>/tests/e2e/screens.spec.ts:1301:53
+
+    Error: DiscardPile: something opened
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 120
+    Received:   120
+
+      1299 |       await page.waitForTimeout(300);
+      1300 |       const after = await page.locator('#app *').count();
+    > 1301 |       expect.soft(after, `${id}: something opened`).toBeGreaterThan(before);
+           |                                                     ^
+      1302 |       await page.keyboard.press('Escape');
+      1303 |     }
+      1304 |   });
+        at <repo>/tests/e2e/screens.spec.ts:1301:53
+
+    Error: ExhaustPile: something opened
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 120
+    Received:   120
+
+      1299 |       await page.waitForTimeout(300);
+      1300 |       const after = await page.locator('#app *').count();
+    > 1301 |       expect.soft(after, `${id}: something opened`).toBeGreaterThan(before);
+           |                                                     ^
+      1302 |       await page.keyboard.press('Escape');
+      1303 |     }
+      1304 |   });
+        at <repo>/tests/e2e/screens.spec.ts:1301:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/error-context.md]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-29 player status pills: Chill from the enemy shows as &quot;Chill 1&quot; at PlayerStatus (G-40: −1 energy next turn)" classname="screens.spec.ts" time="5.844">
+<failure message="screens.spec.ts:1562:3 TC-FIGHT-29 player status pills: Chill from the enemy shows as &quot;Chill 1&quot; at PlayerStatus (G-40: −1 energy next turn)" type="FAILURE">
+<![CDATA[  [chromium] › screens.spec.ts:1562:3 › TC-FIGHT fight screen › TC-FIGHT-29 player status pills: Chill from the enemy shows as "Chill 1" at PlayerStatus (G-40: −1 energy next turn) 
+
+    Error: the design: "Chill 1" at PlayerStatus
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator: locator('#PlayerStatus .pill')
+    Expected: "Chill 1"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the design: "Chill 1" at PlayerStatus with timeout 5000ms
+      - waiting for locator('#PlayerStatus .pill')
+
+
+      1316 |     await expect.soft(energy(page), 'the rule: 1 less energy').toHaveText('2/3');
+      1317 |     const pill = page.locator('#PlayerStatus .pill');
+    > 1318 |     await expect.soft(pill, 'the design: "Chill 1" at PlayerStatus').toHaveText(fill('status.chill', { amount: 1 }));
+           |                                                                      ^
+      1319 |     await g.shot('fight-29-player-chilled-turn');
+      1320 |   });
+      1321 |
+        at <repo>/tests/e2e/screens.spec.ts:1318:70
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-4a70f-s-G-40-−1-energy-next-turn--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-4a70f-s-G-40-−1-energy-next-turn--chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-4a70f-s-G-40-−1-energy-next-turn--chromium/test-failed-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-4a70f-s-G-40-−1-energy-next-turn--chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-31 intent with an extra effect: the main icon and value, then a 14 px icon in its own colour; centred on 640" classname="screens.spec.ts" time="0.814">
+<failure message="screens.spec.ts:1581:3 TC-FIGHT-31 intent with an extra effect: the main icon and value, then a 14 px icon in its own colour; centred on 640" type="FAILURE">
+<![CDATA[  [chromium] › screens.spec.ts:1581:3 › TC-FIGHT fight screen › TC-FIGHT-31 intent with an extra effect: the main icon and value, then a 14 px icon in its own colour; centred on 640 
+
+    Error: the extra attack icon in intent.attack
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "var(--color-intent-attack)"
+    Received: "var(--color-text-muted)"
+
+      1332 |     await expect.soft(intentValue(page)).toHaveText('1');
+      1333 |     expect.soft(await icons.nth(1).getAttribute('width')).toBe('14');
+    > 1334 |     expect.soft(await icons.nth(1).getAttribute('fill'), 'the extra attack icon in intent.attack').toBe('var(--color-intent-attack)');
+           |                                                                                                    ^
+      1335 |     const b = await box(page.locator('#EnemyIntent'));
+      1336 |     expect.soft(b.x + b.width / 2).toBeCloseTo(640, 0);
+      1337 |     await page.locator('#EnemyIntent').screenshot({ path: `${SHOTS}/fight-31-intent-extra.png` });
+        at <repo>/tests/e2e/screens.spec.ts:1334:100
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-dd9e5-s-own-colour-centred-on-640-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-dd9e5-s-own-colour-centred-on-640-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-dd9e5-s-own-colour-centred-on-640-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-dd9e5-s-own-colour-centred-on-640-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

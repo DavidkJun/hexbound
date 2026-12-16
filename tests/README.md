@@ -29,6 +29,9 @@ Owner: Tester. Everything here is the tester's work. It reads the other roles' f
 |---|---|---|
 | T1 (#58): all tests on `main` (415 acceptance + 25 e2e), BUG-014 and 016 closed, fight lengths of all 15 enemies | PM, everyone | [results/finish-t1/](results/finish-t1/README.md) |
 | Fight length simulator: real data and combat core, two scripted players, numbers can be tried in memory (`FL_BOSS_HEALTH`, `FL_MOVE_DAMAGE`) | PM (balance) | [tools/fight-length.ts](tools/fight-length.ts) |
+| T2 (#59): the browser tests updated for the Main menu and the Level intro (TC-E2E-01…08), the map and fight screen cases run in the browser (#27, #28) | Everyone, UI / LD | [results/finish-t2/](results/finish-t2/README.md) |
+| T3 (#60), part 1: full runs through the screens in Chrome, every location, both hazards, a death and a retry, the score | PM, everyone | [results/finish-t3/](results/finish-t3/README.md) |
+| T4 (#61): the acceptance test against the must-have list; the 9 stage 2 `todo`s turned into tests; the fight simulator on the release data | PM | [results/acceptance.md](results/acceptance.md), [results/finish-t4/](results/finish-t4/) |
 
 ## Run the automated tests
 
@@ -51,6 +54,7 @@ node tests/tools/junit-to-md.mjs latest    # results/latest/test-run-report.md
 | `E2E_OUT` | `e2e` | Folder for the reports and screenshots (default `tests/results/latest`, not committed) |
 | `E2E_BASE_URL` | `e2e` | Test an already deployed build instead of a local one, e.g. `https://davidkjun.github.io/hexbound/` |
 | `E2E_COMMIT` | `e2e` | The commit the deployed build should show in its corner (default: local `HEAD`) |
+| `E2E_CHANNEL` | `e2e` | Run in an installed browser instead of Playwright's Chromium, e.g. `chrome`, when `npm --prefix tests run browsers` can't download it |
 
 The full retest commands are in [results/stage-0/retest/README.md](results/stage-0/retest/README.md).
 

@@ -3,17 +3,21 @@
  * through `reduce`, the same entry point the screens use. Map: the programmer's test map
  * (src/core/test-content.ts): start [0,6], swamp [1,6], monster [2,6], chest [0,4],
  * locked chest [4,6], elite [6,6], village [0,2], slot [4,3] (monster or chest), boss [8,0].
- * Rules the PR leaves for stage 2 (lava, ice, villages, lives…) are `it.todo`.
+ * The stage 2 rules (lava, ice, villages, shrines, events, lives, score) were `it.todo` until the
+ * systems landed in #70; since the release (#59, #61) they are real tests too. Levels 2 and 3 of the
+ * test content are the same map with ice ([1,6], [2,6]) and lava ([0,4], [0,5], [1,6]).
  */
 import { describe, expect, it } from 'vitest';
 import type { Content } from '../../src/core/content';
 import { distance, sameHex, type Hex } from '../../src/core/hex';
-import { dealLocations, locationAt, routeCost } from '../../src/core/map';
+import { eventChoices } from '../../src/core/events';
+import { dealLocations, locationAt, pathTo, routeCost } from '../../src/core/map';
 import { reduce, type GameAction } from '../../src/core/reducer';
 import { fightReward, offerCards } from '../../src/core/rewards';
 import { seedRng } from '../../src/core/rng';
 import { createGame, type GameState, type Run } from '../../src/core/state';
 import { testContent, testMap } from '../../src/core/test-content';
+import { villageServices } from '../../src/core/village';
 
 const content = testContent;
 const STARTERS = ['strike', 'defend', 'ice-shard', 'ration'];
@@ -34,6 +38,23 @@ function withRun(state: GameState, change: Partial<Run>, level: Partial<Run['lev
   return { ...state, run: { ...r, ...change, level: { ...r.level, ...level } } };
 }
 const walk = (state: GameState, route: Hex[]) => act(state, { type: 'planRoute', route }, { type: 'go' });
+
+/** Level `index` (0–2) of the test content, begun, as if the levels before it were won. */
+function onLevel(index: number, seed = 1): GameState {
+  let s = newRun(seed);
+  for (let i = 0; i < index; i++) s = act(withRun(s, { phase: { kind: 'levelWon', stats: run(s).level.stats } }), { type: 'nextLevel' });
+  return act(s, { type: 'beginLevel' });
+}
+/** Walks the shortest way to `to`, through whatever is on the way. */
+const walkTo = (state: GameState, to: Hex) => walk(state, pathTo(run(state).level.playerAt, to));
+/** Puts the player on the free tile `from`, then steps onto `to` next to it. */
+const stepFrom = (state: GameState, from: Hex, to: Hex) => walk(withRun(state, {}, { playerAt: from }), [to]);
+/** Takes no card from every reward on screen, back to where the reward leads. */
+function skipRewards(state: GameState): GameState {
+  let s = state;
+  while (run(s).phase.kind === 'reward') s = act(s, { type: 'skipReward' });
+  return s;
+}
 
 /** Wins the fight in progress: the enemy at 1 health and a Strike in hand. */
 function winFight(state: GameState, withContent: Content = content): GameState {
@@ -123,9 +144,48 @@ describe('MAP-1x steps and food', () => {
 });
 
 describe('MAP-2x hazards and fight modifiers', () => {
-  it.todo('MAP-20 / 21 lava: 1 food and 4 damage, no block, can kill: "Burned by lava" (stage 2, PR #40 TODO)');
-  it.todo('MAP-22 / 23 ice gives Chilled, which does not stack and becomes Chill 1 in the next fight (stage 2)');
-  it.todo('MAP-24 a village rest gives Rested: 5 block in the next fight, not stacking (stage 2)');
+  it('MAP-20 lava: entering costs 1 food and 4 health', () => {
+    const s = withRun(onLevel(2), { health: 30 });
+    const food = run(s).level.food;
+    const burned = run(walk(s, [[1, 6]]));
+    expect([burned.health, burned.level.food]).toEqual([26, food - 1]);
+    expect(burned.phase).toEqual({ kind: 'map' });
+  });
+  it('MAP-21 lava can kill: "Burned by lava"; with hunger on the same step, hunger is paid first (Q-M1)', () => {
+    expect(run(walk(withRun(onLevel(2), { health: 4 }), [[1, 6]])).phase).toEqual({ kind: 'dead', cause: { kind: 'lava' } });
+    const hungry = (health: number) => run(walk(withRun(onLevel(2), { health }, { food: 0 }), [[1, 6]]));
+    expect(hungry(3).phase).toEqual({ kind: 'dead', cause: { kind: 'starved' } }); // hunger 3 brings it to 0
+    expect(hungry(7).phase).toEqual({ kind: 'dead', cause: { kind: 'lava' } }); // 7 − 3 = 4, then lava 4
+    expect(hungry(8).health).toBe(1); // boundary: 8 − 3 − 4
+  });
+  it('MAP-22 Chilled does not stack: two ice tiles, then a fight, start with Chill 1 (2 energy, not 1)', () => {
+    const iced = walk(onLevel(1), [[1, 6]]);
+    expect(run(iced).level.modifiers.chilled).toBe(true);
+    const r = run(walk(iced, [[2, 6]])); // the monster stands on the second ice tile
+    if (r.phase.kind !== 'fight') throw new Error(`expected a fight, got ${r.phase.kind}`);
+    expect(r.phase.fight.player.energy).toBe(2);
+  });
+  it('MAP-23 Chilled lasts through a chest until the next fight, and is gone after it', () => {
+    let s = walk(onLevel(1), [[1, 6]]);
+    s = skipRewards(walkTo(s, [0, 4])); // the chest
+    expect(run(s).level.modifiers.chilled).toBe(true);
+    s = walkTo(s, [2, 6]);
+    const r = run(s);
+    if (r.phase.kind !== 'fight') throw new Error(`expected a fight, got ${r.phase.kind}`);
+    expect(r.phase.fight.player.energy).toBe(2);
+    expect(r.level.modifiers.chilled).toBe(false); // used up by this fight
+    expect(run(skipRewards(winFight(s))).level.modifiers.chilled).toBe(false);
+  });
+  it('MAP-24 a village rest gives Rested: the next fight starts with exactly 5 block, then it is gone', () => {
+    let s = stepFrom(withRun(newRun(), { health: 40 }), [0, 3], [0, 2]);
+    s = act(s, { type: 'rest' }, { type: 'leaveLocation' });
+    expect(run(s).level.modifiers.rested).toBe(true);
+    s = stepFrom(s, [3, 6], [2, 6]);
+    const r = run(s);
+    if (r.phase.kind !== 'fight') throw new Error(`expected a fight, got ${r.phase.kind}`);
+    expect(r.phase.fight.player.block).toBe(5);
+    expect(r.level.modifiers.rested).toBe(false);
+  });
   it('MAP-25 swamp has no effect besides being slow: the next fight starts without modifiers', () => {
     const s = walk(newRun(), [[1, 6], [2, 6]]);
     const r = run(s);
@@ -166,8 +226,29 @@ describe('MAP-3x walking and resolving locations', () => {
     for (const id of r.phase.reward.cards) expect(content.catalogue.cards.get(id)?.rarity).toBe('rare');
     expect(locationAt(r.level, [4, 6])?.resolved).toBe(true);
   });
-  it.todo('MAP-35 a locked chest also gives a random blessing the player doesn’t own (stage 2, PR #40 TODO)');
-  it.todo('MAP-36 village services once per village per level; food without limit (stage 2)');
+  it('MAP-35 a locked chest with a key also gives a random blessing the player doesn’t own', () => {
+    for (const owned of [[], ['iron-skin', 'full-pack', 'heart', 'sharp', 'forager']]) {
+      const r = run(stepFrom(withRun(newRun(), { keys: 1, blessings: owned }), [3, 6], [4, 6]));
+      expect(r.keys).toBe(0);
+      expect(r.blessings).toHaveLength(owned.length + 1);
+      const added = r.blessings.filter((b) => !owned.includes(b));
+      expect(added).toHaveLength(1);
+      if (owned.length === 5) expect(added).toEqual(['scholar']); // the only one left
+    }
+  });
+  it('MAP-36 a village: rest once per level, even after leaving and coming back; food as often as the player likes', () => {
+    let s = stepFrom(withRun(newRun(), { health: 40, gold: 100 }), [0, 3], [0, 2]);
+    const food = run(s).level.food;
+    s = act(s, { type: 'rest' }, { type: 'buyFood' }, { type: 'buyFood' }, { type: 'buyFood' });
+    expect([run(s).health, run(s).gold, run(s).level.food]).toEqual([55, 100 - 20 - 30, food + 9]);
+    s = act(s, { type: 'leaveLocation' });
+    s = walk(s, [[0, 3]]);
+    s = walk(s, [[0, 2]]);
+    expect(run(s).phase).toEqual({ kind: 'village', at: [0, 2] });
+    const services = villageServices(content, run(withRun(s, { health: 30 })), [0, 2]);
+    expect(services.rest.unavailable).toBe('used');
+    expect(services.food.unavailable).toBeNull();
+  });
   it('MAP-37 the step onto the boss asks first; "Not yet" stays, "Fight" starts the boss fight', () => {
     const near = withRun(newRun(), {}, { playerAt: [7, 0] });
     const asked = walk(near, [[8, 0]]);
@@ -215,9 +296,44 @@ describe('MAP-5x death, retry, lives and score', () => {
     s = act(s, { type: 'endTurn' });
     expect(run(s).phase).toEqual({ kind: 'dead', cause: { kind: 'fight', enemy: 'rat' } });
   });
-  it.todo('MAP-51 / 52 dying with lives left retries the level from its start; with 0 lives, Run over (stage 2: lives)');
-  it.todo('MAP-53 Restart level costs a life and asks first (stage 2)');
-  it.todo('MAP-54 score: 1000 per level + 10 per health + 1 per gold + 300 per life (stage 2)');
+  /** Level 1 after gold, a card and food were picked up, about to starve on the next step. */
+  const aboutToStarve = (lives: number) =>
+    withRun(newRun(), { lives, gold: 31, health: 3, deck: [...run(newRun()).deck, 'shield-bash'] }, { food: 0 });
+
+  it('MAP-51 dying with lives left spends one and retries the level; with 0 lives the run is over', () => {
+    const dead = walk(aboutToStarve(3), [[0, 5]]);
+    expect(run(dead).phase).toEqual({ kind: 'dead', cause: { kind: 'starved' } });
+    const retried = run(act(dead, { type: 'retryLevel' }));
+    expect(retried.lives).toBe(2);
+    expect(retried.phase).toEqual({ kind: 'map' });
+    expect(run(walk(aboutToStarve(0), [[0, 5]])).phase).toMatchObject({ kind: 'runOver', won: false, cause: { kind: 'starved' } });
+  });
+  it('MAP-52 a retry restores the level start: 60/60 health, 20 gold, the old deck, start food and tile, no modifiers', () => {
+    const start = run(newRun());
+    const retried = run(act(walk(aboutToStarve(3), [[0, 5]]), { type: 'retryLevel' }));
+    expect([retried.health, retried.maxHealth, retried.gold, retried.keys]).toEqual([60, 60, 20, 0]);
+    expect(retried.deck).toEqual(start.deck);
+    expect(retried.blessings).toEqual([]);
+    expect([retried.level.food, retried.level.playerAt, retried.level.modifiers]).toEqual([testMap.startFood, testMap.start, { chilled: false, rested: false }]);
+  });
+  it('MAP-53 Restart level costs a life and restarts the level; with 0 lives it does nothing (the confirm dialog is a screen check)', () => {
+    const playing = walk(newRun(), [[0, 5]]);
+    const restarted = run(act(playing, { type: 'restartLevel' }));
+    expect(restarted.lives).toBe(2);
+    expect(restarted.level.playerAt).toEqual(testMap.start);
+    const noLives = withRun(playing, { lives: 0 });
+    expect(act(noLives, { type: 'restartLevel' })).toBe(noLives);
+  });
+  it('MAP-54 score: lose on level 2 with 0 lives, 0 health, 40 gold → 1000 + 0 + 40 + 0 = 1040', () => {
+    const over = run(walk(withRun(onLevel(1), { lives: 0, health: 3, gold: 40 }, { food: 0 }), [[0, 5]]));
+    expect(over.phase).toMatchObject({ kind: 'runOver', won: false, score: { levels: 1000, health: 0, gold: 40, lives: 0, total: 1040 } });
+  });
+  it('MAP-54 score: win with 3 levels, 22 health, 85 gold, 1 life → 3000 + 220 + 85 + 300 = 3605', () => {
+    let s = stepFrom(withRun(onLevel(2), { health: 22, gold: 85, lives: 1 }), [7, 0], [8, 0]);
+    expect(run(s).phase.kind).toBe('bossConfirm');
+    s = winFight(act(s, { type: 'confirmBoss' }));
+    expect(run(s).phase).toMatchObject({ kind: 'runOver', won: true, score: { levels: 3000, health: 220, gold: 85, lives: 300, total: 3605 } });
+  });
 });
 
 describe('MAP-6x rewards', () => {
@@ -283,7 +399,61 @@ describe('MAP-6x rewards', () => {
     }
     throw new Error('no seed with a health chest');
   });
-  it.todo('MAP-65 – 70 village prices, shrine, mystery events, bounty (stage 2)');
+  const atVillage = (change: Partial<Run>) => stepFrom(withRun(newRun(), change), [0, 3], [0, 2]);
+
+  it('MAP-65 village prices: rest +15 health for 20 gold, then food (10) is unavailable at 0 gold', () => {
+    const s = act(atVillage({ health: 40, gold: 20 }), { type: 'rest' });
+    expect([run(s).health, run(s).gold]).toEqual([55, 0]);
+    const services = villageServices(content, run(s), [0, 2]);
+    expect(services.food).toMatchObject({ price: 10, amount: 3, unavailable: 'gold' });
+    expect(services.removal.price).toBe(30);
+    for (const card of services.cards) expect(card.price).toBe(25);
+  });
+  it('MAP-66 nothing is partly paid: at 24 gold a card (25) is unavailable and food (10) is not', () => {
+    const s = atVillage({ gold: 24 });
+    const services = villageServices(content, run(s), [0, 2]);
+    expect(services.cards.length).toBeGreaterThan(0);
+    for (const card of services.cards) expect(card.unavailable).toBe('gold');
+    expect(services.food.unavailable).toBeNull();
+    expect(act(s, { type: 'buyCard', index: 0 })).toBe(s);
+  });
+  it('MAP-67 rest is unavailable at full health; removal at 8 cards, and with 9 it leaves 8', () => {
+    const full = villageServices(content, run(atVillage({ gold: 100 })), [0, 2]);
+    expect(full.rest.unavailable).toBe('fullHealth');
+    const eight = atVillage({ gold: 100, deck: run(newRun()).deck.slice(0, 8) });
+    expect(villageServices(content, run(eight), [0, 2]).removal.unavailable).toBe('smallestDeck');
+    const nine = atVillage({ gold: 100, deck: run(newRun()).deck.slice(0, 9) });
+    expect(villageServices(content, run(nine), [0, 2]).removal.unavailable).toBeNull();
+    expect(run(act(nine, { type: 'removeCard', deckIndex: 0 })).deck).toHaveLength(8);
+  });
+  it('MAP-68 a shrine offers 3 different blessings the player doesn’t own; fewer left, the rest; none left, +10 health', () => {
+    const shrine = (blessings: string[], health = 60) => run(stepFrom(withRun(newRun(), { blessings, health }), [2, 3], [2, 2]));
+    const offer = (r: Run) => (r.phase.kind === 'shrine' ? r.phase.offer : []);
+    const three = offer(shrine([]));
+    expect(new Set(three).size).toBe(3);
+    const owned = ['iron-skin', 'full-pack', 'heart', 'sharp'];
+    expect([...offer(shrine(owned))].sort()).toEqual(['forager', 'scholar']);
+    const all = shrine([...owned, 'forager', 'scholar'], 40);
+    expect(all.phase).toMatchObject({ kind: 'shrine', offer: [], heal: 10 });
+    expect(all.health).toBe(50);
+  });
+  it('MAP-69 an event choice is unavailable if it would kill: "lose 5 health" at 5 health, available at 6', () => {
+    const at = (health: number) => eventChoices(content, run(withRun(newRun(), { health })), 'well')[0]?.unavailable;
+    expect(at(5)).toBe('wouldKill');
+    expect(at(6)).toBeNull();
+  });
+  it('MAP-70 a bounty marks a monster or elite tile; winning it before the boss pays 40 gold on top', () => {
+    const s = act(atVillage({}), { type: 'takeBounty' });
+    const marked = run(s).level.bounty;
+    if (!marked) throw new Error('no bounty marked');
+    expect(['monster', 'elite']).toContain(locationAt(run(s).level, marked)?.type);
+    expect(act(s, { type: 'takeBounty' })).toBe(s); // one at a time
+    const fighting = walk(act(s, { type: 'leaveLocation' }), pathTo(run(s).level.playerAt, marked));
+    const r = run(winFight(fighting));
+    if (r.phase.kind !== 'reward') throw new Error(`expected a reward, got ${r.phase.kind}`);
+    expect(r.phase.reward.bounty).toBe(40);
+    expect(r.level.bounty).toBeNull();
+  });
 });
 
 describe('FIGHT-72 / 8x fights inside the run', () => {
