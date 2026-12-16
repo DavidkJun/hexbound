@@ -1,0 +1,680 @@
+<testsuites id="" name="" tests="91" failures="0" skipped="4" errors="0" time="103.15493199999999">
+<testsuite name="data-error.spec.ts" timestamp="2026-12-16T08:59:28.727Z" hostname="chromium" tests="2" failures="0" skipped="0" time="0.705" errors="0">
+<testcase name="TC-E2E-06a a broken real level shows DataErrorScreen as screens.md specifies" classname="data-error.spec.ts" time="0.291">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/data-error-TC-E2E-06a-a-br-746c7-een-as-screens-md-specifies-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-06b the same problem is reported by `npm run check:data` in the terminal" classname="data-error.spec.ts" time="0.414">
+</testcase>
+</testsuite>
+<testsuite name="playthrough.spec.ts" timestamp="2026-12-16T08:59:28.727Z" hostname="chromium" tests="8" failures="0" skipped="0" time="31.598" errors="0">
+<testcase name="TC-T2-01 level 1 by the direct route, from Level intro to the Goblin chief fight" classname="playthrough.spec.ts" time="3.966">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-01-level-f7647-o-to-the-Goblin-chief-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T2-02 level 1 by the safe route, from Level intro to the Goblin chief fight" classname="playthrough.spec.ts" time="3.633">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-02-level-f4e7b-o-to-the-Goblin-chief-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T2-03 level 1 by the rich route, from Level intro to the Goblin chief fight" classname="playthrough.spec.ts" time="3.305">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-03-level-47291-o-to-the-Goblin-chief-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T2-04 the first fight is the tutorial: scripted draws and the 4 hints" classname="playthrough.spec.ts" time="1.366">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-04-the-f-c9219-ipted-draws-and-the-4-hints-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="BUG-017 (#79) no tutorial hint covers the hand (hint 4 covers hand card 5)" classname="playthrough.spec.ts" time="0.892">
+<properties>
+<property name="fail" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-BUG-017-79-no--f00d0--hint-4-covers-hand-card-5--chromium/test-finished-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/playthrough-BUG-017-79-no--f00d0--hint-4-covers-hand-card-5--chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="BUG-018 (#80) TC-T2-05 the first monster tile shows the enemy of the tutorial fight" classname="playthrough.spec.ts" time="0.892">
+<properties>
+<property name="fail" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-BUG-018-80-TC--8ba9d-enemy-of-the-tutorial-fight-chromium/test-finished-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/playthrough-BUG-018-80-TC--8ba9d-enemy-of-the-tutorial-fight-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T3-01 a full run from the Main menu to Run over: every location type, ice and lava, the score" classname="playthrough.spec.ts" time="10.328">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T3-01-a-ful-fc4de-type-ice-and-lava-the-score-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T3-02 a death and a retry restore the level start; losing every life ends the run" classname="playthrough.spec.ts" time="7.216">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T3-02-a-dea-967b4-ing-every-life-ends-the-run-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="screens.spec.ts" timestamp="2026-12-16T08:59:28.727Z" hostname="chromium" tests="54" failures="0" skipped="4" time="43.905" errors="0">
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-01 the layout matches the spec: rects from layout.json, colours from tokens (screenshot vs map.png)" classname="screens.spec.ts" time="0.608">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-8d446-kens-screenshot-vs-map-png--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-02 tile centres 0,0 · 1,0 · 8,6 at (196, 128.84), (265, 168.67), (748, 606.87)" classname="screens.spec.ts" time="0.271">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-6c078-8-84-265-168-67-748-606-87--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-03 the boss is always shown: BossPanel name in accent.danger and signature; boss icon from the far corner" classname="screens.spec.ts" time="0.246">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-fef6e-ss-icon-from-the-far-corner-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-04 visibility radius 2: details within 2 steps, farther tiles at 70% with the icon only; seen stays seen" classname="screens.spec.ts" time="0.596">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-ba69a-e-icon-only-seen-stays-seen-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-05 plan a route step by step: outlines, badges 1-2-3, cost and food left after each click" classname="screens.spec.ts" time="0.401">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-01511--food-left-after-each-click-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-06 a click on the last step removes it; the cost updates" classname="screens.spec.ts" time="0.345">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-c3c50-removes-it-the-cost-updates-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-07 a click on a tile that is not next to the last step is ignored" classname="screens.spec.ts" time="0.712">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-ca9bb-to-the-last-step-is-ignored-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-08 Clear removes the route; the empty text; Go and Clear disabled at 40% and not clickable" classname="screens.spec.ts" time="1.195">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-4ea47-led-at-40-and-not-clickable-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-09 food short (G-09): danger outlines from step 4, &quot;Food runs out at step 4: −3 health&quot;, Go stays enabled" classname="screens.spec.ts" time="0.755">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-574dc--−3-health-Go-stays-enabled-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-10 boundary: food exactly enough, everything gold, Go enabled, food left 0" classname="screens.spec.ts" time="0.664">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-80e95-gold-Go-enabled-food-left-0-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-11 walking: the token moves step by step with &quot;Walking…&quot; and stops at a location, where the fight opens" classname="screens.spec.ts" time="0">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-12 food is spent per step by the game logic: 2 normal + 1 swamp step = −4 in the TopBar" classname="screens.spec.ts" time="0.358">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-fe6ed-swamp-step-−4-in-the-TopBar-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-13 food 0: the chip number in text.danger; moving goes on and each missing food costs 3 health (G-09)" classname="screens.spec.ts" time="0.845">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-29083-g-food-costs-3-health-G-09--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-14 tooltip placement: right of the tile at (tx + 84, ty + 4); on (8,3) it flips left and stays inside MapArea" classname="screens.spec.ts" time="0.362">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-273ca-ft-and-stays-inside-MapArea-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-15 a route over swamp says so in RouteSummary" classname="screens.spec.ts" time="0.328">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-40b57-amp-says-so-in-RouteSummary-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-16 a resolved tile: the monster icon is gone, an 8 px label.bg dot at the tile centre (G-13)" classname="screens.spec.ts" time="0.641">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-b7905-ot-at-the-tile-centre-G-13--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-17 the same seed deals the same map" classname="screens.spec.ts" time="0.302">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-03efd-ame-seed-deals-the-same-map-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-18 different seeds deal different maps: both types of each two-way slot show across seeds 1–20" classname="screens.spec.ts" time="1.168">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-f3958-slot-show-across-seeds-1–20-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-19 keyboard: Tab reaches Go and Clear, with a visible focus ring" classname="screens.spec.ts" time="0.49">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-ef24a-r-with-a-visible-focus-ring-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-20 the smallest window, 960 × 540: everything scaled by 0.75, same layout" classname="screens.spec.ts" time="0.447">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-72b83--scaled-by-0-75-same-layout-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-21 tile labels sit on label.bg pills, 18 high, top at ty + 54, centred on the tile, text.primary" classname="screens.spec.ts" time="0.261">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-5fa23-ed-on-the-tile-text-primary-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-22 a village stays after a visit: its icon at full opacity" classname="screens.spec.ts" time="0.451">
+<properties>
+<property name="visited dot under the village icon" value="1">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-0f6bf-it-its-icon-at-full-opacity-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-23 the rest of the route is kept after a stop: renumbered 1–3, food checked again" classname="screens.spec.ts" time="0.711">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-ae0ed-ered-1–3-food-checked-again-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-24 boss confirmation: &quot;Fight the Goblin chief now?&quot;, Fight (primary) and Not yet (secondary); Not yet stays next to the boss" classname="screens.spec.ts" time="0.779">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-85405--yet-stays-next-to-the-boss-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-25 lava (level 3): &quot;−4&quot; in text.danger rises from the token and fades; the health chip updates" classname="screens.spec.ts" time="0">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-26 Chilled badge after ice (level 2): label.bg badge with kw-chill at the token, the TileDetails line, gone after the fight" classname="screens.spec.ts" time="2.36">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-48187-s-line-gone-after-the-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-MAPSCR map screen › TC-MAPSCR-27 not enough food (G-09): &quot;Food runs out at step N: −X health&quot; in text.danger, danger outlines from that step" classname="screens.spec.ts" time="0.714">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-MAPSCR-map-scre-e1faa-ger-outlines-from-that-step-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-01 the layout matches the spec: every element at its layout.json rect (screenshot vs fight.png)" classname="screens.spec.ts" time="0.862">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-27cb0-ct-screenshot-vs-fight-png--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-02 the intent is visible all turn: attack icon and &quot;5&quot; in intent.attack, after 2 cards and on hover" classname="screens.spec.ts" time="0.411">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-0074b--after-2-cards-and-on-hover-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-03 the intent follows the pattern: bite 5, bite 5, burrow 5, then bite 5 again" classname="screens.spec.ts" time="0.397">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-900ea--burrow-5-then-bite-5-again-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-04 energy: 3/3 on turn 1; a 1-cost card leaves 2/3" classname="screens.spec.ts" time="0.302">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-cdbb7--1-a-1-cost-card-leaves-2-3-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-05 an unaffordable card is at 40% and a click does nothing" classname="screens.spec.ts" time="1.231">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-733e9-40-and-a-click-does-nothing-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-06 a 0-cost card (Glimpse) is playable at 0 energy" classname="screens.spec.ts" time="1.868">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-83ba4-pse-is-playable-at-0-energy-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-07 a hand of 5 fits exactly: HandCard1..5 at their layout.json rects" classname="screens.spec.ts" time="0.3">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-17f0e--at-their-layout-json-rects-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-08 a hand of 6 stays inside x 266–1014, the cards overlapping" classname="screens.spec.ts" time="1.328">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-79477-–1014-the-cards-overlapping-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-09 hover: the card moves up 24 px and is drawn on top" classname="screens.spec.ts" time="0.669">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-8c870-p-24-px-and-is-drawn-on-top-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-10 block absorbs damage: 5 block vs Cleave 11 → health −6, block 0, PlayerBlock hidden" classname="screens.spec.ts" time="0.66">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-ef1ac--block-0-PlayerBlock-hidden-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-11 block resets at the start of the player turn (G-36)" classname="screens.spec.ts" time="0.375">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-563a3-rt-of-the-player-turn-G-36--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-12 unplayed cards are discarded at turn end (G-37)" classname="screens.spec.ts" time="0.411">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-8c467-discarded-at-turn-end-G-37--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-13 the draw pile reshuffles: discard into draw, the DrawPile count highlights, the order follows the seed" classname="screens.spec.ts" time="0">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-15 Exhaust: Ration goes to ExhaustPile, not the discard; it is back in the deck after the fight" classname="screens.spec.ts" time="0.67">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-5f8a3-in-the-deck-after-the-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-16 Chill on the enemy: a &quot;Chill 1&quot; pill in keyword.chill; its attack drops to 4, then the Chill goes (G-40)" classname="screens.spec.ts" time="0.426">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-fd6c3-4-then-the-Chill-goes-G-40--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-17 Freeze (G-39): the intent shows &quot;Skips&quot; with kw-freeze, a &quot;Freeze&quot; pill, the enemy skips its move" classname="screens.spec.ts" time="1.108">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-c9433-ll-the-enemy-skips-its-move-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-18 Chilled from the ice: the FightModifiers pill, EnergyOrb 2/3 on turn 1 only" classname="screens.spec.ts" time="1.804">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-12713-nergyOrb-2-3-on-turn-1-only-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-19 the enemy turn: after End turn nothing can be played until the next player turn" classname="screens.spec.ts" time="0.327">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-566c1--until-the-next-player-turn-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-20 no playable card: all dimmed; End turn gets a 3 px text.primary outline" classname="screens.spec.ts" time="0.388">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-56f47-a-3-px-text-primary-outline-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-21 win: a &quot;Victory&quot; banner for about 1 s, then the Card reward with the gold added" classname="screens.spec.ts" time="0">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-22 loss with lives left: Death and retry; after Retry lives 2 and the level-start state (G-05)" classname="screens.spec.ts" time="0.942">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-75fe1-the-level-start-state-G-05--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-23 loss with no lives left: Run over (G-08)" classname="screens.spec.ts" time="4.478">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-04516-o-lives-left-Run-over-G-08--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-25 enemy block: the EnemyBlock chip &quot;5&quot;, right edge at x 512, centred on EnemyHealthBar; hidden at 0" classname="screens.spec.ts" time="0.475">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-02d0b--EnemyHealthBar-hidden-at-0-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › TC-FIGHT-26 the boss signature shows in the boss fight only" classname="screens.spec.ts" time="0.715">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-df094-hows-in-the-boss-fight-only-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › BUG-020 (#82) TC-FIGHT-28 piles can be inspected: a click opens a list of the pile" classname="screens.spec.ts" time="1.279">
+<properties>
+<property name="fail" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-271f9-ck-opens-a-list-of-the-pile-chromium/test-finished-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-271f9-ck-opens-a-list-of-the-pile-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › BUG-019 (#81) TC-FIGHT-29 player status pills: Chill from the enemy shows as &quot;Chill 1&quot; at PlayerStatus (G-40: −1 energy next turn)" classname="screens.spec.ts" time="5.725">
+<properties>
+<property name="fail" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-26765-s-G-40-−1-energy-next-turn--chromium/test-finished-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-26765-s-G-40-−1-energy-next-turn--chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-FIGHT fight screen › BUG-022 (#84) TC-FIGHT-31 intent with an extra effect: the main icon and value, then a 14 px icon in its own colour; centred on 640" classname="screens.spec.ts" time="0.744">
+<properties>
+<property name="fail" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-2e59a-s-own-colour-centred-on-640-chromium/test-finished-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/screens-TC-FIGHT-fight-scr-2e59a-s-own-colour-centred-on-640-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="smoke.spec.ts" timestamp="2026-12-16T08:59:28.727Z" hostname="chromium" tests="27" failures="0" skipped="0" time="7.343" errors="0">
+<testcase name="TC-E2E-01 the build opens › TC-E2E-01a page loads with no errors and no requests to other sites (no font CDN)" classname="smoke.spec.ts" time="0.276">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-01-the-build--f0091-to-other-sites-no-font-CDN--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-01 the build opens › TC-E2E-01b Inter and Cinzel are served from assets/fonts" classname="smoke.spec.ts" time="0.245">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-01-the-build--6d4e6-re-served-from-assets-fonts-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-02 canvas and grid placement (ui-rules.md §1, §5) › TC-E2E-02a GameCanvas is exactly 1280 × 720 at a 1280 × 720 window" classname="smoke.spec.ts" time="0.242">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-02-canvas-and-7ca50--720-at-a-1280-×-720-window-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-02 canvas and grid placement (ui-rules.md §1, §5) › TC-E2E-02b HexGrid sits at x 150, y 89, 644 × 597.56 (layout.json)" classname="smoke.spec.ts" time="0.262">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-02-canvas-and-467c1-9-644-×-597-56-layout-json--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-02 canvas and grid placement (ui-rules.md §1, §5) › TC-E2E-02c draws 63 tiles, flat-top, odd columns pushed down" classname="smoke.spec.ts" time="0.272">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-02-canvas-and-dbd96-top-odd-columns-pushed-down-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-03 terrain drawn from the map file and tokens › TC-E2E-03a every tile is filled with the land colour of its terrain; tiles over 2 steps away are dimmed (map.md → Visibility)" classname="smoke.spec.ts" time="0.236">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-03-terrain-dr-fe67f-dimmed-map-md-→-Visibility--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-03 terrain drawn from the map file and tokens › TC-E2E-03b pixel check: an empty tile next to the player shows its land colour exactly" classname="smoke.spec.ts" time="0.264">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-03-terrain-dr-56748-ows-its-land-colour-exactly-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-03 terrain drawn from the map file and tokens › TC-E2E-03c hazard tiles carry a word marker on a dark pill too (colour is never the only signal, ui-rules.md §8, map.md → Tile label)" classname="smoke.spec.ts" time="0.255">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-03-terrain-dr-b0027--md-§8-map-md-→-Tile-label--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-03 terrain drawn from the map file and tokens › TC-E2E-03d space in MapArea outside the grid is bg.base" classname="smoke.spec.ts" time="0.278">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-03-terrain-dr-91724-outside-the-grid-is-bg-base-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-04 build and seed are shown (Stage0_Tester.txt §4) › TC-E2E-04a BuildInfo shows the commit of this build and the seed from the URL" classname="smoke.spec.ts" time="0.301">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-04-build-and--dcc16-d-and-the-seed-from-the-URL-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-04 build and seed are shown (Stage0_Tester.txt §4) › TC-E2E-04b without ?seed a new seed 0–999999 is chosen and shown" classname="smoke.spec.ts" time="0.275">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-04-build-and--86ea8-–999999-is-chosen-and-shown-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-04 build and seed are shown (Stage0_Tester.txt §4) › TC-E2E-04c a seed that is not a number falls back to a new seed instead of breaking" classname="smoke.spec.ts" time="0.245">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-04-build-and--6fcb9-ew-seed-instead-of-breaking-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-04 build and seed are shown (Stage0_Tester.txt §4) › TC-E2E-04d the same seed renders the same screen twice" classname="smoke.spec.ts" time="0.318">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-04-build-and--0b061-nders-the-same-screen-twice-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 960 × 540 (smallest supported window) scales by 0.750, keeps 16:9 and centres the canvas" classname="smoke.spec.ts" time="0.322">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-05-scaling-to-de414-16-9-and-centres-the-canvas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 1920 × 1080 (full HD) scales by 1.500, keeps 16:9 and centres the canvas" classname="smoke.spec.ts" time="0.384">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-05-scaling-to-75d65-16-9-and-centres-the-canvas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 1280 × 1000 (tall window: bars top and bottom) scales by 1.000, keeps 16:9 and centres the canvas" classname="smoke.spec.ts" time="0.358">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-05-scaling-to-b94cf-16-9-and-centres-the-canvas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 1600 × 720 (wide window: bars left and right) scales by 1.000, keeps 16:9 and centres the canvas" classname="smoke.spec.ts" time="0.345">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-05-scaling-to-4904b-16-9-and-centres-the-canvas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05 1366 × 768 (common laptop, not exactly 16:9) scales by 1.067, keeps 16:9 and centres the canvas" classname="smoke.spec.ts" time="0.346">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-05-scaling-to-e6f92-16-9-and-centres-the-canvas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-05 scaling to the window (ui-rules.md §1) › TC-E2E-05f resizing the window after load rescales the canvas" classname="smoke.spec.ts" time="0.234">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-05-scaling-to-e4a72-er-load-rescales-the-canvas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07a 959 × 540 shows the message instead of the canvas" classname="smoke.spec.ts" time="0.192">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-07-WindowTooS-3bc63-ssage-instead-of-the-canvas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07a 960 × 539 shows the message instead of the canvas" classname="smoke.spec.ts" time="0.164">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-07-WindowTooS-20898-ssage-instead-of-the-canvas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07a 800 × 600 shows the message instead of the canvas" classname="smoke.spec.ts" time="0.159">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-07-WindowTooS-b9b25-ssage-instead-of-the-canvas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07b exactly 960 × 540 (boundary) still shows the game" classname="smoke.spec.ts" time="0.199">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-07-WindowTooS-54716-undary-still-shows-the-game-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-07 WindowTooSmall below 960 × 540 › TC-E2E-07c growing the window back brings the same game back" classname="smoke.spec.ts" time="0.434">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-07-WindowTooS-10d2e-k-brings-the-same-game-back-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-08 first screens › TC-E2E-08a without ?seed the game opens on the Main menu; New run leads to the Level intro" classname="smoke.spec.ts" time="0.263">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-08-first-scre-bd59c-un-leads-to-the-Level-intro-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-08 first screens › TC-E2E-08b a ?seed= link opens the Level intro of level 1: its name, food at the start and boss from the map file" classname="smoke.spec.ts" time="0.257">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-08-first-scre-96ee3--and-boss-from-the-map-file-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-E2E-08 first screens › TC-E2E-08c the map screen shows the top bar, the side panel and the player on the start tile" classname="smoke.spec.ts" time="0.217">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/smoke-TC-E2E-08-first-scre-90856-he-player-on-the-start-tile-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
