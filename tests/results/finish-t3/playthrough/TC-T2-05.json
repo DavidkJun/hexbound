@@ -1,0 +1,13 @@
+{
+  "seed": 1,
+  "build": "build a322fe5 · seed 1",
+  "tileShows": "Goblin scout",
+  "fought": "Bog rat",
+  "enemiesDealt": [
+    "1,5: goblin-scout",
+    "6,2: bog-rat",
+    "5,0: mire-leech",
+    "4,3: bog-troll",
+    "0,3: goblin-scout"
+  ]
+}

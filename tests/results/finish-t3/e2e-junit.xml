@@ -1,0 +1,114 @@
+<testsuites id="" name="" tests="7" failures="2" skipped="0" errors="0" time="34.498839999999994">
+<testsuite name="playthrough.spec.ts" timestamp="2026-12-16T08:38:20.006Z" hostname="chromium" tests="7" failures="2" skipped="0" time="32.841" errors="0">
+<testcase name="TC-T2-01 level 1 by the direct route, from Level intro to the Goblin chief fight" classname="playthrough.spec.ts" time="4.256">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-01-level-f7647-o-to-the-Goblin-chief-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T2-02 level 1 by the safe route, from Level intro to the Goblin chief fight" classname="playthrough.spec.ts" time="3.843">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-02-level-f4e7b-o-to-the-Goblin-chief-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T2-03 level 1 by the rich route, from Level intro to the Goblin chief fight" classname="playthrough.spec.ts" time="3.739">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-03-level-47291-o-to-the-Goblin-chief-fight-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T2-04 the first fight is the tutorial: scripted draws and the 4 hints" classname="playthrough.spec.ts" time="1.7">
+<failure message="playthrough.spec.ts:164:1 TC-T2-04 the first fight is the tutorial: scripted draws and the 4 hints" type="FAILURE">
+<![CDATA[  [chromium] › playthrough.spec.ts:164:1 › TC-T2-04 the first fight is the tutorial: scripted draws and the 4 hints 
+
+    Error: tutorial hints over the hand or End turn
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "hint 4 (endTurn) covers 1248 px² of hand card 5",
+    + ]
+
+      220 |   }
+      221 |   await expect(hint).toBeHidden();
+    > 222 |   expect.soft(covered, 'tutorial hints over the hand or End turn').toEqual([]);
+          |                                                                    ^
+      223 |
+      224 |   // Play turn 1, then hand 2 = the next 5 scripted draws.
+      225 |   await game.play(plan, {
+        at <repo>/tests/e2e/playthrough.spec.ts:222:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/finish-t3/e2e-artifacts/playthrough-TC-T2-04-the-f-c9219-ipted-draws-and-the-4-hints-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/finish-t3/e2e-artifacts/playthrough-TC-T2-04-the-f-c9219-ipted-draws-and-the-4-hints-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-04-the-f-c9219-ipted-draws-and-the-4-hints-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-04-the-f-c9219-ipted-draws-and-the-4-hints-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T2-05 the first monster tile shows the enemy of the tutorial fight" classname="playthrough.spec.ts" time="1.214">
+<failure message="playthrough.spec.ts:269:1 TC-T2-05 the first monster tile shows the enemy of the tutorial fight" type="FAILURE">
+<![CDATA[  [chromium] › playthrough.spec.ts:269:1 › TC-T2-05 the first monster tile shows the enemy of the tutorial fight 
+
+    Error: the tile showed "Goblin scout", the fight is against "Bog rat"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Goblin scout"
+    Received: "Bog rat"
+
+      278 |   });
+      279 |   noErrors(game);
+    > 280 |   expect(fought, `the tile showed "${shown}", the fight is against "${fought}"`).toBe(shown);
+          |                                                                                  ^
+      281 | });
+      282 |
+      283 | // TC-T3-01: a full run from the Main menu to the score.
+        at <repo>/tests/e2e/playthrough.spec.ts:280:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/finish-t3/e2e-artifacts/playthrough-TC-T2-05-the-f-18cb2-enemy-of-the-tutorial-fight-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/finish-t3/e2e-artifacts/playthrough-TC-T2-05-the-f-18cb2-enemy-of-the-tutorial-fight-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-05-the-f-18cb2-enemy-of-the-tutorial-fight-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T2-05-the-f-18cb2-enemy-of-the-tutorial-fight-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T3-01 a full run from the Main menu to Run over: every location type, ice and lava, the score" classname="playthrough.spec.ts" time="10.613">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T3-01-a-ful-fc4de-type-ice-and-lava-the-score-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC-T3-02 a death and a retry restore the level start; losing every life ends the run" classname="playthrough.spec.ts" time="7.476">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|e2e-artifacts/playthrough-TC-T3-02-a-dea-967b4-ing-every-life-ends-the-run-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
