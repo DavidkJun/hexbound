@@ -1,0 +1,27 @@
+{
+  "seed": 7,
+  "build": "build a322fe5 · seed 7",
+  "hints": [
+    "The sign above the enemy shows its next move and how hard it will hit.",
+    "Each card costs energy, shown in its corner. Your energy refills every turn; what you don't use is lost.",
+    "Block soaks up damage until your next turn. Play Defend when the enemy is about to attack.",
+    "Out of energy? Press End turn. The enemy makes its move, then you draw a new hand."
+  ],
+  "covered": [
+    "hint 4 (endTurn) covers 1248 px² of hand card 5"
+  ],
+  "fight": {
+    "level": 1,
+    "attempt": 1,
+    "enemy": "bog-rat",
+    "kind": "monster",
+    "at": "1,5",
+    "healthStart": 60,
+    "chilled": false,
+    "rested": false,
+    "energyTurn1": 3,
+    "turns": 2,
+    "won": true,
+    "healthEnd": 60
+  }
+}

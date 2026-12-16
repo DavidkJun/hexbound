@@ -1,0 +1,236 @@
+{
+  "seed": 1,
+  "build": "build a322fe5 · seed 1",
+  "end": {
+    "won": true,
+    "score": {
+      "levels": 3000,
+      "health": 710,
+      "gold": 143,
+      "lives": 900,
+      "total": 4753
+    },
+    "cause": null
+  },
+  "levels": [
+    {
+      "level": 1,
+      "route": "1,5 2,5 3,4 4,4 4,3 5,3 6,4 7,3 8,3 8,2 8,1 8,0",
+      "arrival": {
+        "level": 1,
+        "attempt": 1,
+        "health": 60,
+        "food": 3,
+        "fightsBefore": 2,
+        "turnsBefore": 8
+      },
+      "fights": [
+        "bog-rat (monster): 2 turns, health 60 → 60",
+        "bog-troll (elite): 6 turns, health 60 → 48",
+        "goblin-chief (boss): 5 turns, health 60 → 54"
+      ],
+      "entered": [
+        "monster 1,5",
+        "elite 4,3",
+        "event 6,4",
+        "chest 7,3",
+        "lockedChest 8,3"
+      ],
+      "steps": [
+        {
+          "level": 1,
+          "at": "8,2",
+          "terrain": "s",
+          "food": 2,
+          "health": 0
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "route": "0,1 0,2 0,3 1,3 1,4 2,4 3,3 3,4 3,5 3,6 4,6 4,5 5,5 6,5 7,5 8,6",
+      "arrival": {
+        "level": 2,
+        "attempt": 1,
+        "health": 59,
+        "food": 2,
+        "fightsBefore": 2,
+        "turnsBefore": 6
+      },
+      "fights": [
+        "snow-wolf (monster): 3 turns, health 60 → 55",
+        "snow-wolf (monster): 3 turns, health 68 → 63, Chilled, Rested",
+        "frost-giant (boss): 7 turns, health 59 → 43"
+      ],
+      "entered": [
+        "monster 0,2",
+        "village 1,4",
+        "shrine 3,3",
+        "monster 3,6",
+        "event 4,5",
+        "chest 6,5"
+      ],
+      "steps": [
+        {
+          "level": 2,
+          "at": "3,4",
+          "terrain": "i",
+          "food": 2,
+          "health": 0
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "route": "8,1 8,2 7,2 6,3 6,4 6,5 5,5 4,5 3,5 2,5 1,5 0,6",
+      "arrival": {
+        "level": 3,
+        "attempt": 1,
+        "health": 73,
+        "food": 5,
+        "fightsBefore": 2,
+        "turnsBefore": 7
+      },
+      "fights": [
+        "ash-hound (monster): 4 turns, health 65 → 65",
+        "ember-imp (monster): 3 turns, health 73 → 73",
+        "ember-dragon (boss): 8 turns, health 73 → 71"
+      ],
+      "entered": [
+        "monster 8,1",
+        "chest 7,2",
+        "shrine 6,3",
+        "event 6,5",
+        "chest 4,5",
+        "monster 3,5"
+      ],
+      "steps": [
+        {
+          "level": 3,
+          "at": "6,4",
+          "terrain": "l",
+          "food": 1,
+          "health": 4
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "ice at 3,4: Chilled badge shown, food 11 → 9",
+    "Chilled fight with snow-wolf: energy on turn 1 2/3",
+    "lava at 6,4: health 65 → 61"
+  ],
+  "deaths": [],
+  "villageActions": [
+    "L2 buyFood",
+    "L2 rest",
+    "L2 removeCard",
+    "L2 buyCard"
+  ],
+  "blessingsTaken": [
+    "heart-of-oak",
+    "iron-skin"
+  ],
+  "choices": [
+    {
+      "event": "knights-grave",
+      "choice": 1
+    },
+    {
+      "event": "hermits-hut",
+      "choice": 0
+    },
+    {
+      "event": "wishing-well",
+      "choice": 0
+    }
+  ],
+  "cardsTaken": [
+    "frost-bolt",
+    "spiked-guard",
+    "executioners-axe",
+    "deep-freeze",
+    "frost-bolt",
+    "frost-bolt",
+    "executioners-axe",
+    "brace",
+    "spiked-guard",
+    "quick-slash"
+  ],
+  "gameTurns": 41,
+  "mapMoves": 25,
+  "actions": 237,
+  "wallSeconds": 10.4,
+  "screens": [
+    "MainMenu",
+    "LevelIntro",
+    "MapScreen",
+    "FightScreen",
+    "CardReward",
+    "MysteryEvent",
+    "EventResult",
+    "Chest",
+    "LockedChest",
+    "BossConfirm",
+    "LevelComplete",
+    "VillageScreen",
+    "ShrineScreen",
+    "RunOver"
+  ],
+  "hints": [
+    "The sign above the enemy shows its next move and how hard it will hit.",
+    "Each card costs energy, shown in its corner. Your energy refills every turn; what you don't use is lost.",
+    "Block soaks up damage until your next turn. Play Defend when the enemy is about to attack.",
+    "Out of energy? Press End turn. The enemy makes its move, then you draw a new hand."
+  ],
+  "finalRun": {
+    "health": 71,
+    "maxHealth": 74,
+    "gold": 143,
+    "lives": 3,
+    "deck": [
+      "strike",
+      "strike",
+      "strike",
+      "strike",
+      "defend",
+      "defend",
+      "defend",
+      "defend",
+      "ice-shard",
+      "frost-bolt",
+      "spiked-guard",
+      "executioners-axe",
+      "deep-freeze",
+      "frost-bolt",
+      "frost-bolt",
+      "frost-bolt",
+      "executioners-axe",
+      "brace",
+      "spiked-guard",
+      "quick-slash"
+    ],
+    "blessings": [
+      "spirit-lantern",
+      "heart-of-oak",
+      "iron-skin"
+    ]
+  },
+  "rulesChecked": {
+    "walk cost": 20,
+    "fight modifiers": 9,
+    "reward monster": 5,
+    "reward elite": 1,
+    "chest": 4,
+    "locked chest": 1,
+    "boss confirm": 3,
+    "boss fight after confirm": 3,
+    "reward boss": 2,
+    "village food": 1,
+    "village rest": 1,
+    "village removal": 1,
+    "shrine offer": 2,
+    "blessing taken": 2,
+    "score": 1
+  }
+}

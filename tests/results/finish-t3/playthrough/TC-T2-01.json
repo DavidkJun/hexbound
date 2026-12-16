@@ -1,0 +1,108 @@
+{
+  "route": "direct",
+  "seed": 1,
+  "build": "build a322fe5 · seed 1",
+  "steps": 10,
+  "foodAtBoss": 6,
+  "healthAtBoss": 48,
+  "fightsBeforeBoss": 3,
+  "turnsBeforeBoss": 10,
+  "bossTurns": 9,
+  "bossWon": true,
+  "healthAfterBoss": 35,
+  "entered": [
+    {
+      "level": 1,
+      "type": "monster",
+      "at": "1,5"
+    },
+    {
+      "level": 1,
+      "type": "elite",
+      "at": "4,3"
+    },
+    {
+      "level": 1,
+      "type": "monster",
+      "at": "6,2"
+    }
+  ],
+  "villageActions": [],
+  "fights": [
+    {
+      "level": 1,
+      "attempt": 1,
+      "enemy": "bog-rat",
+      "kind": "monster",
+      "at": "1,5",
+      "healthStart": 60,
+      "chilled": false,
+      "rested": false,
+      "energyTurn1": 3,
+      "turns": 2,
+      "won": true,
+      "healthEnd": 60
+    },
+    {
+      "level": 1,
+      "attempt": 1,
+      "enemy": "bog-troll",
+      "kind": "elite",
+      "at": "4,3",
+      "healthStart": 60,
+      "chilled": false,
+      "rested": false,
+      "energyTurn1": 3,
+      "turns": 6,
+      "won": true,
+      "healthEnd": 48
+    },
+    {
+      "level": 1,
+      "attempt": 1,
+      "enemy": "bog-rat",
+      "kind": "monster",
+      "at": "6,2",
+      "healthStart": 48,
+      "chilled": false,
+      "rested": false,
+      "energyTurn1": 3,
+      "turns": 2,
+      "won": true,
+      "healthEnd": 48
+    },
+    {
+      "level": 1,
+      "attempt": 1,
+      "enemy": "goblin-chief",
+      "kind": "boss",
+      "at": "8,0",
+      "healthStart": 48,
+      "chilled": false,
+      "rested": false,
+      "energyTurn1": 3,
+      "turns": 9,
+      "won": true,
+      "healthEnd": 35
+    }
+  ],
+  "actions": 92,
+  "wallSeconds": 4.1,
+  "screens": [
+    "LevelIntro",
+    "MapScreen",
+    "FightScreen",
+    "CardReward",
+    "BossConfirm",
+    "LevelComplete"
+  ],
+  "rulesChecked": {
+    "walk cost": 5,
+    "fight modifiers": 4,
+    "reward monster": 2,
+    "reward elite": 1,
+    "boss confirm": 1,
+    "boss fight after confirm": 1,
+    "reward boss": 1
+  }
+}
