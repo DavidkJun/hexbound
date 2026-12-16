@@ -1,0 +1,329 @@
+
+Running 54 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/screens.spec.ts:377:3 › TC-MAPSCR map screen › TC-MAPSCR-01 the layout matches the spec: rects from layout.json, colours from tokens (screenshot vs map.png) (594ms)
+  ✓   2 [chromium] › tests/e2e/screens.spec.ts:413:3 › TC-MAPSCR map screen › TC-MAPSCR-02 tile centres 0,0 · 1,0 · 8,6 at (196, 128.84), (265, 168.67), (748, 606.87) (230ms)
+  ✓   3 [chromium] › tests/e2e/screens.spec.ts:434:3 › TC-MAPSCR map screen › TC-MAPSCR-03 the boss is always shown: BossPanel name in accent.danger and signature; boss icon from the far corner (229ms)
+  ✓   4 [chromium] › tests/e2e/screens.spec.ts:450:3 › TC-MAPSCR map screen › TC-MAPSCR-04 visibility radius 2: details within 2 steps, farther tiles at 70% with the icon only; seen stays seen (573ms)
+  ✓   5 [chromium] › tests/e2e/screens.spec.ts:471:3 › TC-MAPSCR map screen › TC-MAPSCR-05 plan a route step by step: outlines, badges 1-2-3, cost and food left after each click (353ms)
+  ✓   6 [chromium] › tests/e2e/screens.spec.ts:521:3 › TC-MAPSCR map screen › TC-MAPSCR-06 a click on the last step removes it; the cost updates (333ms)
+  ✓   7 [chromium] › tests/e2e/screens.spec.ts:537:3 › TC-MAPSCR map screen › TC-MAPSCR-07 a click on a tile that is not next to the last step is ignored (699ms)
+  ✓   8 [chromium] › tests/e2e/screens.spec.ts:549:3 › TC-MAPSCR map screen › TC-MAPSCR-08 Clear removes the route; the empty text; Go and Clear disabled at 40% and not clickable (1.2s)
+  ✓   9 [chromium] › tests/e2e/screens.spec.ts:568:3 › TC-MAPSCR map screen › TC-MAPSCR-09 food short (G-09): danger outlines from step 4, "Food runs out at step 4: −3 health", Go stays enabled (742ms)
+  ✓  10 [chromium] › tests/e2e/screens.spec.ts:589:3 › TC-MAPSCR map screen › TC-MAPSCR-10 boundary: food exactly enough, everything gold, Go enabled, food left 0 (634ms)
+  ✘  11 [chromium] › tests/e2e/screens.spec.ts:607:3 › TC-MAPSCR map screen › TC-MAPSCR-11 walking: the token moves step by step with "Walking…" and stops at a location, where the fight opens (2.0s)
+  ✓  12 [chromium] › tests/e2e/screens.spec.ts:648:3 › TC-MAPSCR map screen › TC-MAPSCR-12 food is spent per step by the game logic: 2 normal + 1 swamp step = −4 in the TopBar (433ms)
+  ✓  13 [chromium] › tests/e2e/screens.spec.ts:659:3 › TC-MAPSCR map screen › TC-MAPSCR-13 food 0: the chip number in text.danger; moving goes on and each missing food costs 3 health (G-09) (809ms)
+  ✓  14 [chromium] › tests/e2e/screens.spec.ts:680:3 › TC-MAPSCR map screen › TC-MAPSCR-14 tooltip placement: right of the tile at (tx + 84, ty + 4); on (8,3) it flips left and stays inside MapArea (376ms)
+  ✓  15 [chromium] › tests/e2e/screens.spec.ts:705:3 › TC-MAPSCR map screen › TC-MAPSCR-15 a route over swamp says so in RouteSummary (300ms)
+  ✓  16 [chromium] › tests/e2e/screens.spec.ts:717:3 › TC-MAPSCR map screen › TC-MAPSCR-16 a resolved tile: the monster icon is gone, an 8 px label.bg dot at the tile centre (G-13) (636ms)
+  ✓  17 [chromium] › tests/e2e/screens.spec.ts:739:3 › TC-MAPSCR map screen › TC-MAPSCR-17 the same seed deals the same map (311ms)
+  ✓  18 [chromium] › tests/e2e/screens.spec.ts:754:3 › TC-MAPSCR map screen › TC-MAPSCR-18 different seeds deal different maps: both types of each two-way slot show across seeds 1–20 (1.2s)
+  ✓  19 [chromium] › tests/e2e/screens.spec.ts:775:3 › TC-MAPSCR map screen › TC-MAPSCR-19 keyboard: Tab reaches Go and Clear, with a visible focus ring (491ms)
+  ✓  20 [chromium] › tests/e2e/screens.spec.ts:804:3 › TC-MAPSCR map screen › TC-MAPSCR-20 the smallest window, 960 × 540: everything scaled by 0.75, same layout (314ms)
+  ✓  21 [chromium] › tests/e2e/screens.spec.ts:826:3 › TC-MAPSCR map screen › TC-MAPSCR-21 tile labels sit on label.bg pills, 18 high, top at ty + 54, centred on the tile, text.primary (218ms)
+  ✓  22 [chromium] › tests/e2e/screens.spec.ts:845:3 › TC-MAPSCR map screen › TC-MAPSCR-22 a village stays after a visit: its icon at full opacity (438ms)
+  ✓  23 [chromium] › tests/e2e/screens.spec.ts:864:3 › TC-MAPSCR map screen › TC-MAPSCR-23 the rest of the route is kept after a stop: renumbered 1–3, food checked again (684ms)
+  ✓  24 [chromium] › tests/e2e/screens.spec.ts:888:3 › TC-MAPSCR map screen › TC-MAPSCR-24 boss confirmation: "Fight the Goblin chief now?", Fight (primary) and Not yet (secondary); Not yet stays next to the boss (773ms)
+  ✘  25 [chromium] › tests/e2e/screens.spec.ts:920:3 › TC-MAPSCR map screen › TC-MAPSCR-25 lava (level 3): "−4" in text.danger rises from the token and fades; the health chip updates (4.3s)
+  ✓  26 [chromium] › tests/e2e/screens.spec.ts:952:3 › TC-MAPSCR map screen › TC-MAPSCR-26 Chilled badge after ice (level 2): label.bg badge with kw-chill at the token, the TileDetails line, gone after the fight (2.5s)
+  ✓  27 [chromium] › tests/e2e/screens.spec.ts:987:3 › TC-MAPSCR map screen › TC-MAPSCR-27 not enough food (G-09): "Food runs out at step N: −X health" in text.danger, danger outlines from that step (740ms)
+  ✓  28 [chromium] › tests/e2e/screens.spec.ts:1057:3 › TC-FIGHT fight screen › TC-FIGHT-01 the layout matches the spec: every element at its layout.json rect (screenshot vs fight.png) (832ms)
+  ✓  29 [chromium] › tests/e2e/screens.spec.ts:1081:3 › TC-FIGHT fight screen › TC-FIGHT-02 the intent is visible all turn: attack icon and "5" in intent.attack, after 2 cards and on hover (409ms)
+  ✓  30 [chromium] › tests/e2e/screens.spec.ts:1099:3 › TC-FIGHT fight screen › TC-FIGHT-03 the intent follows the pattern: bite 5, bite 5, burrow 5, then bite 5 again (394ms)
+  ✓  31 [chromium] › tests/e2e/screens.spec.ts:1113:3 › TC-FIGHT fight screen › TC-FIGHT-04 energy: 3/3 on turn 1; a 1-cost card leaves 2/3 (304ms)
+  ✓  32 [chromium] › tests/e2e/screens.spec.ts:1122:3 › TC-FIGHT fight screen › TC-FIGHT-05 an unaffordable card is at 40% and a click does nothing (1.2s)
+  ✓  33 [chromium] › tests/e2e/screens.spec.ts:1139:3 › TC-FIGHT fight screen › TC-FIGHT-06 a 0-cost card (Glimpse) is playable at 0 energy (1.8s)
+  ✓  34 [chromium] › tests/e2e/screens.spec.ts:1177:3 › TC-FIGHT fight screen › TC-FIGHT-07 a hand of 5 fits exactly: HandCard1..5 at their layout.json rects (285ms)
+  ✓  35 [chromium] › tests/e2e/screens.spec.ts:1192:3 › TC-FIGHT fight screen › TC-FIGHT-08 a hand of 6 stays inside x 266–1014, the cards overlapping (1.3s)
+  ✓  36 [chromium] › tests/e2e/screens.spec.ts:1227:3 › TC-FIGHT fight screen › TC-FIGHT-09 hover: the card moves up 24 px and is drawn on top (680ms)
+  ✓  37 [chromium] › tests/e2e/screens.spec.ts:1239:3 › TC-FIGHT fight screen › TC-FIGHT-10 block absorbs damage: 5 block vs Cleave 11 → health −6, block 0, PlayerBlock hidden (713ms)
+  ✓  38 [chromium] › tests/e2e/screens.spec.ts:1252:3 › TC-FIGHT fight screen › TC-FIGHT-11 block resets at the start of the player turn (G-36) (387ms)
+  ✓  39 [chromium] › tests/e2e/screens.spec.ts:1265:3 › TC-FIGHT fight screen › TC-FIGHT-12 unplayed cards are discarded at turn end (G-37) (382ms)
+  ✘  40 [chromium] › tests/e2e/screens.spec.ts:1276:3 › TC-FIGHT fight screen › TC-FIGHT-13 the draw pile reshuffles: discard into draw, the DrawPile count highlights, the order follows the seed (545ms)
+  ✓  41 [chromium] › tests/e2e/screens.spec.ts:1313:3 › TC-FIGHT fight screen › TC-FIGHT-15 Exhaust: Ration goes to ExhaustPile, not the discard; it is back in the deck after the fight (766ms)
+  ✓  42 [chromium] › tests/e2e/screens.spec.ts:1330:3 › TC-FIGHT fight screen › TC-FIGHT-16 Chill on the enemy: a "Chill 1" pill in keyword.chill; its attack drops to 4, then the Chill goes (G-40) (463ms)
+  ✓  43 [chromium] › tests/e2e/screens.spec.ts:1349:3 › TC-FIGHT fight screen › TC-FIGHT-17 Freeze (G-39): the intent shows "Skips" with kw-freeze, a "Freeze" pill, the enemy skips its move (1.1s)
+  ✓  44 [chromium] › tests/e2e/screens.spec.ts:1388:3 › TC-FIGHT fight screen › TC-FIGHT-18 Chilled from the ice: the FightModifiers pill, EnergyOrb 2/3 on turn 1 only (1.8s)
+  ✓  45 [chromium] › tests/e2e/screens.spec.ts:1406:3 › TC-FIGHT fight screen › TC-FIGHT-19 the enemy turn: after End turn nothing can be played until the next player turn (312ms)
+  ✓  46 [chromium] › tests/e2e/screens.spec.ts:1422:3 › TC-FIGHT fight screen › TC-FIGHT-20 no playable card: all dimmed; End turn gets a 3 px text.primary outline (379ms)
+  ✘  47 [chromium] › tests/e2e/screens.spec.ts:1438:3 › TC-FIGHT fight screen › TC-FIGHT-21 win: a "Victory" banner for about 1 s, then the Card reward with the gold added (524ms)
+  ✓  48 [chromium] › tests/e2e/screens.spec.ts:1464:3 › TC-FIGHT fight screen › TC-FIGHT-22 loss with lives left: Death and retry; after Retry lives 2 and the level-start state (G-05) (1.0s)
+  ✓  49 [chromium] › tests/e2e/screens.spec.ts:1487:3 › TC-FIGHT fight screen › TC-FIGHT-23 loss with no lives left: Run over (G-08) (4.5s)
+  ✓  50 [chromium] › tests/e2e/screens.spec.ts:1510:3 › TC-FIGHT fight screen › TC-FIGHT-25 enemy block: the EnemyBlock chip "5", right edge at x 512, centred on EnemyHealthBar; hidden at 0 (520ms)
+  ✓  51 [chromium] › tests/e2e/screens.spec.ts:1528:3 › TC-FIGHT fight screen › TC-FIGHT-26 the boss signature shows in the boss fight only (723ms)
+  ✘  52 [chromium] › tests/e2e/screens.spec.ts:1548:3 › TC-FIGHT fight screen › TC-FIGHT-28 piles can be inspected: a click opens a list of the pile (1.3s)
+  ✘  53 [chromium] › tests/e2e/screens.spec.ts:1562:3 › TC-FIGHT fight screen › TC-FIGHT-29 player status pills: Chill from the enemy shows as "Chill 1" at PlayerStatus (G-40: −1 energy next turn) (5.8s)
+  ✘  54 [chromium] › tests/e2e/screens.spec.ts:1581:3 › TC-FIGHT fight screen › TC-FIGHT-31 intent with an extra effect: the main icon and value, then a 14 px icon in its own colour; centred on 640 (814ms)
+
+
+  1) [chromium] › tests/e2e/screens.spec.ts:607:3 › TC-MAPSCR map screen › TC-MAPSCR-11 walking: the token moves step by step with "Walking…" and stops at a location, where the fight opens 
+
+    Error: token positions seen: 46,518.0460228890101 → 115,318.86018001858923
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4
+    Received:    2
+
+      540 |     const seen = await page.evaluate(() => (window as unknown as { t2Walk: { at: string; go: string }[] }).t2Walk);
+      541 |     const positions = [...new Set(seen.map((s) => s.at))];
+    > 542 |     expect.soft(positions.length, `token positions seen: ${positions.join(' → ')}`).toBeGreaterThanOrEqual(4);
+          |                                                                                     ^
+      543 |     expect.soft(seen.some((s) => s.go.includes('Walking')), 'Go showed "Walking…"').toBe(true);
+      544 |   });
+      545 |
+        at <repo>/tests/e2e/screens.spec.ts:542:85
+
+    Error: Go showed "Walking…"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      541 |     const positions = [...new Set(seen.map((s) => s.at))];
+      542 |     expect.soft(positions.length, `token positions seen: ${positions.join(' → ')}`).toBeGreaterThanOrEqual(4);
+    > 543 |     expect.soft(seen.some((s) => s.go.includes('Walking')), 'Go showed "Walking…"').toBe(true);
+          |                                                                                     ^
+      544 |   });
+      545 |
+      546 |   test('TC-MAPSCR-12 food is spent per step by the game logic: 2 normal + 1 swamp step = −4 in the TopBar', async ({ page }) => {
+        at <repo>/tests/e2e/screens.spec.ts:543:85
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tests/results/finish-t2/e2e-artifacts/screens-TC-MAPSCR-map-scre-1dafc-ation-where-the-fight-opens-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/results/finish-t2/e2e-artifacts/screens-TC-MAPSCR-map-scre-1dafc-ation-where-the-fight-opens-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/screens.spec.ts:920:3 › TC-MAPSCR map screen › TC-MAPSCR-25 lava (level 3): "−4" in text.danger rises from the token and fades; the health chip updates 
+
+    Error: a "−4" on the map
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('#MapScreen').getByText('−4', { exact: true })
+    Expected: visible
+    Timeout: 600ms
+    Error: element(s) not found
+
+    Call log:
+      - a "−4" on the map with timeout 600ms
+      - waiting for locator('#MapScreen').getByText('−4', { exact: true })
+
+
+      788 |     await g.go();
+      789 |     const damage = page.locator('#MapScreen').getByText(fill('fight.hitDamage', { amount: 4 }), { exact: true });
+    > 790 |     await expect.soft(damage, 'a "−4" on the map').toBeVisible({ timeout: 600 });
+          |                                                    ^
+      791 |     expect.soft(await chip(page, 'HealthChip')).toBe(`${String(before - 4)}/${String(g.run.maxHealth)}`);
+      792 |     await g.shot('mapscr-25-after-lava');
+      793 |   });
+        at <repo>/tests/e2e/screens.spec.ts:790:52
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tests/results/finish-t2/e2e-artifacts/screens-TC-MAPSCR-map-scre-fe2e0-des-the-health-chip-updates-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/results/finish-t2/e2e-artifacts/screens-TC-MAPSCR-map-scre-fe2e0-des-the-health-chip-updates-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/screens.spec.ts:1276:3 › TC-FIGHT fight screen › TC-FIGHT-13 the draw pile reshuffles: discard into draw, the DrawPile count highlights, the order follows the seed 
+
+    Error: DrawPile looks during the reshuffle: pile|rgb(242, 237, 228)|0 ; pile|rgb(242, 237, 228)|0 ; pile|rgb(242, 237, 228)|0
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+      1089 |     const again = await turn3();
+      1090 |     expect.soft(again.hand, 'same seed, same reshuffle').toEqual(first.hand);
+    > 1091 |     expect.soft(new Set(first.looks).size, `DrawPile looks during the reshuffle: ${first.looks.join(' ; ')}`).toBeGreaterThan(1);
+           |                                                                                                               ^
+      1092 |   });
+      1093 |
+      1094 |   test('TC-FIGHT-15 Exhaust: Ration goes to ExhaustPile, not the discard; it is back in the deck after the fight', async ({ page }) => {
+        at <repo>/tests/e2e/screens.spec.ts:1091:111
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-e0211--the-order-follows-the-seed-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-e0211--the-order-follows-the-seed-chromium/error-context.md
+
+  4) [chromium] › tests/e2e/screens.spec.ts:1438:3 › TC-FIGHT fight screen › TC-FIGHT-21 win: a "Victory" banner for about 1 s, then the Card reward with the gold added 
+
+    Error: a Victory banner over the fight
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      1213 |       },
+      1214 |     });
+    > 1215 |     expect.soft(banner, 'a Victory banner over the fight').toBe(true);
+           |                                                            ^
+      1216 |     await expect(page.locator('#CardReward')).toBeVisible();
+      1217 |     const won = g.run.gold - gold;
+      1218 |     expect(won).toBeGreaterThanOrEqual(10);
+        at <repo>/tests/e2e/screens.spec.ts:1215:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-ec890--reward-with-the-gold-added-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests/e2e/screens.spec.ts:1548:3 › TC-FIGHT fight screen › TC-FIGHT-28 piles can be inspected: a click opens a list of the pile 
+
+    Error: DrawPile: something opened
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 120
+    Received:   120
+
+      1299 |       await page.waitForTimeout(300);
+      1300 |       const after = await page.locator('#app *').count();
+    > 1301 |       expect.soft(after, `${id}: something opened`).toBeGreaterThan(before);
+           |                                                     ^
+      1302 |       await page.keyboard.press('Escape');
+      1303 |     }
+      1304 |   });
+        at <repo>/tests/e2e/screens.spec.ts:1301:53
+
+    Error: DiscardPile: something opened
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 120
+    Received:   120
+
+      1299 |       await page.waitForTimeout(300);
+      1300 |       const after = await page.locator('#app *').count();
+    > 1301 |       expect.soft(after, `${id}: something opened`).toBeGreaterThan(before);
+           |                                                     ^
+      1302 |       await page.keyboard.press('Escape');
+      1303 |     }
+      1304 |   });
+        at <repo>/tests/e2e/screens.spec.ts:1301:53
+
+    Error: ExhaustPile: something opened
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 120
+    Received:   120
+
+      1299 |       await page.waitForTimeout(300);
+      1300 |       const after = await page.locator('#app *').count();
+    > 1301 |       expect.soft(after, `${id}: something opened`).toBeGreaterThan(before);
+           |                                                     ^
+      1302 |       await page.keyboard.press('Escape');
+      1303 |     }
+      1304 |   });
+        at <repo>/tests/e2e/screens.spec.ts:1301:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-a99ab-ck-opens-a-list-of-the-pile-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests/e2e/screens.spec.ts:1562:3 › TC-FIGHT fight screen › TC-FIGHT-29 player status pills: Chill from the enemy shows as "Chill 1" at PlayerStatus (G-40: −1 energy next turn) 
+
+    Error: the design: "Chill 1" at PlayerStatus
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator: locator('#PlayerStatus .pill')
+    Expected: "Chill 1"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - the design: "Chill 1" at PlayerStatus with timeout 5000ms
+      - waiting for locator('#PlayerStatus .pill')
+
+
+      1316 |     await expect.soft(energy(page), 'the rule: 1 less energy').toHaveText('2/3');
+      1317 |     const pill = page.locator('#PlayerStatus .pill');
+    > 1318 |     await expect.soft(pill, 'the design: "Chill 1" at PlayerStatus').toHaveText(fill('status.chill', { amount: 1 }));
+           |                                                                      ^
+      1319 |     await g.shot('fight-29-player-chilled-turn');
+      1320 |   });
+      1321 |
+        at <repo>/tests/e2e/screens.spec.ts:1318:70
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-4a70f-s-G-40-−1-energy-next-turn--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-4a70f-s-G-40-−1-energy-next-turn--chromium/error-context.md
+
+  7) [chromium] › tests/e2e/screens.spec.ts:1581:3 › TC-FIGHT fight screen › TC-FIGHT-31 intent with an extra effect: the main icon and value, then a 14 px icon in its own colour; centred on 640 
+
+    Error: the extra attack icon in intent.attack
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "var(--color-intent-attack)"
+    Received: "var(--color-text-muted)"
+
+      1332 |     await expect.soft(intentValue(page)).toHaveText('1');
+      1333 |     expect.soft(await icons.nth(1).getAttribute('width')).toBe('14');
+    > 1334 |     expect.soft(await icons.nth(1).getAttribute('fill'), 'the extra attack icon in intent.attack').toBe('var(--color-intent-attack)');
+           |                                                                                                    ^
+      1335 |     const b = await box(page.locator('#EnemyIntent'));
+      1336 |     expect.soft(b.x + b.width / 2).toBeCloseTo(640, 0);
+      1337 |     await page.locator('#EnemyIntent').screenshot({ path: `${SHOTS}/fight-31-intent-extra.png` });
+        at <repo>/tests/e2e/screens.spec.ts:1334:100
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-dd9e5-s-own-colour-centred-on-640-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/results/finish-t2/e2e-artifacts/screens-TC-FIGHT-fight-scr-dd9e5-s-own-colour-centred-on-640-chromium/error-context.md
+
+  7 failed
+    [chromium] › tests/e2e/screens.spec.ts:607:3 › TC-MAPSCR map screen › TC-MAPSCR-11 walking: the token moves step by step with "Walking…" and stops at a location, where the fight opens 
+    [chromium] › tests/e2e/screens.spec.ts:920:3 › TC-MAPSCR map screen › TC-MAPSCR-25 lava (level 3): "−4" in text.danger rises from the token and fades; the health chip updates 
+    [chromium] › tests/e2e/screens.spec.ts:1276:3 › TC-FIGHT fight screen › TC-FIGHT-13 the draw pile reshuffles: discard into draw, the DrawPile count highlights, the order follows the seed 
+    [chromium] › tests/e2e/screens.spec.ts:1438:3 › TC-FIGHT fight screen › TC-FIGHT-21 win: a "Victory" banner for about 1 s, then the Card reward with the gold added 
+    [chromium] › tests/e2e/screens.spec.ts:1548:3 › TC-FIGHT fight screen › TC-FIGHT-28 piles can be inspected: a click opens a list of the pile 
+    [chromium] › tests/e2e/screens.spec.ts:1562:3 › TC-FIGHT fight screen › TC-FIGHT-29 player status pills: Chill from the enemy shows as "Chill 1" at PlayerStatus (G-40: −1 energy next turn) 
+    [chromium] › tests/e2e/screens.spec.ts:1581:3 › TC-FIGHT fight screen › TC-FIGHT-31 intent with an extra effect: the main icon and value, then a 14 px icon in its own colour; centred on 640 
+  47 passed (3.4m)
+
+To open last HTML report run:
+
+  npx playwright show-report tests/results/finish-t2/e2e-report
+

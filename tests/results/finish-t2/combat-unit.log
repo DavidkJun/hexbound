@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 <repo>
+
+ ✓ tests/auto/combat.test.ts > FIGHT-0x fight start > FIGHT-02 the whole deck goes into the draw pile, shuffled by the seed; 5 are drawn 1ms
+ ✓ tests/auto/combat.test.ts > FIGHT-0x fight start > FIGHT-03 Chilled → turn 1 has 2/3 energy; Rested → turn 1 starts with 5 block; both together 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-0x fight start > FIGHT-04 the starter deck is 4 Strike, 4 Defend, 1 Ice Shard, 1 Ration 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-1x player turn > FIGHT-10 block from the fight start is kept on turn 1, and reset at the start of turn 2 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-1x player turn > FIGHT-11 energy is 3 minus Chill, never below 0, and Chill is then removed 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-1x player turn > FIGHT-12 every player turn draws 5 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-1x player turn > FIGHT-13 a cycle pattern loops: bite, bite, burrow, bite 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-1x player turn > FIGHT-14 a card needs its cost in energy; a 0-cost card plays at 0 energy 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-1x player turn > FIGHT-15 / FIGHT-52 a played card goes to the discard pile; an Exhaust card to the exhaust pile 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-1x player turn > FIGHT-16 End turn discards the whole hand; unused energy does not carry over 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-1x player turn > FIGHT-17 gainEnergy goes above 3 for that turn only 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-2x draw, hand and reshuffle > FIGHT-20 a card drawn into a full hand (10) goes to the discard pile 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-2x draw, hand and reshuffle > FIGHT-21 drawing from an empty draw pile shuffles the discard pile in first 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-2x draw, hand and reshuffle > FIGHT-22 draw and discard both empty: nothing is drawn 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-2x draw, hand and reshuffle > FIGHT-23 a turn-start draw that runs out midway reshuffles midway 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-2x draw, hand and reshuffle > FIGHT-24 exhausted cards are never reshuffled 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-3x damage and block > FIGHT-30 enemy damage = amount + strength − Chill, never below 0 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-3x damage and block > FIGHT-31 the player’s Chill never lowers the player’s damage 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-3x damage and block > FIGHT-32 block absorbs damage first 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-3x damage and block > FIGHT-33 loseHealth ignores block 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-3x damage and block > FIGHT-34 gainBlock adds up 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-3x damage and block > FIGHT-35 block the enemy gains on its turn protects it during the player’s next turn 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-3x damage and block > FIGHT-36 healing never goes above max health 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-4x / 5x enemy turn, keywords and statuses > FIGHT-41 enemy turn: its Chill goes down by 1 after the move 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-4x / 5x enemy turn, keywords and statuses > FIGHT-42 the enemy does exactly the move it showed 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-4x / 5x enemy turn, keywords and statuses > FIGHT-50 Freeze: the enemy skips its move, its pattern moves on, Freeze does not stack 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-4x / 5x enemy turn, keywords and statuses > FIGHT-53 Chill on the enemy adds up and lowers each attack, then goes down by 1 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-4x / 5x enemy turn, keywords and statuses > FIGHT-54 Chill on the player lowers the next turn’s energy, then is removed 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-4x / 5x enemy turn, keywords and statuses > FIGHT-55 Draw N draws now, with the hand limit and reshuffle (see FIGHT-20, 21) 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-4x / 5x enemy turn, keywords and statuses > FIGHT-56 strength adds up and adds to each attack of that side 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-4x / 5x enemy turn, keywords and statuses > FIGHT-56 (Q-C2) strength applies to each dealDamage effect of a card 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-6x intent > FIGHT-60 an attack intent shows the damage it will really deal 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-6x intent > FIGHT-61 (Q-C1) the intent updates at once when the player applies Chill 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-6x intent > FIGHT-62 a frozen enemy’s intent says so 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-7x fight end > FIGHT-70 the fight ends the moment the enemy reaches 0, even mid-card 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-7x fight end > FIGHT-70 the player losing on the enemy turn ends the fight as lost 0ms
+ ✓ tests/auto/combat.test.ts > FIGHT-7x fight end > FIGHT-71 overkill and exact kills both win with health shown as 0 0ms
+
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+   Start at  15:39:48
+   Duration  172ms (transform 38ms, setup 0ms, import 68ms, tests 4ms, environment 0ms)
+

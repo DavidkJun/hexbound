@@ -1,0 +1,34 @@
+Fight length: 200 seeds per row, player at 60 / 60 health at the start of each fight.
+Starter deck (10): strike, strike, strike, strike, defend, defend, defend, defend, ice-shard, ration. Commons: 13, rares: 5.
+
+### Level 1: whisperwood
+
+| Enemy | Kind | Health | Deck | Target | Turns careful (median · p90) | Turns all-out (median · p90) | Player dies (careful / all-out) | Health lost, median (careful / all-out) |
+|---|---|---|---|---|---|---|---|---|
+| bog-rat | normal | 24 | starter | 2–4 | 3 · 3 | 2 · 2 | 0% / 0% | 0 / 4 |
+| mire-leech | normal | 30 | starter | 2–4 | 4 · 5 | 3 · 3 | 0% / 0% | 0 / 6 |
+| goblin-scout | normal | 34 | starter | 2–4 | 4 · 5 | 3 · 3 | 0% / 0% | 0 / 6 |
+| bog-troll | elite | 50 | starter + 3 commons | — | 6 · 8 | 5 · 6 | 0% / 0% | 10 / 13 |
+| goblin-chief | boss | 70 | starter + 3 commons | 6–10 | 9 · 12 | 6 · 8 | 0.5% / 0% | 26 / 32 |
+| goblin-chief | boss | 70 | starter | 6–10 | 11 · 12 | 6 · 7 | 0% / 0% | 29 / 36 |
+
+### Level 2: frostpeak
+
+| Enemy | Kind | Health | Deck | Target | Turns careful (median · p90) | Turns all-out (median · p90) | Player dies (careful / all-out) | Health lost, median (careful / all-out) |
+|---|---|---|---|---|---|---|---|---|
+| snow-wolf | normal | 36 | starter + 4 commons + 1 rare | 2–4 | 5 · 6 | 3 · 4 | 0% / 0% | 3 / 8 |
+| frost-sprite | normal | 32 | starter + 4 commons + 1 rare | 2–4 | 4 · 5 | 3 · 3 | 0% / 0% | 1 / 6 |
+| mountain-ram | normal | 42 | starter + 4 commons + 1 rare | 2–4 | 5 · 7 | 4 · 5 | 0% / 0% | 4 / 11 |
+| avalanche-golem | elite | 70 | starter + 4 commons + 1 rare | — | 8 · 11 | 6 · 8 | 0% / 0% | 21 / 33 |
+| frost-giant | boss | 75 | starter + 4 commons + 1 rare | 6–10 | 11 · 17 | 7 · 9 | 0% / 0.5% | 22 / 35 |
+
+### Level 3: ashen
+
+| Enemy | Kind | Health | Deck | Target | Turns careful (median · p90) | Turns all-out (median · p90) | Player dies (careful / all-out) | Health lost, median (careful / all-out) |
+|---|---|---|---|---|---|---|---|---|
+| ember-imp | normal | 36 | starter + 6 commons + 2 rares | 2–4 | 4 · 5 | 3 · 3 | 0% / 0% | 3 / 8 |
+| ash-hound | normal | 44 | starter + 6 commons + 2 rares | 2–4 | 5 · 7 | 3 · 4 | 0% / 0% | 5 / 13 |
+| cinder-knight | normal | 50 | starter + 6 commons + 2 rares | 2–4 | 6 · 7 | 4 · 6 | 0% / 0% | 7 / 16 |
+| obsidian-sentinel | elite | 65 | starter + 6 commons + 2 rares | — | 8 · 11 | 5 · 7 | 3% / 3.5% | 30 / 35 |
+| ember-dragon | boss | 100 | starter + 6 commons + 2 rares | 6–10 | 11 · 15 | 7 · 10 | 0.5% / 9% | 29 / 44 |
+
